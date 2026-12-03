@@ -8,7 +8,12 @@ from pathlib import Path
 import re
 import shutil
 
-ARCHIVED_PRIVACY = {'archive': '2026-11-08', 'previous_privacy': '2026-11-24'}
+ARCHIVED_PRIVACY = {
+    'archive': '2026-11-08',
+    'previous_privacy': '2026-11-24',
+    'country_privacy': '2026-11-24.1',
+}
+CURRENT_PRIVACY_PAGES = ('privacy', 'history')
 ROUTES = {
     'home': '', 'product': 'products/ledglet', 'support': 'support',
     'website_privacy': 'privacy', 'privacy': 'products/ledglet/privacy',
@@ -29,6 +34,13 @@ def link(url, label, css=''):
     return f'<a href="{escape(url, quote=True)}" class="{css}">{label}</a>'
 
 
+def privacy_approval(config):
+    return (
+        config.get('privacy_status', config['legal_status']),
+        config.get('privacy_effective_date', config['effective_date']),
+    )
+
+
 def metadata(source, publish):
     config = json.loads((source / 'site.json').read_text())
     translations = json.loads((source / 'content/ui.json').read_text())
@@ -41,14 +53,15 @@ def metadata(source, publish):
         for doc in ('privacy', 'terms'):
             if not (source / f'content/{lang}/{doc}.html').is_file():
                 raise ValueError(f'Missing legal translation: {lang}/{doc}')
-    if config['legal_status'] not in ('draft', 'approved'):
-        raise ValueError('Unknown legal approval status')
-    if publish and (config['legal_status'] != 'approved' or not config['effective_date']):
-        raise ValueError('Creator legal-text approval and an effective date are required before publication')
-    if config['legal_status'] == 'draft' and config['effective_date']:
-        raise ValueError('A draft cannot claim an effective date')
-    if config['effective_date']:
-        date.fromisoformat(config['effective_date'])
+    for status, effective in ((config['legal_status'], config['effective_date']), privacy_approval(config)):
+        if status not in ('draft', 'approved'):
+            raise ValueError('Unknown legal approval status')
+        if publish and (status != 'approved' or not effective):
+            raise ValueError('Creator legal-text approval and an effective date are required before publication')
+        if status == 'draft' and effective:
+            raise ValueError('A draft cannot claim an effective date')
+        if effective:
+            date.fromisoformat(effective)
     if config['billing_available']:
         raise ValueError('This version describes unshipped billing; update disclosures before enabling it')
     return config, translations
@@ -56,11 +69,18 @@ def metadata(source, publish):
 
 def legal_article(content, label):
     headings = []
+    next_section = 1
+
     def heading(match):
-        identifier = f'section-{len(headings) + 1}'
-        headings.append((identifier, match.group(1)))
-        return f'<h2 id="{identifier}">{match.group(1)}</h2>'
-    content = re.sub(r'<h2>(.*?)</h2>', heading, content, flags=re.S)
+        nonlocal next_section
+        identifier, title = match.groups()
+        if identifier is None:
+            identifier = f'section-{next_section}'
+            next_section += 1
+        headings.append((identifier, title))
+        return f'<h2 id="{identifier}">{title}</h2>'
+
+    content = re.sub(r'<h2(?: id="([a-z0-9-]+)")?>(.*?)</h2>', heading, content, flags=re.S)
     toc = ''.join(f'<li>{link("#" + identifier, title)}</li>' for identifier, title in headings)
     return f'<div class="legal-layout"><aside class="contents"><details open><summary>{label}</summary><ol>{toc}</ol></details></aside><article class="legal-copy">{content}</article></div>'
 
@@ -91,12 +111,15 @@ def page_body(source, lang, page, t, config):
         return t['web_title'], f'<section class="page-intro"><p class="eyebrow">INWESTMAN</p><h1>{t["web_title"]}</h1></section><article class="reading-copy"><p>{t["web_text"]}</p><p>{link("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", t["hosting_privacy"])}</p><p>{t["web_email"]}</p><p>{t["web_product"]}</p>{link(privacy,t["privacy"],"text-link")}</article>'
     if page == 'history':
         title = t['history']
-        current = t['current_draft'] if config['legal_status'] == 'draft' else t['current_version']
-        changes = t['draft_changes'] if config['legal_status'] == 'draft' else t['release_changes']
+        privacy_is_draft = privacy_approval(config)[0] == 'draft'
+        current = t['current_draft'] if privacy_is_draft else t['current_version']
+        changes = t['draft_changes'] if privacy_is_draft else t['release_changes']
         archive_links = ''.join(
             f'<li>{link(route(lang, archive_page), t[label], "text-link")}</li>'
             for archive_page, label in (
-                ('previous_privacy', 'previous_privacy_link'), ('archive', 'archive_link'),
+                ('country_privacy', 'country_privacy_link'),
+                ('previous_privacy', 'previous_privacy_link'),
+                ('archive', 'archive_link'),
             )
         )
         body = f'<section class="page-intro"><p class="eyebrow">LEDGLET</p><h1>{title}</h1><p class="lead">{t["history_intro"]}</p></section><section class="reading-copy"><h2>{current}</h2><p>{changes}</p>{legal_links}<h2>{t["archive_title"]}</h2><p>{t["archive_text"]}</p><ul>{archive_links}</ul></section>'
@@ -121,13 +144,20 @@ def render(source, lang, page, config, translations):
     title, body = page_body(source, lang, page, t, config)
     origin = config['origin']
     canonical = origin + route(lang, page)
-    is_draft = config['legal_status'] == 'draft'
+    status, effective = (
+        privacy_approval(config) if page in CURRENT_PRIVACY_PAGES
+        else (config['legal_status'], config['effective_date'])
+    )
+    is_draft = config['legal_status'] == 'draft' or status == 'draft'
     archive_version = ARCHIVED_PRIVACY.get(page)
-    status = 'archived' if archive_version else config['legal_status']
-    version = archive_version or config['legal_version']
-    if page == 'privacy':
+    version = config['legal_version']
+    if archive_version:
+        status = 'archived'
+        version = archive_version
+        effective = archive_version.split('.', 1)[0]
+    elif page == 'privacy':
         version = config.get('privacy_version', version)
-    effective = archive_version or config['effective_date'] or t['not_effective']
+    effective = effective or t['not_effective']
     meta = f'<dl class="legal-meta" data-legal-status="{status}"><div><dt>{t["version"]}</dt><dd>{version}</dd></div><div><dt>{t["effective"]}</dt><dd>{effective}</dd></div></dl>'
     body = body.replace('<!--LEGAL_METADATA-->', meta)
     alternates = ''.join(f'<link rel="alternate" hreflang="{other}" href="{origin + route(other,page)}">' for other in config['languages'])
@@ -171,7 +201,10 @@ def build_site(source, output, publish=False):
     (output / '.nojekyll').touch()
     (output / 'CNAME').write_text('inwestman.uk\n')
     (output / 'robots.txt').write_text('User-agent: *\n' + ('Disallow: /\n' if config['legal_status'] == 'draft' else 'Allow: /\nSitemap: https://inwestman.uk/sitemap.xml\n'))
-    urls = ''.join(f'<url><loc>{config["origin"] + route(lang,page)}</loc></url>' for lang in config['languages'] for page in ROUTES if page not in ARCHIVED_PRIVACY)
+    excluded = set(ARCHIVED_PRIVACY)
+    if privacy_approval(config)[0] == 'draft':
+        excluded.update(CURRENT_PRIVACY_PAGES)
+    urls = ''.join(f'<url><loc>{config["origin"] + route(lang,page)}</loc></url>' for lang in config['languages'] for page in ROUTES if page not in excluded)
     (output / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     return output
 
