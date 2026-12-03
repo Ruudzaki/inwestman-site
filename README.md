@@ -47,7 +47,10 @@ under ignored `.qa/`. It uses a separate headless browser, not a personal profil
   site does not claim an unimplemented notice or purchase-acceptance flow.
 
 Drafts use `legal_status: draft`, no effective date, a visible non-effective banner
-and `noindex`. The publish build refuses drafts. After the creator reviews the
+and `noindex`. For a privacy-only revision, `privacy_status` and
+`privacy_effective_date` override the current privacy metadata so the approved
+Terms keep their original date and status. The publish build refuses drafts
+in either document. After the creator reviews the
 actual text/translations and applicable public disclosures, record approval in the
 owning PR, set an actual effective date/status and use `--publish`. A configuration
 flag is not itself proof of creator approval.

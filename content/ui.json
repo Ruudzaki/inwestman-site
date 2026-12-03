@@ -67,7 +67,7 @@
     "legal_status": "DOCUMENT STATUS",
     "history_intro": "Legal documents are versioned so changes remain visible. English is the editing source; Ukrainian and Russian are maintained for the same legal version.",
     "current_draft": "Current review draft",
-    "draft_changes": "Clarifies how RevenueCat derives and retains country-level location from app request IP addresses.",
+    "draft_changes": "Explains what Ledglet sends when you redeem a Google Play reviewer code and what the service retains.",
     "archive_title": "Previously published privacy policies",
     "archive_text": "Earlier Ledglet and PocketLedger privacy policies are available here for reference.",
     "archive_link": "Read the published policy from 8 November 2026",
@@ -79,8 +79,9 @@
     "back_product": "Back to Ledglet",
     "page_description": "Independent apps by Kostiantyn Bilous. Explore Ledglet and find support, privacy and terms.",
     "current_version": "Current version",
-    "release_changes": "This privacy-policy revision explains how RevenueCat estimates and retains the country from which the app last connected.",
-    "hosting_privacy": "GitHub Privacy Statement"
+    "release_changes": "Explains what Ledglet sends when you redeem a Google Play reviewer code and what the service retains.",
+    "hosting_privacy": "GitHub Privacy Statement",
+    "country_privacy_link": "Read Ledglet privacy policy version 2026-11-24.1"
   },
   "uk": {
     "lang_name": "Українська",
@@ -150,7 +151,7 @@
     "legal_status": "СТАТУС ДОКУМЕНТА",
     "history_intro": "Юридичні документи мають версії, щоб зміни залишалися видимими. Англійська — мова редагування; українська й російська підтримуються для тієї самої юридичної версії.",
     "current_draft": "Поточний проєкт для перевірки",
-    "draft_changes": "Уточнено, як RevenueCat визначає країну за IP-адресами запитів застосунку та зберігає відомості про країну.",
+    "draft_changes": "Пояснено, що Ledglet надсилає під час активації коду для перевірки Google Play і які дані зберігає служба.",
     "archive_title": "Раніше опубліковані політики конфіденційності",
     "archive_text": "Тут доступні попередні політики конфіденційності Ledglet і PocketLedger.",
     "archive_link": "Читати опубліковану політику від 8 листопада 2026 року",
@@ -162,8 +163,9 @@
     "back_product": "Повернутися до Ledglet",
     "page_description": "Незалежні застосунки від Kostiantyn Bilous. Ledglet, підтримка, конфіденційність та умови.",
     "current_version": "Поточна версія",
-    "release_changes": "У цій редакції політики конфіденційності пояснено, як RevenueCat визначає та зберігає відомості про країну останнього з’єднання застосунку.",
-    "hosting_privacy": "Заява GitHub про конфіденційність"
+    "release_changes": "Пояснено, що Ledglet надсилає під час активації коду для перевірки Google Play і які дані зберігає служба.",
+    "hosting_privacy": "Заява GitHub про конфіденційність",
+    "country_privacy_link": "Читати політику конфіденційності Ledglet версії 2026-11-24.1"
   },
   "ru": {
     "lang_name": "Русский",
@@ -233,7 +235,7 @@
     "legal_status": "СТАТУС ДОКУМЕНТА",
     "history_intro": "Юридические документы имеют версии, чтобы изменения оставались видимыми. Английский — язык редактирования; украинский и русский поддерживаются для той же юридической версии.",
     "current_draft": "Текущий проект для проверки",
-    "draft_changes": "Уточнено, как RevenueCat определяет страну по IP-адресам запросов приложения и сохраняет сведения о стране.",
+    "draft_changes": "Уточнено, что Ledglet отправляет при активации кода для проверки Google Play и какие данные хранит служба.",
     "archive_title": "Ранее опубликованные политики конфиденциальности",
     "archive_text": "Здесь доступны предыдущие политики конфиденциальности Ledglet и PocketLedger.",
     "archive_link": "Читать опубликованную политику от 8 ноября 2026 года",
@@ -245,7 +247,8 @@
     "back_product": "Вернуться к Ledglet",
     "page_description": "Независимые приложения от Kostiantyn Bilous. Ledglet, поддержка, конфиденциальность и условия.",
     "current_version": "Текущая версия",
-    "release_changes": "В этой редакции политики конфиденциальности описано, как RevenueCat определяет и сохраняет сведения о стране последнего подключения приложения.",
-    "hosting_privacy": "Заявление GitHub о конфиденциальности"
+    "release_changes": "Уточнено, что Ledglet отправляет при активации кода для проверки Google Play и какие данные хранит служба.",
+    "hosting_privacy": "Заявление GitHub о конфиденциальности",
+    "country_privacy_link": "Читать политику конфиденциальности Ledglet версии 2026-11-24.1"
   }
 }

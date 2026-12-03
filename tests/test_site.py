@@ -54,7 +54,7 @@ class PublisherSiteTest(unittest.TestCase):
 
     def test_every_page_has_equivalent_languages_and_accessible_landmarks(self):
         pages = list(self.output.rglob('*.html'))
-        self.assertEqual(27, len(pages))
+        self.assertEqual(30, len(pages))
         for page in pages:
             text = page.read_text()
             document = Document(text)
@@ -98,7 +98,8 @@ class PublisherSiteTest(unittest.TestCase):
         source = self.source
         config = json.loads((SOURCE / 'site.json').read_text())
         config.update(legal_status='approved', effective_date='2026-11-14',
-                      legal_version='2026-11-14', privacy_version='2026-11-14.1')
+                      legal_version='2026-11-14', privacy_version='2026-11-14.1',
+                      privacy_status='approved', privacy_effective_date='2026-11-15')
         (source / 'site.json').write_text(json.dumps(config))
         output = Path(self.temp.name) / 'approved-site'
         build_site(source, output, publish=True)
@@ -109,9 +110,24 @@ class PublisherSiteTest(unittest.TestCase):
         self.assertNotIn('Draft for review', terms)
         privacy = (output / 'products/ledglet/privacy/index.html').read_text()
         self.assertIn('<dd>2026-11-14.1</dd>', privacy)
+        self.assertIn('<dd>2026-11-15</dd>', privacy)
         history = (output / 'products/ledglet/legal-history/index.html').read_text()
         self.assertIn('Current version', history)
         self.assertNotIn('Current review draft', history)
+
+    def test_privacy_only_draft_keeps_terms_approved_and_blocks_publication(self):
+        config = json.loads((SOURCE / 'site.json').read_text())
+        config.update(legal_status='approved', effective_date='2026-11-14',
+                      privacy_status='draft', privacy_effective_date=None)
+        (self.source / 'site.json').write_text(json.dumps(config))
+        output = build_site(self.source, self.output)
+        product = output / 'products/ledglet'
+        self.assertIn('data-legal-status="approved"', (product / 'terms/index.html').read_text())
+        self.assertIn('data-legal-status="draft"', (product / 'privacy/index.html').read_text())
+        self.assertIn('Current review draft', (product / 'legal-history/index.html').read_text())
+        self.assertNotIn('/products/ledglet/privacy/</loc>', (output / 'sitemap.xml').read_text())
+        with self.assertRaisesRegex(ValueError, 'approval'):
+            build_site(self.source, Path(self.temp.name) / 'published', publish=True)
 
     def test_legacy_preview_preserves_language_entry_paths_and_cname(self):
         output = Path(self.temp.name) / 'legacy'
@@ -182,6 +198,13 @@ class PublisherSiteTest(unittest.TestCase):
                 self.assertNotIn(disclosure, previous)
                 self.assertIn('data-legal-status="archived"', previous)
                 self.assertIn('<dd>2026-11-24</dd>', previous)
+                country = (product / 'legal-history/2026-11-24.1/privacy/index.html').read_text()
+                self.assertIn(disclosure, country)
+                self.assertIn('<dd>2026-11-24.1</dd>', country)
+                self.assertIn('<dd>2026-11-24</dd>', country)
+                self.assertNotIn('google-play-reviewer-access', country)
+                self.assertIn('id="google-play-reviewer-access"', current)
+                self.assertIn('href="#google-play-reviewer-access"', current)
 
 
 if __name__ == '__main__':
