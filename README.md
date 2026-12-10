@@ -55,9 +55,10 @@ actual text/translations and applicable public disclosures, record approval in t
 owning PR, set an actual effective date/status and use `--publish`. A configuration
 flag is not itself proof of creator approval.
 
-The initial product/purchase text distinguishes the planned paid beta from
-currently unshipped checkout. `billing_available` deliberately remains false;
-actual provider/data-flow disclosure and app proof precede any billing release.
+`billing_available` is true since 2026-12-10: Pro Preview and the one-time Pro
+purchase work in the app (owner-confirmed 2026-12-08), and the approved privacy
+policy discloses the Google Play, RevenueCat and Cloudflare purchase and Preview
+processing. Checkout stays in Google Play; this site has no checkout.
 
 ## Publication
 

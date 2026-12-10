@@ -10,7 +10,7 @@
   "privacy_version": "2026-12-10",
   "legal_status": "approved",
   "effective_date": "2026-11-24",
-  "billing_available": false,
+  "billing_available": true,
   "privacy_status": "approved",
   "privacy_effective_date": "2026-12-10"
 }

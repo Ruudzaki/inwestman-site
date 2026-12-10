@@ -82,6 +82,20 @@ class PublisherSiteTest(unittest.TestCase):
                 if parsed.fragment:
                     self.assertIn(parsed.fragment, Document(target.read_text()).ids, (page, link))
 
+    def test_product_page_shows_demo_screenshots_with_translated_alt_text(self):
+        alts = {}
+        for lang in ('en', 'uk', 'ru'):
+            prefix = '' if lang == 'en' else lang + '/'
+            page = (self.output / prefix / 'products/ledglet/index.html').read_text()
+            images = re.findall(r'<img src="/assets/screens/([0-9a-z-]+)\.webp"[^>]* alt="([^"]+)"', page)
+            self.assertEqual(5, len(images), lang)
+            for name, _ in images:
+                self.assertTrue((self.output / f'assets/screens/{name}.webp').is_file(), name)
+            alts[lang] = [alt for _, alt in images]
+            self.assertIn('aria-labelledby="screens-title"', page)
+        self.assertNotEqual(alts['en'], alts['uk'])
+        self.assertNotEqual(alts['en'], alts['ru'])
+
     def test_legal_drafts_do_not_fabricate_approval_effective_date_or_checkout(self):
         for lang in ('en', 'uk', 'ru'):
             prefix = '' if lang == 'en' else lang + '/'

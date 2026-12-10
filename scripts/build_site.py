@@ -15,6 +15,14 @@ ARCHIVED_PRIVACY = {
     'reviewer_privacy': '2026-12-03',
 }
 CURRENT_PRIVACY_PAGES = ('privacy', 'history')
+PRODUCT_FEATURES = ('quick', 'accounts', 'history', 'reports', 'data', 'demo')
+PRODUCT_SCREENS = (
+    ('01-quick-entry', 'screen_quick'),
+    ('03-history', 'screen_history'),
+    ('05-reports', 'screen_reports'),
+    ('06-multi-currency', 'screen_currency'),
+    ('07-budgets', 'screen_budgets'),
+)
 ROUTES = {
     'home': '', 'product': 'products/ledglet', 'support': 'support',
     'website_privacy': 'privacy', 'privacy': 'products/ledglet/privacy',
@@ -63,8 +71,6 @@ def metadata(source, publish):
             raise ValueError('A draft cannot claim an effective date')
         if effective:
             date.fromisoformat(effective)
-    if config['billing_available']:
-        raise ValueError('This version describes unshipped billing; update disclosures before enabling it')
     return config, translations
 
 
@@ -101,9 +107,14 @@ def page_body(source, lang, page, t, config):
 <section class="about"><p class="eyebrow">{t['about_label']}</p><div><h2>{t['about_title']}</h2><p>{t['about_text']}</p>{link(support, t['contact'] + ' <span aria-hidden="true">→</span>', 'text-link')}</div></section>'''
         return 'InWestMan', body
     if page == 'product':
-        features = ''.join(f'<div><span class="feature-number">0{i+1}</span><h3>{t[k+"_label"]}</h3><p>{t[k+"_text"]}</p></div>' for i, k in enumerate(('local', 'daily', 'control')))
+        features = ''.join(f'<div><span class="feature-number">0{i+1}</span><h3>{t[k+"_label"]}</h3><p>{t[k+"_text"]}</p></div>' for i, k in enumerate(PRODUCT_FEATURES))
+        screens = ''.join(
+            f'<li><figure><img src="/assets/screens/{file}.webp" width="540" height="1200" loading="lazy" decoding="async" alt="{escape(t[key + "_alt"], quote=True)}"><figcaption>{t[key]}</figcaption></figure></li>'
+            for file, key in PRODUCT_SCREENS
+        )
+        gallery = f'<section class="screens" aria-labelledby="screens-title"><p class="eyebrow">{t["screens_label"]}</p><h2 id="screens-title">{t["screens_title"]}</h2><p class="section-lead">{t["screens_note"]}</p><ul class="screen-strip">{screens}</ul></section>'
         body = f'''<section class="product-hero"><div><p class="eyebrow">{t['product_tag']}</p><h1>Ledglet</h1>{badge}<p class="lead">{t['product_pitch']}</p><p>{t['product_detail']}</p>{link('mailto:support@inwestman.uk', t['access_cta'] + ' <span aria-hidden="true">→</span>', 'button')}</div><div class="product-art large" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></section>
-<section class="feature-list">{features}</section><section class="offer"><p class="eyebrow">FREE / PRO</p><h2>{t['offer_title']}</h2><p class="section-lead">{t['offer_intro']}</p><div class="offer-grid"><div><h3>{t['free_title']}</h3><p>{t['free_text']}</p></div><div><h3>{t['pro_title']}</h3><p>{t['pro_text']}</p></div></div><div class="preview-note"><h3>{t['preview_title']}</h3><p>{t['preview_text']}</p></div><p class="small muted">{t['price_note']}</p></section>
+{gallery}<section class="feature-list">{features}</section><section class="offer"><p class="eyebrow">FREE / PRO</p><h2>{t['offer_title']}</h2><p class="section-lead">{t['offer_intro']}</p><div class="offer-grid"><div><h3>{t['free_title']}</h3><p>{t['free_text']}</p></div><div><h3>{t['pro_title']}</h3><p>{t['pro_text']}</p></div></div><div class="preview-note"><h3>{t['preview_title']}</h3><p>{t['preview_text']}</p></div><p class="small muted">{t['price_note']}</p></section>
 <section class="about"><div><h2>{t['access_title']}</h2><p>{t['access_text']}</p></div><div><p class="eyebrow">{t['reading']}</p><p>{t['legal_intro']}</p>{legal_links}</div></section>'''
         return 'Ledglet · InWestMan', body
     if page == 'support':
