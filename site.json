@@ -11,6 +11,6 @@
   "legal_status": "approved",
   "effective_date": "2026-11-24",
   "billing_available": false,
-  "privacy_status": "draft",
-  "privacy_effective_date": null
+  "privacy_status": "approved",
+  "privacy_effective_date": "2026-12-10"
 }
