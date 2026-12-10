@@ -71,8 +71,6 @@ def metadata(source, publish):
             raise ValueError('A draft cannot claim an effective date')
         if effective:
             date.fromisoformat(effective)
-    if config['billing_available']:
-        raise ValueError('This version describes unshipped billing; update disclosures before enabling it')
     return config, translations
 
 

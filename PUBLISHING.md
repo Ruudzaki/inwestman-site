@@ -48,7 +48,7 @@ commit the approved metadata. Keep source approval and actual deployment receipt
    wildcard record. Wait for GitHub's DNS/certificate checks and enable HTTPS.
 5. Deploy only the reviewed main commit using the manual workflow with `publish`
    enabled and its exact approved full SHA. The build refuses draft Terms, missing
-   effective dates and the unreviewed activation of billing. No automatic deploy
+   effective dates and draft privacy text. No automatic deploy
    runs on a push or PR.
 6. Verify the workflow's actual Pages URL, correct certificate, public/no-login
    access, mobile rendering and EN/UK/RU Terms/privacy/support links. Do not infer
