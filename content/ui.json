@@ -67,7 +67,7 @@
     "legal_status": "DOCUMENT STATUS",
     "history_intro": "Legal documents are versioned so changes remain visible. English is the editing source; Ukrainian and Russian are maintained for the same legal version.",
     "current_draft": "Current review draft",
-    "draft_changes": "Explains what Ledglet sends when you redeem a Google Play reviewer code and what the service retains.",
+    "draft_changes": "Adds the optional App Lock section: what Ledglet stores about App Lock on the device, and that Android handles your PIN, pattern, password and biometrics.",
     "archive_title": "Previously published privacy policies",
     "archive_text": "Earlier Ledglet and PocketLedger privacy policies are available here for reference.",
     "archive_link": "Read the published policy from 8 November 2026",
@@ -79,9 +79,10 @@
     "back_product": "Back to Ledglet",
     "page_description": "Independent apps by Kostiantyn Bilous. Explore Ledglet and find support, privacy and terms.",
     "current_version": "Current version",
-    "release_changes": "Explains what Ledglet sends when you redeem a Google Play reviewer code and what the service retains.",
+    "release_changes": "Adds the optional App Lock section: what Ledglet stores about App Lock on the device, and that Android handles your PIN, pattern, password and biometrics.",
     "hosting_privacy": "GitHub Privacy Statement",
-    "country_privacy_link": "Read Ledglet privacy policy version 2026-11-24.1"
+    "country_privacy_link": "Read Ledglet privacy policy version 2026-11-24.1",
+    "reviewer_privacy_link": "Read Ledglet privacy policy version 2026-12-03"
   },
   "uk": {
     "lang_name": "Українська",
@@ -151,7 +152,7 @@
     "legal_status": "СТАТУС ДОКУМЕНТА",
     "history_intro": "Юридичні документи мають версії, щоб зміни залишалися видимими. Англійська — мова редагування; українська й російська підтримуються для тієї самої юридичної версії.",
     "current_draft": "Поточний проєкт для перевірки",
-    "draft_changes": "Пояснено, що Ledglet надсилає під час активації коду для перевірки Google Play і які дані зберігає служба.",
+    "draft_changes": "Додано розділ про необов’язкове блокування застосунку: що Ledglet зберігає про блокування на пристрої та що Android обробляє ваш PIN-код, графічний ключ, пароль і біометричні дані.",
     "archive_title": "Раніше опубліковані політики конфіденційності",
     "archive_text": "Тут доступні попередні політики конфіденційності Ledglet і PocketLedger.",
     "archive_link": "Читати опубліковану політику від 8 листопада 2026 року",
@@ -163,9 +164,10 @@
     "back_product": "Повернутися до Ledglet",
     "page_description": "Незалежні застосунки від Kostiantyn Bilous. Ledglet, підтримка, конфіденційність та умови.",
     "current_version": "Поточна версія",
-    "release_changes": "Пояснено, що Ledglet надсилає під час активації коду для перевірки Google Play і які дані зберігає служба.",
+    "release_changes": "Додано розділ про необов’язкове блокування застосунку: що Ledglet зберігає про блокування на пристрої та що Android обробляє ваш PIN-код, графічний ключ, пароль і біометричні дані.",
     "hosting_privacy": "Заява GitHub про конфіденційність",
-    "country_privacy_link": "Читати політику конфіденційності Ledglet версії 2026-11-24.1"
+    "country_privacy_link": "Читати політику конфіденційності Ledglet версії 2026-11-24.1",
+    "reviewer_privacy_link": "Читати політику конфіденційності Ledglet версії 2026-12-03"
   },
   "ru": {
     "lang_name": "Русский",
@@ -235,7 +237,7 @@
     "legal_status": "СТАТУС ДОКУМЕНТА",
     "history_intro": "Юридические документы имеют версии, чтобы изменения оставались видимыми. Английский — язык редактирования; украинский и русский поддерживаются для той же юридической версии.",
     "current_draft": "Текущий проект для проверки",
-    "draft_changes": "Уточнено, что Ledglet отправляет при активации кода для проверки Google Play и какие данные хранит служба.",
+    "draft_changes": "Добавлен раздел о необязательной блокировке приложения: что Ledglet хранит о блокировке на устройстве и что Android обрабатывает ваш PIN-код, графический ключ, пароль и биометрические данные.",
     "archive_title": "Ранее опубликованные политики конфиденциальности",
     "archive_text": "Здесь доступны предыдущие политики конфиденциальности Ledglet и PocketLedger.",
     "archive_link": "Читать опубликованную политику от 8 ноября 2026 года",
@@ -247,8 +249,9 @@
     "back_product": "Вернуться к Ledglet",
     "page_description": "Независимые приложения от Kostiantyn Bilous. Ledglet, поддержка, конфиденциальность и условия.",
     "current_version": "Текущая версия",
-    "release_changes": "Уточнено, что Ledglet отправляет при активации кода для проверки Google Play и какие данные хранит служба.",
+    "release_changes": "Добавлен раздел о необязательной блокировке приложения: что Ledglet хранит о блокировке на устройстве и что Android обрабатывает ваш PIN-код, графический ключ, пароль и биометрические данные.",
     "hosting_privacy": "Заявление GitHub о конфиденциальности",
-    "country_privacy_link": "Читать политику конфиденциальности Ledglet версии 2026-11-24.1"
+    "country_privacy_link": "Читать политику конфиденциальности Ledglet версии 2026-11-24.1",
+    "reviewer_privacy_link": "Читать политику конфиденциальности Ledglet версии 2026-12-03"
   }
 }
