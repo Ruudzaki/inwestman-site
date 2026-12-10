@@ -432,6 +432,39 @@ summary {
 .product-art.large img {
   width: 120px;
 }
+.screens {
+  border-top: 1px solid var(--line);
+  padding-block: 60px 50px;
+}
+.screens h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+.screen-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.screen-strip figure {
+  margin: 0;
+}
+.screen-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.screen-strip figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
 .feature-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -675,6 +708,16 @@ summary {
   }
   .product-hero {
     gap: 40px;
+  }
+  .screen-strip {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 12px;
+  }
+  .screen-strip li {
+    flex: 0 0 220px;
+    scroll-snap-align: start;
   }
   .legal-layout {
     grid-template-columns: 210px minmax(0, 1fr);
