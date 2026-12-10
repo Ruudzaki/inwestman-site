@@ -54,7 +54,7 @@ class PublisherSiteTest(unittest.TestCase):
 
     def test_every_page_has_equivalent_languages_and_accessible_landmarks(self):
         pages = list(self.output.rglob('*.html'))
-        self.assertEqual(30, len(pages))
+        self.assertEqual(33, len(pages))
         for page in pages:
             text = page.read_text()
             document = Document(text)
@@ -205,6 +205,29 @@ class PublisherSiteTest(unittest.TestCase):
                 self.assertNotIn('google-play-reviewer-access', country)
                 self.assertIn('id="google-play-reviewer-access"', current)
                 self.assertIn('href="#google-play-reviewer-access"', current)
+
+    def test_app_lock_disclosure_is_in_current_policy_and_previous_version_is_archived(self):
+        app_lock_disclosures = {
+            'en': 'Android handles your PIN, pattern, password and biometrics.',
+            'uk': 'Android обробляє ваш PIN-код, графічний ключ, пароль і біометричні дані.',
+            'ru': 'Android обрабатывает ваш PIN-код, графический ключ, пароль и биометрические данные.',
+        }
+        for lang, disclosure in app_lock_disclosures.items():
+            with self.subTest(lang=lang):
+                prefix = '' if lang == 'en' else f'{lang}/'
+                product = self.output / prefix / 'products/ledglet'
+                current = (product / 'privacy/index.html').read_text()
+                self.assertIn(disclosure, current)
+                self.assertIn('id="optional-app-lock"', current)
+                self.assertIn('href="#optional-app-lock"', current)
+                reviewer = (product / 'legal-history/2026-12-03/privacy/index.html').read_text()
+                self.assertNotIn(disclosure, reviewer)
+                self.assertNotIn('optional-app-lock', reviewer)
+                self.assertIn('id="google-play-reviewer-access"', reviewer)
+                self.assertIn('data-legal-status="archived"', reviewer)
+                self.assertIn('<dd>2026-12-03</dd>', reviewer)
+                history = (product / 'legal-history/index.html').read_text()
+                self.assertIn('legal-history/2026-12-03/privacy/', history)
 
 
 if __name__ == '__main__':
