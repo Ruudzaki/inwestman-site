@@ -238,19 +238,12 @@ summary {
   background-size: 42px 42px;
   opacity: 0.6;
 }
-.art-monogram {
+.art-mark {
   position: relative;
-  font-family: Georgia, serif;
-  font-size: 148px;
-  letter-spacing: -0.09em;
-  font-style: italic;
-  line-height: 0.82;
-  transform: rotate(-8deg);
-  color: var(--accent);
-}
-.art-monogram span {
-  display: block;
-  margin-left: 32px;
+  width: 46%;
+  height: auto;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 18%);
+  border-radius: 23%;
 }
 .art-caption {
   position: absolute;
@@ -696,9 +689,6 @@ summary {
   }
   .hero-art {
     aspect-ratio: 1/1.25;
-  }
-  .art-monogram {
-    font-size: 115px;
   }
   .product-copy {
     padding: 30px;
