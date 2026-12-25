@@ -13,6 +13,7 @@ ARCHIVED_PRIVACY = {
     'previous_privacy': '2026-11-24',
     'country_privacy': '2026-11-24.1',
     'reviewer_privacy': '2026-12-03',
+    'lock_privacy': '2026-12-10',
 }
 CURRENT_PRIVACY_PAGES = ('privacy', 'history')
 PRODUCT_FEATURES = ('quick', 'accounts', 'history', 'reports', 'data', 'demo')
@@ -129,6 +130,7 @@ def page_body(source, lang, page, t, config):
         archive_links = ''.join(
             f'<li>{link(route(lang, archive_page), t[label], "text-link")}</li>'
             for archive_page, label in (
+                ('lock_privacy', 'lock_privacy_link'),
                 ('reviewer_privacy', 'reviewer_privacy_link'),
                 ('country_privacy', 'country_privacy_link'),
                 ('previous_privacy', 'previous_privacy_link'),
