@@ -66,12 +66,11 @@ class PublisherSiteTest(unittest.TestCase):
             for tag in ('script', 'form', 'iframe', 'video'):
                 self.assertNotIn(tag, document.tags, page)
 
-    def test_prelaunch_contact_and_preview_rate_limit_disclosure(self):
+    def test_open_beta_link_and_preview_rate_limit_disclosure(self):
         for lang, phrase in (('en', 'rolling ten-second window'), ('uk', 'останні десять секунд'), ('ru', 'последние десять секунд')):
             with self.subTest(lang=lang):
                 product = self.output / ('' if lang == 'en' else lang) / 'products/ledglet'
-                self.assertNotIn('https://play.google.com/apps/testing/', (product / 'index.html').read_text())
-                self.assertIn('mailto:support@inwestman.uk', (product / 'index.html').read_text())
+                self.assertIn('href="https://play.google.com/apps/testing/uk.inwestman.pocketledger"', (product / 'index.html').read_text())
                 self.assertIn(phrase, (product / 'privacy/index.html').read_text())
                 self.assertIn('legal-history/2026-12-10/privacy/', (product / 'legal-history/index.html').read_text())
                 archive = (product / 'legal-history/2026-12-10/privacy/index.html').read_text()
