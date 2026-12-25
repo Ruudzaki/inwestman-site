@@ -54,7 +54,7 @@ class PublisherSiteTest(unittest.TestCase):
 
     def test_every_page_has_equivalent_languages_and_accessible_landmarks(self):
         pages = list(self.output.rglob('*.html'))
-        self.assertEqual(36, len(pages))
+        self.assertEqual(39, len(pages))
         for page in pages:
             text = page.read_text()
             document = Document(text)
@@ -78,6 +78,24 @@ class PublisherSiteTest(unittest.TestCase):
                 self.assertIn('data-legal-status="archived"', archive)
                 self.assertIn('id="optional-app-lock"', archive)
                 self.assertNotIn(phrase, archive)
+
+    def test_paid_revocations_and_previous_preview_policy(self):
+        for lang, retention, refund in (
+            ('en', 'for as long as we support Pro', 'A refund alone'),
+            ('uk', 'доки ми підтримуємо Pro', 'Саме по собі повернення коштів'),
+            ('ru', 'пока мы поддерживаем Pro', 'Сам по себе возврат денег'),
+        ):
+            with self.subTest(lang=lang):
+                product = self.output / ('' if lang == 'en' else lang) / 'products/ledglet'
+                current = (product / 'privacy/index.html').read_text()
+                self.assertIn(retention, current)
+                self.assertIn(refund, current)
+                self.assertIn('legal-history/2026-12-25/privacy/', (product / 'legal-history/index.html').read_text())
+                previous = (product / 'legal-history/2026-12-25/privacy/index.html').read_text()
+                self.assertIn('data-legal-status="archived"', previous)
+                self.assertIn('Cloudflare D1', previous)
+                self.assertNotIn(retention, previous)
+                self.assertNotIn(refund, previous)
 
     def test_all_local_links_assets_and_fragment_targets_resolve(self):
         for page in self.output.rglob('*.html'):

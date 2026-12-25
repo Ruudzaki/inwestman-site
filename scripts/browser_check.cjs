@@ -26,6 +26,7 @@ const path = require("node:path");
     "products/ledglet/legal-history/2026-11-24.1/privacy/",
     "products/ledglet/legal-history/2026-12-03/privacy/",
     "products/ledglet/legal-history/2026-12-10/privacy/",
+    "products/ledglet/legal-history/2026-12-25/privacy/",
   ];
   const results = [];
   try {
