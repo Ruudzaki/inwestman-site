@@ -61,7 +61,7 @@
     "legal_status": "DOCUMENT STATUS",
     "history_intro": "Legal documents are versioned so changes remain visible. English is the editing source; Ukrainian and Russian are maintained for the same legal version.",
     "current_draft": "Current review draft",
-    "draft_changes": "Explains how the service limits repeated requests to start or recover Pro Preview.",
+    "draft_changes": "Explains how Ledglet checks for revoked Pro purchases and how long we keep a record of each revocation.",
     "archive_title": "Previously published privacy policies",
     "archive_text": "Earlier Ledglet and PocketLedger privacy policies are available here for reference.",
     "archive_link": "Read the published policy from 8 November 2026",
@@ -73,7 +73,7 @@
     "back_product": "Back to Ledglet",
     "page_description": "Independent apps by Kostiantyn Bilous. Explore Ledglet and find support, privacy and terms.",
     "current_version": "Current version",
-    "release_changes": "Explains how the service limits repeated requests to start or recover Pro Preview.",
+    "release_changes": "Explains how Ledglet checks for revoked Pro purchases and how long we keep a record of each revocation.",
     "hosting_privacy": "GitHub Privacy Statement",
     "country_privacy_link": "Read Ledglet privacy policy version 2026-11-24.1",
     "reviewer_privacy_link": "Read Ledglet privacy policy version 2026-12-03",
@@ -102,7 +102,8 @@
     "screen_currency_alt": "Euro savings account with an operation converted from euros to dollars",
     "screen_budgets": "Category Budgets (Pro)",
     "screen_budgets_alt": "Monthly budgets with expense budgets, income goals and spending per category",
-    "lock_privacy_link": "Read Ledglet privacy policy version 2026-12-10"
+    "lock_privacy_link": "Read Ledglet privacy policy version 2026-12-10",
+    "preview_privacy_link": "Read Ledglet privacy policy version 2026-12-25"
   },
   "uk": {
     "lang_name": "Українська",
@@ -166,7 +167,7 @@
     "legal_status": "СТАТУС ДОКУМЕНТА",
     "history_intro": "Юридичні документи мають версії, щоб зміни залишалися видимими. Англійська — мова редагування; українська й російська підтримуються для тієї самої юридичної версії.",
     "current_draft": "Поточний проєкт для перевірки",
-    "draft_changes": "Пояснюємо, як сервіс обмежує частоту запитів на активацію та відновлення пробного доступу до Pro.",
+    "draft_changes": "Пояснюємо, як Ledglet перевіряє відкликані покупки Pro та скільки часу ми зберігаємо відомості про кожне відкликання.",
     "archive_title": "Раніше опубліковані політики конфіденційності",
     "archive_text": "Тут доступні попередні політики конфіденційності Ledglet і PocketLedger.",
     "archive_link": "Читати опубліковану політику від 8 листопада 2026 року",
@@ -178,7 +179,7 @@
     "back_product": "Повернутися до Ledglet",
     "page_description": "Незалежні застосунки від Kostiantyn Bilous. Ledglet, підтримка, конфіденційність та умови.",
     "current_version": "Поточна версія",
-    "release_changes": "Пояснюємо, як сервіс обмежує частоту запитів на активацію та відновлення пробного доступу до Pro.",
+    "release_changes": "Пояснюємо, як Ledglet перевіряє відкликані покупки Pro та скільки часу ми зберігаємо відомості про кожне відкликання.",
     "hosting_privacy": "Заява GitHub про конфіденційність",
     "country_privacy_link": "Читати політику конфіденційності Ledglet версії 2026-11-24.1",
     "reviewer_privacy_link": "Читати політику конфіденційності Ledglet версії 2026-12-03",
@@ -207,7 +208,8 @@
     "screen_currency_alt": "Рахунок заощаджень у євро з операцією обміну євро на долари",
     "screen_budgets": "Бюджети за категоріями (Pro)",
     "screen_budgets_alt": "Бюджети на місяць: бюджети витрат, цілі доходів і витрати за категоріями",
-    "lock_privacy_link": "Читати політику конфіденційності Ledglet версії 2026-12-10"
+    "lock_privacy_link": "Читати політику конфіденційності Ledglet версії 2026-12-10",
+    "preview_privacy_link": "Читати політику конфіденційності Ledglet версії 2026-12-25"
   },
   "ru": {
     "lang_name": "Русский",
@@ -271,7 +273,7 @@
     "legal_status": "СТАТУС ДОКУМЕНТА",
     "history_intro": "Юридические документы имеют версии, чтобы изменения оставались видимыми. Английский — язык редактирования; украинский и русский поддерживаются для той же юридической версии.",
     "current_draft": "Текущий проект для проверки",
-    "draft_changes": "Объясняем, как сервис ограничивает частоту запросов на активацию и восстановление пробного доступа к Pro.",
+    "draft_changes": "Объясняем, как Ledglet проверяет отозванные покупки Pro и как долго мы храним сведения о каждом отзыве.",
     "archive_title": "Ранее опубликованные политики конфиденциальности",
     "archive_text": "Здесь доступны предыдущие политики конфиденциальности Ledglet и PocketLedger.",
     "archive_link": "Читать опубликованную политику от 8 ноября 2026 года",
@@ -283,7 +285,7 @@
     "back_product": "Вернуться к Ledglet",
     "page_description": "Независимые приложения от Kostiantyn Bilous. Ledglet, поддержка, конфиденциальность и условия.",
     "current_version": "Текущая версия",
-    "release_changes": "Объясняем, как сервис ограничивает частоту запросов на активацию и восстановление пробного доступа к Pro.",
+    "release_changes": "Объясняем, как Ledglet проверяет отозванные покупки Pro и как долго мы храним сведения о каждом отзыве.",
     "hosting_privacy": "Заявление GitHub о конфиденциальности",
     "country_privacy_link": "Читать политику конфиденциальности Ledglet версии 2026-11-24.1",
     "reviewer_privacy_link": "Читать политику конфиденциальности Ledglet версии 2026-12-03",
@@ -312,6 +314,7 @@
     "screen_currency_alt": "Сберегательный счёт в евро с операцией обмена евро на доллары",
     "screen_budgets": "Бюджеты по категориям (Pro)",
     "screen_budgets_alt": "Бюджеты на месяц: бюджеты расходов, цели доходов и расходы по категориям",
-    "lock_privacy_link": "Читать политику конфиденциальности Ledglet версии 2026-12-10"
+    "lock_privacy_link": "Читать политику конфиденциальности Ledglet версии 2026-12-10",
+    "preview_privacy_link": "Читать политику конфиденциальности Ledglet версии 2026-12-25"
   }
 }
