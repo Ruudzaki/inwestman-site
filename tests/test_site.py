@@ -54,7 +54,7 @@ class PublisherSiteTest(unittest.TestCase):
 
     def test_every_page_has_equivalent_languages_and_accessible_landmarks(self):
         pages = list(self.output.rglob('*.html'))
-        self.assertEqual(33, len(pages))
+        self.assertEqual(36, len(pages))
         for page in pages:
             text = page.read_text()
             document = Document(text)
@@ -65,6 +65,19 @@ class PublisherSiteTest(unittest.TestCase):
             self.assertEqual(3, text.count('rel="alternate" hreflang='), page)
             for tag in ('script', 'form', 'iframe', 'video'):
                 self.assertNotIn(tag, document.tags, page)
+
+    def test_prelaunch_contact_and_preview_rate_limit_disclosure(self):
+        for lang, phrase in (('en', 'rolling ten-second window'), ('uk', 'останні десять секунд'), ('ru', 'последние десять секунд')):
+            with self.subTest(lang=lang):
+                product = self.output / ('' if lang == 'en' else lang) / 'products/ledglet'
+                self.assertNotIn('https://play.google.com/apps/testing/', (product / 'index.html').read_text())
+                self.assertIn('mailto:support@inwestman.uk', (product / 'index.html').read_text())
+                self.assertIn(phrase, (product / 'privacy/index.html').read_text())
+                self.assertIn('legal-history/2026-12-10/privacy/', (product / 'legal-history/index.html').read_text())
+                archive = (product / 'legal-history/2026-12-10/privacy/index.html').read_text()
+                self.assertIn('data-legal-status="archived"', archive)
+                self.assertIn('id="optional-app-lock"', archive)
+                self.assertNotIn(phrase, archive)
 
     def test_all_local_links_assets_and_fragment_targets_resolve(self):
         for page in self.output.rglob('*.html'):
