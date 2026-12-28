@@ -42,7 +42,8 @@ a:hover {
   color: var(--accent);
 }
 a:focus-visible,
-summary:focus-visible {
+summary:focus-visible,
+.screen-strip:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 5px;
   border-radius: 2px;
@@ -410,6 +411,9 @@ summary {
 .product-hero h1 {
   margin-bottom: 16px;
 }
+.product-hero .button {
+  text-wrap: balance;
+}
 .product-hero .lead {
   margin-top: 26px;
 }
@@ -464,6 +468,11 @@ summary {
   gap: 40px;
   padding-block: 30px 70px;
   border-top: 1px solid var(--line);
+}
+.feature-list h2 {
+  grid-column: 1 / -1;
+  font-family: Georgia, serif;
+  font-weight: 400;
 }
 .feature-number {
   display: block;

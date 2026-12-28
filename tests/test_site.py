@@ -112,6 +112,29 @@ class PublisherSiteTest(unittest.TestCase):
                 if parsed.fragment:
                     self.assertIn(parsed.fragment, Document(target.read_text()).ids, (page, link))
 
+    def test_product_discovery_and_signup_are_localized(self):
+        translations = json.loads((self.source / 'content/ui.json').read_text())
+        for lang, term in (('en', 'Expense Tracker'), ('uk', 'облік витрат'), ('ru', 'учёт расходов')):
+            with self.subTest(lang=lang):
+                prefix = '' if lang == 'en' else lang + '/'
+                t = translations[lang]
+                page = (self.output / prefix / 'products/ledglet/index.html').read_text()
+                self.assertIn(f'<title>Ledglet — {term}', page)
+                self.assertIn(f'<meta name="description" content="{t["product_pitch"]}">', page)
+                home = (self.output / prefix / 'index.html').read_text()
+                self.assertIn(f'<meta name="description" content="{t["page_description"]}">', home)
+                self.assertIn('<h1>Ledglet</h1>', page)
+                self.assertIn('class="screen-strip" tabindex="0" aria-labelledby="screens-title"', page)
+                self.assertIn(f'<figcaption>{t["reports_label"]}</figcaption>', page)
+                self.assertIn('(Pro)', t['reports_label'])
+                features = page.split(f'<h2>{t["features_title"]}</h2>')[1].split('</section>')[0]
+                self.assertEqual(features.count('<h3>'), 6)
+                self.assertIn(f'<h3>{t["reports_label"]}</h3>', features)
+                self.assertLess(page.index(t['features_title']), page.index(t['comparison_text']))
+                self.assertIn(f'href="/{prefix}support/" class="">{t["contact_support"]}</a>', page)
+                for key in ('access_cta', 'setup_text', 'backup_note', 'feedback_note', 'preview_text'):
+                    self.assertIn(t[key], page)
+
     def test_product_page_shows_demo_screenshots_with_translated_alt_text(self):
         alts = {}
         for lang in ('en', 'uk', 'ru'):
