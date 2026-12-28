@@ -114,11 +114,14 @@ def page_body(source, lang, page, t, config):
             f'<li><figure><img src="/assets/screens/{file}.webp" width="540" height="1200" loading="lazy" decoding="async" alt="{escape(t[key + "_alt"], quote=True)}"><figcaption>{t[key]}</figcaption></figure></li>'
             for file, key in PRODUCT_SCREENS
         )
-        gallery = f'<section class="screens" aria-labelledby="screens-title"><p class="eyebrow">{t["screens_label"]}</p><h2 id="screens-title">{t["screens_title"]}</h2><p class="section-lead">{t["screens_note"]}</p><ul class="screen-strip">{screens}</ul></section>'
+        gallery = f'<section class="screens" aria-labelledby="screens-title"><p class="eyebrow">{t["screens_label"]}</p><h2 id="screens-title">{t["screens_title"]}</h2><p class="section-lead">{t["screens_note"]}</p><ul class="screen-strip" tabindex="0" aria-labelledby="screens-title">{screens}</ul></section>'
         body = f'''<section class="product-hero"><div><p class="eyebrow">{t['product_tag']}</p><h1>Ledglet</h1>{badge}<p class="lead">{t['product_pitch']}</p><p>{t['product_detail']}</p>{link('https://play.google.com/apps/testing/uk.inwestman.pocketledger', t['access_cta'] + ' <span aria-hidden="true">→</span>', 'button')}</div><div class="product-art large" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></section>
-{gallery}<section class="feature-list">{features}</section><section class="offer"><p class="eyebrow">FREE / PRO</p><h2>{t['offer_title']}</h2><p class="section-lead">{t['offer_intro']}</p><div class="offer-grid"><div><h3>{t['free_title']}</h3><p>{t['free_text']}</p></div><div><h3>{t['pro_title']}</h3><p>{t['pro_text']}</p></div></div><div class="preview-note"><h3>{t['preview_title']}</h3><p>{t['preview_text']}</p></div><p class="small muted">{t['price_note']}</p></section>
-<section class="about"><div><h2>{t['access_title']}</h2><p>{t['access_text']}</p></div><div><p class="eyebrow">{t['reading']}</p><p>{t['legal_intro']}</p>{legal_links}</div></section>'''
-        return 'Ledglet · InWestMan', body
+{gallery}
+<section class="feature-list"><h2>{t['features_title']}</h2>{features}</section>
+<section class="about"><h2>{t['comparison_title']}</h2><p>{t['comparison_text']}</p></section>
+<section class="offer"><p class="eyebrow">FREE / PRO</p><h2>{t['offer_title']}</h2><p class="section-lead">{t['offer_intro']}</p><div class="offer-grid"><div><h3>{t['free_title']}</h3><p>{t['free_text']}</p></div><div><h3>{t['pro_title']}</h3><p>{t['pro_text']}</p></div></div><div class="preview-note"><h3>{t['preview_title']}</h3><p>{t['preview_text']}</p></div><p class="small muted">{t['price_note']}</p></section>
+<section class="about"><div><h2>{t['access_title']}</h2><p>{t['access_text']}</p><p>{t['setup_text']}</p><p>{t['backup_note']}</p><p>{link(support, t['contact_support'])}. {t['feedback_note']}</p></div><div><p class="eyebrow">{t['reading']}</p><p>{t['legal_intro']}</p>{legal_links}</div></section>'''
+        return t['product_page_title'], body
     if page == 'support':
         return t['support'], f'<section class="page-intro"><p class="eyebrow">INWESTMAN / LEDGLET</p><h1>{t["support_title"]}</h1><p class="lead">{t["support_intro"]}</p>{link("mailto:support@inwestman.uk", "support@inwestman.uk", "email-link")}</section><section class="reading-copy"><p>{t["support_guidance"]}</p><p>{t["support_promise"]}</p>{link(route(lang,"website_privacy"),t["website_privacy"],"text-link")}</section>'
     if page == 'website_privacy':
@@ -159,6 +162,7 @@ def page_body(source, lang, page, t, config):
 def render(source, lang, page, config, translations):
     t = translations[lang]
     title, body = page_body(source, lang, page, t, config)
+    description = t['product_pitch'] if page == 'product' else t['page_description']
     origin = config['origin']
     canonical = origin + route(lang, page)
     status, effective = (
@@ -187,7 +191,7 @@ def render(source, lang, page, config, translations):
     banner = f'<div class="draft-banner" role="status">{t["draft"]}</div>' if is_draft else ''
     robots = 'noindex, nofollow' if is_draft or archive_version else 'index, follow'
     return f'''<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(t['page_description'],quote=True)}"><meta name="robots" content="{robots}"><meta name="color-scheme" content="light dark"><link rel="canonical" href="{canonical}">{alternates}<link rel="stylesheet" href="/assets/site.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"></head>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}"><meta name="robots" content="{robots}"><meta name="color-scheme" content="light dark"><link rel="canonical" href="{canonical}">{alternates}<link rel="stylesheet" href="/assets/site.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"></head>
 <body><a class="skip" href="#main">{t['skip']}</a>{banner}<header class="site-header"><a class="wordmark" href="{route(lang,'home')}" aria-label="InWestMan · {t['home']}">InWestMan<span class="brand-dot">.</span></a><nav aria-label="{t['menu']}">{navigation}</nav><nav class="languages" aria-label="{t['language']}">{languages}</nav></header>
 <main id="main" class="site-main">{body}</main><footer class="site-footer"><div><a class="wordmark" href="{route(lang,'home')}">InWestMan<span class="brand-dot">.</span></a><p>{t['footer_text']}</p><p class="small">© 2026 {t['operator']}</p></div><div class="footer-links">{link(route(lang,'support'),t['support'])}{link(route(lang,'privacy'),t['privacy'])}{link(route(lang,'terms'),t['terms'])}{link(route(lang,'history'),t['history'])}{link(route(lang,'website_privacy'),t['website_privacy'])}{link('https://github.com/Ruudzaki','GitHub →')}</div></footer></body></html>\n'''
 
