@@ -3,6 +3,77 @@ const { chromium } = require("playwright");
 const fs = require("node:fs");
 const path = require("node:path");
 
+// Android shows Georgia as Noto Serif, which is wider. Check headings in that
+// font: the home headline takes two lines and no word breaks in the middle.
+async function checkHeadings(browser, origin, routes) {
+  const failures = new Set();
+  // Phones have no scrollbar, so the same width leaves a different column.
+  for (const [isMobile, widths] of [
+    [true, [320, 360, 390, 440]],
+    [
+      false,
+      [320, 360, 390, 440, 500, 650, 651, 768, 900, 901, 1000, 1280, 1440],
+    ],
+  ]) {
+    const page = await browser.newPage({
+      isMobile,
+      viewport: { width: widths[0], height: 900 },
+    });
+    for (const lang of ["en", "uk", "ru"]) {
+      for (const route of routes) {
+        const url = (lang === "en" ? "/" : `/${lang}/`) + route;
+        await page.goto(origin + url);
+        await page.evaluate(async () => {
+          const font = new FontFace(
+            "Georgia",
+            'local("NotoSerif-Regular"), local("Noto Serif Regular"), local("Noto Serif")',
+          );
+          await font.load().catch(() => {
+            throw new Error("Install Noto Serif (Debian: fonts-noto-core)");
+          });
+          document.fonts.add(font);
+        });
+        for (const width of widths) {
+          await page.setViewportSize({ width, height: 900 });
+          const { lines, broken } = await page.evaluate(() => {
+            const h1 = document.querySelector("h1");
+            const range = document.createRange();
+            const broken = [];
+            for (const heading of document.querySelectorAll("h1, h2, h3")) {
+              const walker = document.createTreeWalker(
+                heading,
+                NodeFilter.SHOW_TEXT,
+              );
+              while (walker.nextNode()) {
+                const text = walker.currentNode;
+                for (const word of text.data.matchAll(/[\p{L}\p{N}]+/gu)) {
+                  range.setStart(text, word.index);
+                  range.setEnd(text, word.index + word[0].length);
+                  const tops = [...range.getClientRects()].map((r) => r.top);
+                  if (new Set(tops).size > 1) broken.push(word[0]);
+                }
+              }
+            }
+            return {
+              lines: Math.round(
+                h1.getBoundingClientRect().height /
+                  parseFloat(getComputedStyle(h1).lineHeight),
+              ),
+              broken,
+            };
+          });
+          if (route === "" && lines !== 2)
+            failures.add(`Headline takes ${lines} lines at ${width}px: ${url}`);
+          for (const word of broken)
+            failures.add(`Heading splits "${word}" at ${width}px: ${url}`);
+        }
+      }
+    }
+    await page.close();
+  }
+  if (failures.size) throw new Error([...failures].join("\n"));
+}
+
 async function checkReloads(browser, origin) {
   const failures = [];
   const desktop = await browser.newPage();
@@ -106,6 +177,7 @@ async function checkReloads(browser, origin) {
   const results = [];
   try {
     await checkReloads(browser, origin);
+    await checkHeadings(browser, origin, routes);
     for (const [label, width, height, scheme] of [
       ["desktop", 1440, 1100, "light"],
       ["mobile", 390, 844, "light"],
@@ -177,7 +249,7 @@ async function checkReloads(browser, origin) {
       JSON.stringify({ pages: results.length, results }, null, 2) + "\n",
     );
     console.log(
-      `PASS: ${results.length} page/viewport/theme checks; stable reloads, language destinations, keyboard skip link, no overflow, no third-party requests.`,
+      `PASS: ${results.length} page/viewport/theme checks; stable reloads, unbroken headings, language destinations, keyboard skip link, no overflow, no third-party requests.`,
     );
   } finally {
     await browser.close();
