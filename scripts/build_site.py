@@ -8,6 +8,13 @@ from pathlib import Path
 import re
 import shutil
 
+GITHUB = 'https://github.com/Ruudzaki'
+MEDIUM = 'https://sharpassembly.medium.com/'
+DEV = 'https://dev.to/ruudzaki'
+STORY = MEDIUM + 'how-i-built-an-ai-software-factory-with-codex-and-claude-code-d64a1ccab639'
+BETA = 'https://play.google.com/apps/testing/uk.inwestman.pocketledger'
+
+
 ARCHIVED_PRIVACY = {
     'archive': '2026-11-08',
     'previous_privacy': '2026-11-24',
@@ -94,6 +101,54 @@ def legal_article(content, label):
     return f'<div class="legal-layout"><aside class="contents"><details open><summary>{label}</summary><ol>{toc}</ol></details></aside><article class="legal-copy">{content}</article></div>'
 
 
+def discovery_metadata(origin, lang, page, title, description, translations):
+    if page not in ('home', 'product'):
+        return ''
+    t = translations[lang]
+    home = origin + route(lang, 'home')
+    url = origin + route(lang, page)
+    image = f'{origin}/assets/share-{page}.png'
+    label = 'Ledglet' if page == 'product' else 'InWestMan'
+    person = origin + '/#developer'
+    brand = origin + '/#brand'
+    graph = [
+        {'@type': 'Person', '@id': person, 'name': t['author'], 'url': home,
+         'alternateName': [v['author'] for code, v in translations.items() if code != lang],
+         'sameAs': [GITHUB, MEDIUM, DEV], 'brand': {'@id': brand}},
+        {'@type': 'Brand', '@id': brand, 'name': 'InWestMan', 'url': origin + '/'},
+        {'@type': 'WebSite', '@id': origin + '/#website', 'name': 'InWestMan',
+         'url': origin + '/', 'inLanguage': list(translations), 'publisher': {'@id': person}},
+    ]
+    if page == 'product':
+        graph.extend([
+            {'@type': 'MobileApplication', '@id': origin + '/products/ledglet/#app',
+             'name': 'Ledglet', 'operatingSystem': 'Android', 'applicationCategory': 'FinanceApplication',
+             'description': description, 'url': url, 'image': image, 'installUrl': BETA,
+             'author': {'@id': person}, 'publisher': {'@id': person}, 'subjectOf': {'@type': 'Article', 'url': STORY}},
+            {'@type': 'BreadcrumbList', 'itemListElement': [
+                {'@type': 'ListItem', 'position': 1, 'name': 'InWestMan', 'item': home},
+                {'@type': 'ListItem', 'position': 2, 'name': 'Ledglet', 'item': url},
+            ]},
+        ])
+    # Data only. Never let a translated string terminate the JSON-LD script element.
+    data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)
+    social = {
+        'og:type': 'website', 'og:site_name': 'InWestMan', 'og:url': url, 'og:title': title,
+        'og:description': description, 'og:image': image, 'og:image:alt': label,
+        'og:image:width': '1200', 'og:image:height': '630',
+        'og:locale': {'en': 'en_US', 'uk': 'uk_UA', 'ru': 'ru_RU'}[lang],
+        'twitter:card': 'summary_large_image', 'twitter:image': image, 'twitter:image:alt': label,
+        'twitter:title': title, 'twitter:description': description,
+    }
+    tags = []
+    for key, value in social.items():
+        attr = 'property' if key.startswith('og:') else 'name'
+        tags.append(f'<meta {attr}="{key}" content="{escape(value, quote=True)}">')
+    safe_data = data.replace('<', r'\u003c')
+    tags.append(f'<script type="application/ld+json">{safe_data}</script>')
+    return '\n'.join(tags)
+
+
 def page_body(source, lang, page, t, config):
     product = route(lang, 'product')
     support = route(lang, 'support')
@@ -104,23 +159,28 @@ def page_body(source, lang, page, t, config):
     legal_links = f'<div class="link-row">{link(privacy, t["privacy"])}{link(terms, t["terms"])}{link(route(lang, "history"), t["history"])}</div>'
     if page == 'home':
         title = t['hero']
-        body = f'''<section class="hero"><div><p class="eyebrow">{t['eyebrow']}</p><h1>{title}</h1><p class="lead">{t['intro']}</p><div class="actions">{link(product, t['explore'] + ' <span aria-hidden="true">→</span>', 'button')}{link('https://github.com/Ruudzaki', t['github'], 'text-link')}</div></div><div class="hero-art" aria-hidden="true"><div class="art-grid"></div><img class="art-mark" src="/assets/inwestman-mark.svg" alt="" width="64" height="64"><div class="art-caption">INWESTMAN<br><span>Kostiantyn Bilous</span></div></div></section>
+        body = f'''<section class="hero"><div><p class="eyebrow">{t['eyebrow']}</p><h1>{title}</h1><p class="lead">{t['intro']}</p><div class="actions">{link(product, t['explore'] + ' <span aria-hidden="true">→</span>', 'button')}{link(GITHUB, t['github'], 'text-link')}</div></div><div class="hero-art" aria-hidden="true"><div class="art-grid"></div><img class="art-mark" src="/assets/inwestman-mark.svg" alt="" width="64" height="64"><div class="art-caption">INWESTMAN<br><span>{t['author']}</span></div></div></section>
 <section class="product-section" id="products"><p class="eyebrow">{t['selected']}</p><div class="product-card"><div class="product-copy"><p class="eyebrow">{t['product_tag']}</p><h2>Ledglet {badge}</h2><h3>{t['product_title']}</h3><p>{t['product_intro']}</p>{link(product, t['product_cta'] + ' <span aria-hidden="true">→</span>', 'text-link')}</div><div class="product-art" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></div></section>
-<section class="about"><p class="eyebrow">{t['about_label']}</p><div><h2>{t['about_title']}</h2><p>{t['about_text']}</p>{link(support, t['contact'] + ' <span aria-hidden="true">→</span>', 'text-link')}</div></section>'''
-        return 'InWestMan', body
+<section class="about"><p class="eyebrow">{t['about_label']}</p><div><h2>{t['about_title']}</h2><p>{t['about_text']}</p><div class="link-row">{link(MEDIUM, 'Medium')}{link(DEV, 'DEV')}{link(support, t['contact'] + ' <span aria-hidden="true">→</span>')}</div></div></section>'''
+        return t['home_title'], body
     if page == 'product':
         features = ''.join(f'<div><span class="feature-number">0{i+1}</span><h3>{t[k+"_label"]}</h3><p>{t[k+"_text"]}</p></div>' for i, k in enumerate(PRODUCT_FEATURES))
         screens = ''.join(
             f'<li><figure><img src="/assets/screens/{file}.webp" width="540" height="1200" loading="lazy" decoding="async" alt="{escape(t[key + "_alt"], quote=True)}"><figcaption>{t[key]}</figcaption></figure></li>'
             for file, key in PRODUCT_SCREENS
         )
+        answers = ''.join(
+            f'<details><summary>{escape(question)}</summary><p>{escape(answer)}</p></details>'
+            for question, answer in [*t['questions'], (t['comparison_title'], t['comparison_text'])]
+        )
         gallery = f'<section class="screens" aria-labelledby="screens-title"><p class="eyebrow">{t["screens_label"]}</p><h2 id="screens-title">{t["screens_title"]}</h2><p class="section-lead">{t["screens_note"]}</p><ul class="screen-strip" tabindex="0" aria-labelledby="screens-title">{screens}</ul></section>'
-        body = f'''<section class="product-hero"><div><p class="eyebrow">{t['product_tag']}</p><h1>Ledglet</h1>{badge}<p class="lead">{t['product_pitch']}</p><p>{t['product_detail']}</p>{link('https://play.google.com/apps/testing/uk.inwestman.pocketledger', t['access_cta'] + ' <span aria-hidden="true">→</span>', 'button')}</div><div class="product-art large" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></section>
+        body = f'''<section class="product-hero"><div><p class="eyebrow">{t['product_tag']}</p><h1>Ledglet</h1>{badge}<p class="lead">{t['product_pitch']}</p><p>{t['product_detail']}</p>{link(BETA, t['access_cta'] + ' <span aria-hidden="true">→</span>', 'button')}</div><div class="product-art large" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></section>
 {gallery}
 <section class="feature-list"><h2>{t['features_title']}</h2>{features}</section>
-<section class="about"><h2>{t['comparison_title']}</h2><p>{t['comparison_text']}</p></section>
 <section class="offer"><p class="eyebrow">FREE / PRO</p><h2>{t['offer_title']}</h2><p class="section-lead">{t['offer_intro']}</p><div class="offer-grid"><div><h3>{t['free_title']}</h3><p>{t['free_text']}</p></div><div><h3>{t['pro_title']}</h3><p>{t['pro_text']}</p></div></div><div class="preview-note"><h3>{t['preview_title']}</h3><p>{t['preview_text']}</p></div><p class="small muted">{t['price_note']}</p></section>
-<section class="about"><div><h2>{t['access_title']}</h2><p>{t['access_text']}</p><p>{t['setup_text']}</p><p>{t['backup_note']}</p><p>{link(support, t['contact_support'])}. {t['feedback_note']}</p></div><div><p class="eyebrow">{t['reading']}</p><p>{t['legal_intro']}</p>{legal_links}</div></section>'''
+<section class="about"><div><h2>{t['access_title']}</h2><p>{t['access_text']}</p><p>{t['setup_text']}</p><p>{t['backup_note']}</p><p>{link(support, t['contact_support'])}. {t['feedback_note']}</p></div><div><p class="eyebrow">{t['reading']}</p><p>{t['legal_intro']}</p>{legal_links}</div></section>
+<section class="about faq"><h2>{t['faq_title']}</h2><div>{answers}</div></section>
+<section class="about story"><img src="/assets/software-factory.webp" width="1935" height="813" loading="lazy" decoding="async" alt=""><div><h2>{t['story_title']}</h2><p>{t['story_text']}</p>{link(STORY, t['story_link'] + ' <span aria-hidden="true">→</span>', 'text-link')}</div></section>'''
         return t['product_page_title'], body
     if page == 'support':
         return t['support'], f'<section class="page-intro"><p class="eyebrow">INWESTMAN / LEDGLET</p><h1>{t["support_title"]}</h1><p class="lead">{t["support_intro"]}</p>{link("mailto:support@inwestman.uk", "support@inwestman.uk", "email-link")}</section><section class="reading-copy"><p>{t["support_guidance"]}</p><p>{t["support_promise"]}</p>{link(route(lang,"website_privacy"),t["website_privacy"],"text-link")}</section>'
@@ -164,6 +224,7 @@ def render(source, lang, page, config, translations):
     title, body = page_body(source, lang, page, t, config)
     description = t['product_pitch'] if page == 'product' else t['page_description']
     origin = config['origin']
+    discovery = discovery_metadata(origin, lang, page, title, description, translations)
     canonical = origin + route(lang, page)
     status, effective = (
         privacy_approval(config) if page in CURRENT_PRIVACY_PAGES
@@ -191,9 +252,9 @@ def render(source, lang, page, config, translations):
     banner = f'<div class="draft-banner" role="status">{t["draft"]}</div>' if is_draft else ''
     robots = 'noindex, nofollow' if is_draft or archive_version else 'index, follow'
     return f'''<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}"><meta name="robots" content="{robots}"><meta name="color-scheme" content="light dark"><link rel="canonical" href="{canonical}">{alternates}<link rel="stylesheet" href="/assets/site.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"></head>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}"><meta name="robots" content="{robots}"><meta name="color-scheme" content="light dark"><link rel="canonical" href="{canonical}">{alternates}{discovery}<link rel="stylesheet" href="/assets/site.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"></head>
 <body><a class="skip" href="#main">{t['skip']}</a>{banner}<header class="site-header"><a class="wordmark" href="{route(lang,'home')}" aria-label="InWestMan · {t['home']}">InWestMan<span class="brand-dot">.</span></a><nav aria-label="{t['menu']}">{navigation}</nav><nav class="languages" aria-label="{t['language']}">{languages}</nav></header>
-<main id="main" class="site-main">{body}</main><footer class="site-footer"><div><a class="wordmark" href="{route(lang,'home')}">InWestMan<span class="brand-dot">.</span></a><p>{t['footer_text']}</p><p class="small">© 2026 {t['operator']}</p></div><div class="footer-links">{link(route(lang,'support'),t['support'])}{link(route(lang,'privacy'),t['privacy'])}{link(route(lang,'terms'),t['terms'])}{link(route(lang,'history'),t['history'])}{link(route(lang,'website_privacy'),t['website_privacy'])}{link('https://github.com/Ruudzaki','GitHub →')}</div></footer></body></html>\n'''
+<main id="main" class="site-main">{body}</main><footer class="site-footer"><div><a class="wordmark" href="{route(lang,'home')}">InWestMan<span class="brand-dot">.</span></a><p>{t['footer_text']}</p><p class="small">© 2026 {t['operator']}</p></div><div class="footer-links">{link(route(lang,'support'),t['support'])}{link(route(lang,'privacy'),t['privacy'])}{link(route(lang,'terms'),t['terms'])}{link(route(lang,'history'),t['history'])}{link(route(lang,'website_privacy'),t['website_privacy'])}{link(GITHUB,'GitHub →')}</div></footer></body></html>\n'''
 
 
 def prepare_output(source, output):

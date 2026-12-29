@@ -901,3 +901,28 @@ summary {
     gap: 8px;
   }
 }
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+.faq summary {
+  padding-block: 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.faq summary::marker {
+  color: var(--accent);
+}
+.faq details p {
+  margin-bottom: 20px;
+}
+.story img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+@media (max-width: 650px) {
+  .story img {
+    margin-bottom: 18px;
+  }
+}

@@ -23,14 +23,14 @@
     "product_cta": "Explore Ledglet",
     "beta": "Open beta",
     "product_pitch": "Log expenses offline and keep accounts in different currencies. Your records stay on your phone. No Ledglet account required.",
-    "product_page_title": "Ledglet — Expense Tracker for Android",
+    "product_page_title": "Ledglet — Offline Expense Tracker for Android",
     "product_detail": "Spent $12.34 on groceries? Choose your cash account and the Groceries category, enter the amount and save. Check your balance and account history. Free includes unlimited manual entries.",
     "features_title": "What you can do in Ledglet",
     "comparison_title": "Ledglet or a spreadsheet?",
-    "comparison_text": "Do you share a spreadsheet or use your own formulas? Google Sheets supports shared editing. You can also work offline. In Ledglet, you set a currency for each account and choose an account and category in Quick Entry. Fetching exchange rates requires internet access. Where available, you can buy Pro once through Google Play without a subscription.",
+    "comparison_text": "A spreadsheet lets you share a file and write your own formulas. In Ledglet, you pick an account and a category, enter the amount and save. Ledglet updates your balance for you.",
     "about_label": "A PERSON BEHIND THE PRODUCTS",
     "about_title": "Built independently.<br>Supported personally.",
-    "about_text": "InWestMan is my publishing brand. Ledglet is its first featured app. This site is a place to understand the products, see who makes them and find support and legal information.",
+    "about_text": "I publish my apps under the name InWestMan. I write about the engineering behind them on Medium and DEV.",
     "contact": "Get in touch",
     "access_title": "How to join the beta",
     "access_text": "Open the testing page with your Google Play account. If the beta is available to you, join and install Ledglet.",
@@ -65,7 +65,7 @@
     "not_effective": "Not yet effective",
     "contents": "On this page",
     "operator": "Kostiantyn Bilous, publishing as InWestMan",
-    "footer_text": "Independent apps by Kostiantyn Bilous.",
+    "footer_text": "Independent Android apps.",
     "legal_status": "DOCUMENT STATUS",
     "history_intro": "Legal documents are versioned so changes remain visible. English is the editing source; Ukrainian and Russian are maintained for the same legal version.",
     "current_draft": "Current review draft",
@@ -79,7 +79,7 @@
     "terms_title": "Ledglet Terms of Service",
     "privacy_title": "Ledglet Privacy Policy",
     "back_product": "Back to Ledglet",
-    "page_description": "Independent apps by Kostiantyn Bilous. Explore Ledglet and find support, privacy and terms.",
+    "page_description": "Kostiantyn Bilous develops Ledglet, an offline expense tracker for Android. Explore the app, join the open beta or get support.",
     "current_version": "Current version",
     "release_changes": "Explains how Ledglet checks for revoked Pro purchases and how long we keep a record of each revocation.",
     "hosting_privacy": "GitHub Privacy Statement",
@@ -111,7 +111,43 @@
     "screen_budgets": "Category Budgets (Pro)",
     "screen_budgets_alt": "Monthly budgets with expense budgets, income goals and spending per category",
     "lock_privacy_link": "Read Ledglet privacy policy version 2026-12-10",
-    "preview_privacy_link": "Read Ledglet privacy policy version 2026-12-25"
+    "preview_privacy_link": "Read Ledglet privacy policy version 2026-12-25",
+    "author": "Kostiantyn Bilous",
+    "home_title": "InWestMan — Independent Android Apps by Kostiantyn Bilous",
+    "faq_title": "Questions about Ledglet",
+    "questions": [
+      [
+        "Can I record expenses offline?",
+        "Yes. You can enter expenses and check balances offline. Downloading exchange rates and starting a Pro Preview require an internet connection."
+      ],
+      [
+        "Do I need an account?",
+        "You don’t need a Ledglet account. You use your Google Play account to join the beta and install the app."
+      ],
+      [
+        "Can I keep accounts in different currencies?",
+        "Yes. For example, you can keep a euro account and a dollar account, then see the combined total in your chosen reporting currency."
+      ],
+      [
+        "Can Ledglet record expenses from bank notifications?",
+        "Yes, with Pro. You grant Android notification access and set rules for the apps you choose. Manual entry works without this permission."
+      ],
+      [
+        "Where are my records stored?",
+        "Ledglet stores your ledger in an encrypted database on your phone. You choose where to save any backups you create."
+      ],
+      [
+        "How do I move my ledger to a new phone?",
+        "Create an encrypted backup on your old phone. Transfer the file to the new phone, restore it in Ledglet and check your balances before erasing the old phone."
+      ],
+      [
+        "Is Ledglet free? Do I need a subscription?",
+        "Manual tracking is free. Where available, you can buy Pro once through Google Play. There is no subscription."
+      ]
+    ],
+    "story_title": "How I built Ledglet",
+    "story_text": "One bank notification turned into two expenses. But if I buy two coffees at the same price, I want to keep both purchases. I wrote about how I tested the fix and built Ledglet with Codex and Claude Code.",
+    "story_link": "Read the story on Medium"
   },
   "uk": {
     "lang_name": "Українська",
@@ -127,7 +163,7 @@
     "menu": "Основна навігація",
     "eyebrow": "НЕЗАЛЕЖНЕ ПРОГРАМНЕ ЗАБЕЗПЕЧЕННЯ · INWESTMAN",
     "hero": "Програми для<br>щоденного життя.",
-    "intro": "Я Kostiantyn Bilous, незалежний розробник InWestMan. Створюю практичні застосунки й особисто надаю підтримку.",
+    "intro": "Я Костянтин Білоус, незалежний розробник. Створюю застосунки для Android і сам відповідаю на запитання користувачів.",
     "explore": "Знайомтеся з Ledglet",
     "github": "Мій профіль GitHub",
     "selected": "01 / ПЕРШИЙ ПРОДУКТ",
@@ -137,14 +173,14 @@
     "product_cta": "Докладніше про Ledglet",
     "beta": "Відкрита бета",
     "product_pitch": "Записуйте витрати офлайн і ведіть рахунки в різних валютах. Записи зберігаються на телефоні. Реєстрація в Ledglet не потрібна.",
-    "product_page_title": "Ledglet — облік витрат на Android",
+    "product_page_title": "Ledglet — облік витрат офлайн на Android",
     "product_detail": "Витратили 12,34 долара на продукти? Виберіть рахунок для готівки й категорію «Продукти», введіть суму та збережіть запис. Перевірте залишок та історію рахунку. У безкоштовній версії кількість ручних записів необмежена.",
     "features_title": "Можливості Ledglet",
     "comparison_title": "Ledglet чи електронна таблиця?",
-    "comparison_text": "Ведете спільну таблицю або користуєтеся власними формулами? У Google Таблицях можна разом редагувати один файл. Працювати з таблицями можна й офлайн. У Ledglet для кожного рахунку ви вибираєте валюту, а на екрані швидкого введення — рахунок і категорію. Для завантаження курсів потрібен інтернет. Якщо покупка доступна, Pro можна придбати одним платежем у Google Play без підписки.",
+    "comparison_text": "В електронній таблиці можна працювати разом і додавати власні формули. У Ledglet ви вибираєте рахунок і категорію, вводите суму та зберігаєте запис. Застосунок сам оновлює залишок.",
     "about_label": "ЛЮДИНА ЗА ПРОДУКТАМИ",
     "about_title": "Незалежна розробка.<br>Особиста підтримка.",
-    "about_text": "InWestMan — мій видавничий бренд. Ledglet — його перший представлений застосунок. Тут можна дізнатися про продукти й автора, знайти підтримку та юридичні документи.",
+    "about_text": "Я публікую застосунки під назвою InWestMan. На Medium та DEV пишу про те, як їх розробляю.",
     "contact": "Зв’язатися",
     "access_title": "Як долучитися до тестування",
     "access_text": "Відкрийте сторінку тестування зі своїм обліковим записом Google Play. Якщо бета-версія доступна, долучіться та встановіть Ledglet.",
@@ -178,8 +214,8 @@
     "effective": "Дата набрання чинності",
     "not_effective": "Ще не набрали чинності",
     "contents": "На цій сторінці",
-    "operator": "Kostiantyn Bilous, видавничий бренд InWestMan",
-    "footer_text": "Незалежні застосунки від Kostiantyn Bilous.",
+    "operator": "Костянтин Білоус, видавничий бренд InWestMan",
+    "footer_text": "Незалежні застосунки для Android.",
     "legal_status": "СТАТУС ДОКУМЕНТА",
     "history_intro": "Юридичні документи мають версії, щоб зміни залишалися видимими. Англійська — мова редагування; українська й російська підтримуються для тієї самої юридичної версії.",
     "current_draft": "Поточний проєкт для перевірки",
@@ -193,7 +229,7 @@
     "terms_title": "Умови використання Ledglet",
     "privacy_title": "Політика конфіденційності Ledglet",
     "back_product": "Повернутися до Ledglet",
-    "page_description": "Незалежні застосунки від Kostiantyn Bilous. Ledglet, підтримка, конфіденційність та умови.",
+    "page_description": "Костянтин Білоус розробляє Ledglet — застосунок для обліку витрат офлайн на Android. Дізнайтеся про застосунок, долучіться до бета-тестування або зверніться по допомогу.",
     "current_version": "Поточна версія",
     "release_changes": "Пояснюємо, як Ledglet перевіряє відкликані покупки Pro та скільки часу ми зберігаємо відомості про кожне відкликання.",
     "hosting_privacy": "Заява GitHub про конфіденційність",
@@ -225,7 +261,43 @@
     "screen_budgets": "Бюджети за категоріями (Pro)",
     "screen_budgets_alt": "Бюджети на місяць: бюджети витрат, цілі доходів і витрати за категоріями",
     "lock_privacy_link": "Читати політику конфіденційності Ledglet версії 2026-12-10",
-    "preview_privacy_link": "Читати політику конфіденційності Ledglet версії 2026-12-25"
+    "preview_privacy_link": "Читати політику конфіденційності Ledglet версії 2026-12-25",
+    "author": "Костянтин Білоус",
+    "home_title": "InWestMan — Костянтин Білоус, розробник застосунків для Android",
+    "faq_title": "Запитання про Ledglet",
+    "questions": [
+      [
+        "Чи можна записувати витрати без інтернету?",
+        "Так. Ви можете записувати витрати й перевіряти залишки офлайн. Для завантаження курсів валют і запуску Pro Preview потрібен інтернет."
+      ],
+      [
+        "Чи потрібно реєструватися?",
+        "Створювати обліковий запис у Ledglet не потрібно. Щоб долучитися до бета-тестування й установити застосунок, скористайтеся обліковим записом Google Play."
+      ],
+      [
+        "Чи можна вести рахунки в різних валютах?",
+        "Так. Наприклад, ви можете вести один рахунок у євро, а інший у доларах і бачити загальну суму у вибраній валюті звітів."
+      ],
+      [
+        "Чи може Ledglet записувати витрати зі сповіщень банку?",
+        "Так, у версії Pro. Надайте доступ до сповіщень у налаштуваннях Android і створіть правила для вибраних застосунків. Для ручного введення цей дозвіл не потрібен."
+      ],
+      [
+        "Де зберігаються мої записи?",
+        "Ledglet зберігає записи в зашифрованій базі даних на телефоні. Де зберігати резервні копії, вирішуєте ви."
+      ],
+      [
+        "Як перенести записи на новий телефон?",
+        "Створіть зашифровану резервну копію на старому телефоні. Перенесіть файл на новий телефон і відновіть дані в Ledglet. Перевірте залишки, перш ніж стирати дані зі старого телефона."
+      ],
+      [
+        "Чи можна користуватися Ledglet безплатно? Чи потрібна підписка?",
+        "Вести облік вручну можна безплатно. Якщо Pro доступна у вашому регіоні, її можна придбати одним платежем у Google Play. Підписки немає."
+      ]
+    ],
+    "story_title": "Як я створив Ledglet",
+    "story_text": "Одне сповіщення банку перетворилося на дві витрати. Але якщо я двічі куплю каву за тією самою ціною, хочу бачити обидві покупки. Я написав про те, як перевіряв виправлення й розробляв Ledglet за допомогою Codex і Claude Code.",
+    "story_link": "Читати статтю на Medium англійською"
   },
   "ru": {
     "lang_name": "Русский",
@@ -241,7 +313,7 @@
     "menu": "Основная навигация",
     "eyebrow": "НЕЗАВИСИМОЕ ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ · INWESTMAN",
     "hero": "Программы для<br>повседневной жизни.",
-    "intro": "Я Kostiantyn Bilous, независимый разработчик InWestMan. Создаю практичные приложения и лично оказываю поддержку.",
+    "intro": "Я Константин Белоус, независимый разработчик. Создаю приложения для Android и сам отвечаю на вопросы пользователей.",
     "explore": "Знакомьтесь с Ledglet",
     "github": "Мой профиль GitHub",
     "selected": "01 / ПЕРВЫЙ ПРОДУКТ",
@@ -251,14 +323,14 @@
     "product_cta": "Подробнее о Ledglet",
     "beta": "Открытая бета",
     "product_pitch": "Записывайте расходы офлайн и ведите счета в разных валютах. Записи хранятся на телефоне. Регистрация в Ledglet не нужна.",
-    "product_page_title": "Ledglet — учёт расходов на Android",
+    "product_page_title": "Ledglet — учёт расходов офлайн на Android",
     "product_detail": "Потратили 12,34 доллара на продукты? Выберите счёт для наличных и категорию «Продукты», введите сумму и сохраните запись. Проверьте остаток и историю счёта. В бесплатной версии количество ручных записей не ограничено.",
     "features_title": "Возможности Ledglet",
     "comparison_title": "Ledglet или электронная таблица?",
-    "comparison_text": "Ведёте общую таблицу или пользуетесь своими формулами? В Google Таблицах можно вместе редактировать один файл. Работать с таблицами можно и офлайн. В Ledglet для каждого счёта вы выбираете валюту, а на экране быстрого ввода — счёт и категорию. Для загрузки курсов нужен интернет. Если покупка доступна, Pro можно купить одним платежом в Google Play без подписки.",
+    "comparison_text": "В электронной таблице можно работать вместе и добавлять свои формулы. В Ledglet вы выбираете счёт и категорию, вводите сумму и сохраняете запись. Приложение само обновляет остаток.",
     "about_label": "ЧЕЛОВЕК ЗА ПРОДУКТАМИ",
     "about_title": "Независимая разработка.<br>Личная поддержка.",
-    "about_text": "InWestMan — мой издательский бренд. Ledglet — его первое представленное приложение. Здесь можно узнать о продуктах и авторе, найти поддержку и юридические документы.",
+    "about_text": "Я публикую приложения под именем InWestMan. На Medium и DEV пишу о том, как их разрабатываю.",
     "contact": "Связаться",
     "access_title": "Как присоединиться к тестированию",
     "access_text": "Откройте страницу тестирования со своим аккаунтом Google Play. Если бета-версия доступна, присоединитесь и установите Ledglet.",
@@ -292,8 +364,8 @@
     "effective": "Дата вступления в силу",
     "not_effective": "Ещё не вступили в силу",
     "contents": "На этой странице",
-    "operator": "Kostiantyn Bilous, издательский бренд InWestMan",
-    "footer_text": "Независимые приложения от Kostiantyn Bilous.",
+    "operator": "Константин Белоус, издательский бренд InWestMan",
+    "footer_text": "Независимые приложения для Android.",
     "legal_status": "СТАТУС ДОКУМЕНТА",
     "history_intro": "Юридические документы имеют версии, чтобы изменения оставались видимыми. Английский — язык редактирования; украинский и русский поддерживаются для той же юридической версии.",
     "current_draft": "Текущий проект для проверки",
@@ -307,7 +379,7 @@
     "terms_title": "Условия использования Ledglet",
     "privacy_title": "Политика конфиденциальности Ledglet",
     "back_product": "Вернуться к Ledglet",
-    "page_description": "Независимые приложения от Kostiantyn Bilous. Ledglet, поддержка, конфиденциальность и условия.",
+    "page_description": "Константин Белоус разрабатывает Ledglet — приложение для учёта расходов офлайн на Android. Узнайте о приложении, присоединитесь к бета-тестированию или обратитесь за помощью.",
     "current_version": "Текущая версия",
     "release_changes": "Объясняем, как Ledglet проверяет отозванные покупки Pro и как долго мы храним сведения о каждом отзыве.",
     "hosting_privacy": "Заявление GitHub о конфиденциальности",
@@ -339,6 +411,42 @@
     "screen_budgets": "Бюджеты по категориям (Pro)",
     "screen_budgets_alt": "Бюджеты на месяц: бюджеты расходов, цели доходов и расходы по категориям",
     "lock_privacy_link": "Читать политику конфиденциальности Ledglet версии 2026-12-10",
-    "preview_privacy_link": "Читать политику конфиденциальности Ledglet версии 2026-12-25"
+    "preview_privacy_link": "Читать политику конфиденциальности Ledglet версии 2026-12-25",
+    "author": "Константин Белоус",
+    "home_title": "InWestMan — Константин Белоус, разработчик приложений для Android",
+    "faq_title": "Вопросы о Ledglet",
+    "questions": [
+      [
+        "Можно ли записывать расходы без интернета?",
+        "Да. Вы можете записывать расходы и проверять остатки офлайн. Для загрузки курсов валют и запуска Pro Preview нужен интернет."
+      ],
+      [
+        "Нужно ли регистрироваться?",
+        "Создавать аккаунт в Ledglet не нужно. Чтобы присоединиться к бета-тестированию и установить приложение, используйте аккаунт Google Play."
+      ],
+      [
+        "Можно ли вести счета в разных валютах?",
+        "Да. Например, можно вести один счёт в евро, другой в долларах и видеть общую сумму в выбранной валюте отчётов."
+      ],
+      [
+        "Может ли Ledglet записывать расходы из банковских уведомлений?",
+        "Да, в версии Pro. Разрешите доступ к уведомлениям в настройках Android и создайте правила для выбранных приложений. Для ручного ввода это разрешение не нужно."
+      ],
+      [
+        "Где хранятся мои записи?",
+        "Ledglet хранит записи в зашифрованной базе данных на телефоне. Вы сами выбираете, где хранить резервные копии."
+      ],
+      [
+        "Как перенести записи на новый телефон?",
+        "Создайте зашифрованную резервную копию на старом телефоне. Перенесите файл на новый телефон и восстановите данные в Ledglet. Проверьте остатки, прежде чем стирать данные со старого телефона."
+      ],
+      [
+        "Можно ли пользоваться Ledglet бесплатно? Нужна ли подписка?",
+        "Ручной учёт бесплатный. Если Pro доступна в вашем регионе, её можно купить одним платежом в Google Play. Подписки нет."
+      ]
+    ],
+    "story_title": "Как я создал Ledglet",
+    "story_text": "Одно уведомление банка превратилось в два расхода. Но если я дважды куплю кофе по одной цене, я хочу видеть обе покупки. Я написал о том, как проверял исправление и разрабатывал Ledglet с помощью Codex и Claude Code.",
+    "story_link": "Читать статью на Medium на английском"
   }
 }
