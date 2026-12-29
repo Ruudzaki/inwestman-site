@@ -82,7 +82,7 @@
     "country_privacy_link": "Read Ledglet privacy policy version 2026-11-24.1",
     "reviewer_privacy_link": "Read Ledglet privacy policy version 2026-12-03",
     "quick_label": "Quick entry",
-    "quick_text": "Pick an account and a category, enter the amount and save. You can also record income, transfers and debts here.",
+    "quick_text": "Drag an account onto an expense category, enter the amount and save. For a transfer, drag one account onto another. For income, drag the income category onto the account.",
     "accounts_label": "Accounts and currencies",
     "accounts_text": "Track cash, cards and savings separately. Choose a currency for each account and one for the combined balance.",
     "history_label": "Find and correct an entry",
@@ -172,7 +172,17 @@
     "release_date": "December 2026",
     "build_label": "Build",
     "backup_change": "When you create a backup, you can check each passphrase field separately. Reveal one entry at a time to spot a typo.",
-    "category_change": "In the category list, a label next to the currency shows how many subcategories you’ve added."
+    "category_change": "In the category list, a label next to the currency shows how many subcategories you’ve added.",
+    "guides": "Guides",
+    "guides_title": "Tracking expenses with Ledglet",
+    "guides_intro": "Follow the same accounts through a cash withdrawal, a currency exchange and a bank notification. Start with any example. Each guide gives you the balances you need.",
+    "guide_role": "Developer of Ledglet",
+    "guide_date": "29 December 2026",
+    "guide_note": "The screenshots use fictional data. Open any image to see it full size.",
+    "guide_check": "Quick check",
+    "guide_more": "More guides",
+    "guide_faq": "Common questions",
+    "guide_access": "The first two guides use Free. Try notification rules in Demo. Recording real alerts requires Pro or an active Pro Preview."
   },
   "uk": {
     "lang_name": "Українська",
@@ -257,7 +267,7 @@
     "country_privacy_link": "Читати політику конфіденційності Ledglet версії 2026-11-24.1",
     "reviewer_privacy_link": "Читати політику конфіденційності Ledglet версії 2026-12-03",
     "quick_label": "Швидке введення",
-    "quick_text": "Виберіть рахунок і категорію, введіть суму й збережіть запис. Тут само можна записати дохід, переказ чи борг.",
+    "quick_text": "Перетягніть рахунок на категорію витрат, введіть суму й збережіть запис. Для переказу перетягніть один рахунок на інший, для доходу — категорію доходів на рахунок.",
     "accounts_label": "Рахунки й валюти",
     "accounts_text": "Ведіть облік готівки, карток і заощаджень окремо. Кожен рахунок має свою валюту. Валюту для підсумку вибираєте ви.",
     "history_label": "Пошук і виправлення записів",
@@ -347,7 +357,17 @@
     "release_date": "Грудень 2026",
     "build_label": "Збірка",
     "backup_change": "Під час створення резервної копії парольну фразу потрібно ввести двічі. Тепер можна показати текст у кожному полі окремо й перевірити, чи немає помилки.",
-    "category_change": "У списку категорій поруч із валютою видно, скільки підкатегорій ви додали."
+    "category_change": "У списку категорій поруч із валютою видно, скільки підкатегорій ви додали.",
+    "guides": "Посібники",
+    "guides_title": "Як вести облік витрат у Ledglet",
+    "guides_intro": "На прикладі тих самих рахунків розберемо зняття готівки, обмін валют і сповіщення банку. Починайте з будь-якого посібника. У кожному є потрібні для прикладу залишки.",
+    "guide_role": "Розробник Ledglet",
+    "guide_date": "29 грудня 2026 року",
+    "guide_note": "Дані на знімках вигадані. Назви рахунків і категорій у прикладах англійською. Натисніть на знімок, щоб збільшити його.",
+    "guide_check": "Що перевірити",
+    "guide_more": "Інші посібники",
+    "guide_faq": "Часті запитання",
+    "guide_access": "Для перших двох посібників досить версії Free. Правила сповіщень можна спробувати в деморежимі. Для запису зі справжніх сповіщень потрібна версія Pro або активний пробний період Pro."
   },
   "ru": {
     "lang_name": "Русский",
@@ -432,7 +452,7 @@
     "country_privacy_link": "Читать политику конфиденциальности Ledglet версии 2026-11-24.1",
     "reviewer_privacy_link": "Читать политику конфиденциальности Ledglet версии 2026-12-03",
     "quick_label": "Быстрый ввод",
-    "quick_text": "Выберите счёт и категорию, введите сумму и сохраните запись. Здесь же можно записать доход, перевод или долг.",
+    "quick_text": "Перетащите счёт на категорию расходов, введите сумму и сохраните запись. Для перевода перетащите один счёт на другой, для дохода — категорию доходов на счёт.",
     "accounts_label": "Счета и валюты",
     "accounts_text": "Учитывайте наличные, карты и сбережения отдельно. У каждого счёта своя валюта. Валюту для общей суммы выбираете вы.",
     "history_label": "Поиск и исправление записей",
@@ -522,6 +542,16 @@
     "release_date": "Декабрь 2026",
     "build_label": "Сборка",
     "backup_change": "При создании резервной копии парольную фразу нужно ввести дважды. Теперь можно показать текст в каждом поле отдельно и проверить, нет ли опечатки.",
-    "category_change": "В списке категорий рядом с валютой видно, сколько подкатегорий вы добавили."
+    "category_change": "В списке категорий рядом с валютой видно, сколько подкатегорий вы добавили.",
+    "guides": "Руководства",
+    "guides_title": "Как вести учёт расходов в Ledglet",
+    "guides_intro": "На примере одних и тех же счетов разберём снятие наличных, обмен валют и уведомление банка. Начните с любого руководства. В каждом есть нужные для примера остатки.",
+    "guide_role": "Разработчик Ledglet",
+    "guide_date": "29 декабря 2026 года",
+    "guide_note": "Данные на снимках вымышленные. Названия счетов и категорий в примерах на английском. Нажмите на снимок, чтобы увеличить его.",
+    "guide_check": "Что проверить",
+    "guide_more": "Другие руководства",
+    "guide_faq": "Частые вопросы",
+    "guide_access": "Для первых двух руководств хватит версии Free. Правила уведомлений можно попробовать в демо. Для записи из настоящих уведомлений нужна версия Pro или активный пробный период Pro."
   }
 }

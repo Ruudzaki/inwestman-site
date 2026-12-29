@@ -1,0 +1,67 @@
+{
+  "title": "How to track expenses and balances in multiple currencies",
+  "summary": "Exchange $100 and see how the pin controls which amount changes. Then pay in dollars with a dollar account and a hryvnia card.",
+  "lead": "My accounts are in hryvnias, dollars and euros. I keep my income and expense categories in hryvnias and use UAH for reporting. When I check my dollar account, I still want to see exactly how many dollars I have.",
+  "sections": [
+    {
+      "heading": "How the exchange rate and the pin work",
+      "paragraphs": [
+        "The previous guide left ₴2,920 in Cash, ₴16,980 on Card and ₴75,000 in Savings. Now add the other two opening balances, $1,200 in Dollars and €800 in Euro. In Ledglet Free, choose the currency when creating each account. Keep UAH as the reporting currency.",
+        "I sell $100 for ₴4,150. In Quick Entry, drag Dollars onto Card. Enter 100 in USD. If Ledglet has a rate, it calculates the other amount. At the example rate of ₴44.969 per dollar, you’ll see ₴4,496.90.",
+        "The receipt says ₴4,150. Tap the UAH amount, clear it with C and enter 4150. Ledglet keeps $100 and calculates the rate from the two amounts. You can enter both amounts even when you’re offline.",
+        "If you know the rate instead, tap the amount you want to keep. The pin moves to that amount. Tap the rate row and check that it starts with 1 USD. Press C to clear the old rate, then enter 41.50. With $100 pinned, Ledglet calculates ₴4,150. Tapping the two arrows reverses how the rate is shown. Both amounts stay the same.",
+        "The pin matters when you change the rate. At ₴40 per dollar, pinning $100 gives you ₴4,000. Pinning ₴4,150 instead means you’d need $103.75.",
+        "For this exchange, check that the amounts match the receipt before saving. Dollars drops to $1,100 and Card rises to ₴21,130. This transfer leaves ordinary income and spending unchanged."
+      ],
+      "result": "₴4,150 ÷ $100 = ₴41.50 per dollar",
+      "alt": "Transfer from Dollars to Card with $100 on the left and ₴4,150 on the right.",
+      "caption": "The pin under UAH means ₴4,150 will stay fixed if you edit the rate now."
+    },
+    {
+      "heading": "Pay from the dollar account",
+      "paragraphs": [
+        "I buy groceries for $10 from my dollar account. Drag Dollars onto Groceries. Enter 10 on the account side. My Groceries category is in hryvnias.",
+        "At the example rate of ₴44.969, Ledglet shows ₴449.69 on the category side. Check the rate and both amounts. If a rate is unavailable, enter the equivalent you mean to use. Fetching fresh rates requires internet access.",
+        "Only the dollar account changes. It drops from $1,100 to $1,090. Nothing has come out of Card. The category amount lets me group this purchase with the ₴520 I spent on groceries earlier."
+      ],
+      "result": "₴520 + ₴449.69 = ₴969.69 in Groceries",
+      "alt": "The Expense editor pairs a $10 debit from Dollars with ₴449.69 for Groceries.",
+      "caption": "The pin sits under $10. The calculator icon marks the ₴449.69 that Ledglet worked out. Save one expense."
+    },
+    {
+      "heading": "Pay a dollar price with a hryvnia card",
+      "paragraphs": [
+        "My subscription costs $20. The bank charges my hryvnia card ₴830. This time both Card and the Bills category use UAH. The dollars appear only on the merchant’s receipt.",
+        "Drag Card onto Bills. Tap Add currency beside the amount and select USD. In Foreign purchase, enter 20 under Paid. Tap Charged. If the suggested amount differs from the bank charge, clear it with C and enter 830. If the field is empty, just enter 830. Check the currency beside each figure. Save once.",
+        "Card falls from ₴21,130 to ₴20,300. The $20 remains in the purchase details. Dollars still holds $1,090 and Euro still holds €800. A second entry for $20 would overstate spending.",
+        "For a quick check, compare each account with its statement in the original currency. A combined balance can move even on a day when none of the accounts did."
+      ],
+      "result": "₴21,130 − ₴830 = ₴20,300 on Card",
+      "alt": "Foreign purchase for Bills shows $20 paid and ₴830 charged to Card.",
+      "caption": "The bank’s charge sets the expense. Keep the original price for checking the receipt."
+    }
+  ],
+  "steps": [
+    "For a transfer between your accounts, enter both amounts from the receipt.",
+    "When the account and category use different currencies, check both sides of one expense.",
+    "When only the receipt is in a different currency, add the purchase currency to the expense."
+  ],
+  "faq": [
+    [
+      "Can my total rise without any income?",
+      "Yes. If the hryvnia value of a dollar rises by ₴1, the reported value of $1,090 rises by ₴1,090 with everything else unchanged. You still have $1,090."
+    ],
+    [
+      "Why might a report and a category show different amounts?",
+      "A category holds its own currency amount. A report can convert the original account debit at a historical rate. Check the transaction date and the rate used before changing a correct entry."
+    ],
+    [
+      "What if I pay in euros from a dollar account with a UAH category?",
+      "Build 29 supports two currencies in this editor. Record the actual dollar debit and hryvnia category amount. Put the euro receipt price in the comment if you need it later."
+    ],
+    [
+      "Can I do this in a spreadsheet?",
+      "Yes. Keep the original amount and currency, the amount charged and its currency in separate columns. Keep the rate used for a past purchase fixed when you update the rates for today’s balances."
+    ]
+  ]
+}

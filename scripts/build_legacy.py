@@ -4,6 +4,7 @@ import argparse
 from html import escape
 from pathlib import Path
 import re
+import shutil
 from urllib.request import urlopen
 
 from build_site import metadata, prepare_output, render, route
@@ -26,7 +27,7 @@ def build_legacy(source, output, preview=False):
     config, translations = metadata(source, publish=not preview)
     if not preview:
         verify_canonical(config)
-    output = prepare_output(source, output)
+    output = prepare_output(source, output, ignore_assets=shutil.ignore_patterns('guides'))
     for lang in config['languages']:
         html = render(source, lang, 'privacy', config, translations)
         # Navigation goes to the canonical publisher; style assets stay available

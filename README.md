@@ -29,6 +29,24 @@ This visits every page in every language at desktop, mobile and compact/dark
 sizes, checks links/overflow/network requests, and saves screenshots plus JSON
 under ignored `.qa/`. It uses a separate headless browser, not a personal profile.
 
+## Ledglet guides
+
+Edit each language in `content/{en,uk,ru}/guides/` and the shared labels in
+`content/ui.json`. The order of each guide's sections matches its screenshot
+keys in `GUIDES` in `scripts/build_site.py`. Keep the visible date and article
+metadata aligned when releasing or updating the series.
+
+The site build checks guide labels, text, section counts, four FAQ pairs per
+guide and screenshot paths in all three languages before replacing output.
+The legacy privacy build skips guide data and omits the guide screenshots.
+
+The 900 × 2000 PNGs in `assets/guides/` show build 29 with fictional data.
+The first two guides use manual entries. The notification guide uses one built-in
+Demo sample to show Review, Use amount and the saved expense, then another
+for rule preview. The final Card history is a manually entered balance check,
+not evidence of a bank notification being delivered. Use only synthetic
+records on an isolated profile for replacement captures.
+
 ## Content and legal versions
 
 - `site.json` owns the origin, language list, legal version/status and effective date.
