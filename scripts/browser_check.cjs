@@ -15,6 +15,7 @@ const path = require("node:path");
   });
   const routes = [
     "",
+    "about/",
     "products/ledglet/",
     "support/",
     "privacy/",

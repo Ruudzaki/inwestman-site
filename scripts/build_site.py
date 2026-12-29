@@ -12,6 +12,8 @@ GITHUB = 'https://github.com/Ruudzaki'
 MEDIUM = 'https://sharpassembly.medium.com/'
 DEV = 'https://dev.to/ruudzaki'
 STORY = MEDIUM + 'how-i-built-an-ai-software-factory-with-codex-and-claude-code-d64a1ccab639'
+STORE = 'https://play.google.com/store/apps/details?id=uk.inwestman.pocketledger'
+ALTERNATIVETO = 'https://alternativeto.net/software/ledglet/about/'
 BETA = 'https://play.google.com/apps/testing/uk.inwestman.pocketledger'
 
 
@@ -24,6 +26,8 @@ ARCHIVED_PRIVACY = {
     'preview_privacy': '2026-12-25',
 }
 CURRENT_PRIVACY_PAGES = ('privacy', 'history')
+SHARED_FEATURES = ('manual', 'accounts', 'balance', 'transfers', 'backups')
+PRO_FEATURES = ('rules', 'reports', 'budgets')
 PRODUCT_FEATURES = ('quick', 'accounts', 'history', 'reports', 'data', 'demo')
 PRODUCT_SCREENS = (
     ('01-quick-entry', 'screen_quick'),
@@ -33,7 +37,7 @@ PRODUCT_SCREENS = (
     ('07-budgets', 'screen_budgets'),
 )
 ROUTES = {
-    'home': '', 'product': 'products/ledglet', 'support': 'support',
+    'home': '', 'profile': 'about', 'product': 'products/ledglet', 'support': 'support',
     'website_privacy': 'privacy', 'privacy': 'products/ledglet/privacy',
     'terms': 'products/ledglet/terms', 'history': 'products/ledglet/legal-history',
     **{
@@ -102,28 +106,33 @@ def legal_article(content, label):
 
 
 def discovery_metadata(origin, lang, page, title, description, translations):
-    if page not in ('home', 'product'):
+    if page not in ('home', 'product', 'profile'):
         return ''
     t = translations[lang]
     home = origin + route(lang, 'home')
     url = origin + route(lang, page)
-    image = f'{origin}/assets/share-{page}.png'
+    share = 'product' if page == 'product' else 'home'
+    image = f'{origin}/assets/share-{share}.png'
     label = 'Ledglet' if page == 'product' else 'InWestMan'
     person = origin + '/#developer'
     brand = origin + '/#brand'
     graph = [
-        {'@type': 'Person', '@id': person, 'name': t['author'], 'url': home,
+        {'@type': 'Person', '@id': person, 'name': t['author'], 'url': origin + route(lang, 'profile'),
          'alternateName': [v['author'] for code, v in translations.items() if code != lang],
          'sameAs': [GITHUB, MEDIUM, DEV], 'brand': {'@id': brand}},
         {'@type': 'Brand', '@id': brand, 'name': 'InWestMan', 'url': origin + '/'},
         {'@type': 'WebSite', '@id': origin + '/#website', 'name': 'InWestMan',
          'url': origin + '/', 'inLanguage': list(translations), 'publisher': {'@id': person}},
     ]
+    if page == 'profile':
+        graph.append({'@type': 'ProfilePage', 'url': url, 'inLanguage': lang,
+                      'mainEntity': {'@id': person}})
     if page == 'product':
         graph.extend([
             {'@type': 'MobileApplication', '@id': origin + '/products/ledglet/#app',
              'name': 'Ledglet', 'operatingSystem': 'Android', 'applicationCategory': 'FinanceApplication',
              'description': description, 'url': url, 'image': image, 'installUrl': BETA,
+             'sameAs': [STORE, ALTERNATIVETO],
              'author': {'@id': person}, 'publisher': {'@id': person}, 'subjectOf': {'@type': 'Article', 'url': STORY}},
             {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'InWestMan', 'item': home},
@@ -149,9 +158,21 @@ def discovery_metadata(origin, lang, page, title, description, translations):
     return '\n'.join(tags)
 
 
+def feature_table(t):
+    rows = []
+    for key in SHARED_FEATURES + PRO_FEATURES:
+        free = 'yes' if key in SHARED_FEATURES else 'no'
+        rows.append(f'<tr><th scope="row">{escape(t[key + "_row"])}</th>'
+                    f'<td>{t[free]}</td><td>{t["yes"]}</td></tr>')
+    return (f'<table class="comparison" aria-labelledby="plans"><thead><tr>'
+            f'<th scope="col">{t["feature_heading"]}</th><th scope="col">{t["free_title"]}</th>'
+            f'<th scope="col">{t["pro_title"]}</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
+
+
 def page_body(source, lang, page, t, config):
     product = route(lang, 'product')
     support = route(lang, 'support')
+    profile = route(lang, 'profile')
     privacy = route(lang, 'privacy')
     terms = route(lang, 'terms')
     badge = f'<span class="badge">{t["beta"]}</span>'
@@ -161,8 +182,17 @@ def page_body(source, lang, page, t, config):
         title = t['hero']
         body = f'''<section class="hero"><div><p class="eyebrow">{t['eyebrow']}</p><h1>{title}</h1><p class="lead">{t['intro']}</p><div class="actions">{link(product, t['explore'] + ' <span aria-hidden="true">→</span>', 'button')}{link(GITHUB, t['github'], 'text-link')}</div></div><div class="hero-art" aria-hidden="true"><div class="art-grid"></div><img class="art-mark" src="/assets/inwestman-mark.svg" alt="" width="64" height="64"><div class="art-caption">INWESTMAN<br><span>{t['author']}</span></div></div></section>
 <section class="product-section" id="products"><div class="product-card"><div class="product-copy"><p class="eyebrow">{t['product_tag']}</p><h2>Ledglet {badge}</h2><h3>{t['product_title']}</h3><p>{t['product_intro']}</p>{link(product, t['product_cta'] + ' <span aria-hidden="true">→</span>', 'text-link')}</div><div class="product-art" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></div></section>
-<section class="about"><p class="eyebrow">{t['about_label']}</p><div><h2>{t['author']}</h2><p>{t['about_text']}</p><div class="link-row">{link(MEDIUM, 'Medium')}{link(DEV, 'DEV')}{link(support, t['contact'] + ' <span aria-hidden="true">→</span>')}</div></div></section>'''
+<section class="about" id="developer"><p class="eyebrow">{t['about_label']}</p><div><h2>{t['author']}</h2><p>{t['about_text']}</p><div class="link-row">{link(profile, t['profile_link'])}{link(MEDIUM, 'Medium')}{link(DEV, 'DEV')}{link(support, t['contact'] + ' <span aria-hidden="true">→</span>')}</div></div></section>'''
         return t['home_title'], body
+    if page == 'profile':
+        return t['profile_title'], f'''<section class="page-intro"><p class="eyebrow">INWESTMAN / {t['about_label']}</p><h1>{t['author']}</h1><p class="lead">{t['profile_intro']}</p></section>
+<section class="reading-copy">
+<h2>{t['origin_title']}</h2><p>{t['origin_text']}</p>
+<div class="link-row">{link(product, 'Ledglet')}{link(product + '#releases', t['releases'])}</div>
+<h2>{t['process_title']}</h2><p>{t['process_text']}</p>
+<div class="link-row">{link(STORY, t['story_link'])}{link(DEV, 'DEV')}{link(GITHUB, 'GitHub')}</div>
+<h2>{t['contact']}</h2><p>{t['profile_contact']}</p><div class="link-row">{link(support, t['contact_support'])}</div>
+</section>'''
     if page == 'product':
         features = ''.join(f'<div><span class="feature-number">0{i+1}</span><h3>{t[k+"_label"]}</h3><p>{t[k+"_text"]}</p></div>' for i, k in enumerate(PRODUCT_FEATURES))
         screens = ''.join(
@@ -174,13 +204,18 @@ def page_body(source, lang, page, t, config):
             for question, answer in [*t['questions'], (t['comparison_title'], t['comparison_text'])]
         )
         gallery = f'<section class="screens" aria-labelledby="screens-title"><p class="eyebrow">{t["screens_label"]}</p><h2 id="screens-title">{t["screens_title"]}</h2><p class="section-lead">{t["screens_note"]}</p><ul class="screen-strip" tabindex="0" aria-labelledby="screens-title">{screens}</ul></section>'
-        body = f'''<section class="product-hero"><div><p class="eyebrow">{t['product_tag']}</p><h1>Ledglet</h1>{badge}<p class="lead">{t['product_pitch']}</p><p>{t['product_detail']}</p>{link(BETA, t['access_cta'] + ' <span aria-hidden="true">→</span>', 'button')}</div><div class="product-art large" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></section>
+        body = f'''<section class="product-hero" id="app"><div><p class="eyebrow">{t['product_tag']}</p><h1>Ledglet</h1>{badge}<p class="lead">{t['product_pitch']}</p><p>{t['product_detail']}</p><div class="actions">{link(BETA, t['access_cta'] + ' <span aria-hidden="true">→</span>', 'button')}{link(STORE, t['store_link'], 'text-link')}</div></div><div class="product-art large" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></section>
 {gallery}
 <section class="feature-list"><h2>{t['features_title']}</h2>{features}</section>
-<section class="offer"><p class="eyebrow">FREE / PRO</p><h2>{t['offer_title']}</h2><p class="section-lead">{t['offer_intro']}</p><div class="offer-grid"><div><h3>{t['free_title']}</h3><p>{t['free_text']}</p></div><div><h3>{t['pro_title']}</h3><p>{t['pro_text']}</p></div></div><div class="preview-note"><h3>{t['preview_title']}</h3><p>{t['preview_text']}</p></div><p class="small muted">{t['price_note']}</p></section>
-<section class="about"><div><h2>{t['access_title']}</h2><p>{t['access_text']}</p><p>{link(BETA, t['access_cta'])}</p><p>{t['setup_text']}</p><p>{t['backup_note']}</p><p>{link(support, t['contact_support'])}. {t['feedback_note']}</p></div><div><p class="eyebrow">{t['reading']}</p><p>{t['legal_intro']}</p>{legal_links}</div></section>
+<section class="offer"><p class="eyebrow">FREE / PRO</p><h2 id="plans">{t['offer_title']}</h2><p class="section-lead">{t['offer_intro']}</p>{feature_table(t)}<div class="preview-note"><h3>{t['preview_title']}</h3><p>{t['preview_text']}</p></div><p class="small muted">{t['price_note']}</p></section>
+<section class="about"><div><h2>{t['access_title']}</h2><p>{t['access_text']}</p><div class="link-row">{link(BETA, t['access_cta'])}{link('#releases', t['releases'])}</div><p>{t['setup_text']}</p><p>{t['backup_note']}</p><p>{link(support, t['contact_support'])}. {t['feedback_note']}</p></div><div><p class="eyebrow">{t['reading']}</p><p>{t['legal_intro']}</p>{legal_links}</div></section>
 <section class="about faq"><h2>{t['faq_title']}</h2><div>{answers}</div></section>
-<section class="about story"><img src="/assets/software-factory.webp" width="1935" height="813" loading="lazy" decoding="async" alt=""><div><h2>{t['story_title']}</h2><p>{t['story_text']}</p>{link(STORY, t['story_link'] + ' <span aria-hidden="true">→</span>', 'text-link')}</div></section>'''
+<section class="about" id="releases"><h2>{t['releases']}</h2>
+<article id="build-29"><p class="eyebrow"><time datetime="2026-12">{t['release_date']}</time> · {t['beta']}</p>
+<h3>Ledglet 0.1.27 · {t['build_label']} 29</h3>
+<ul><li>{t['backup_change']}</li><li>{t['category_change']}</li></ul>
+<div class="link-row">{link(STORE, t['store_link'])}{link(ALTERNATIVETO, t['directory_link'])}</div></article></section>
+<section class="about story"><img src="/assets/software-factory.webp" width="1935" height="813" loading="lazy" decoding="async" alt=""><div><h2>{t['story_title']}</h2><p>{t['story_text']}</p><div class="link-row">{link(STORY, t['story_link'])}{link(profile, t['profile_link'])}</div></div></section>'''
         return t['product_page_title'], body
     if page == 'support':
         return t['support_title'], f'''<section class="page-intro"><p class="eyebrow">INWESTMAN / LEDGLET</p>
@@ -230,7 +265,7 @@ def page_body(source, lang, page, t, config):
 def render(source, lang, page, config, translations):
     t = translations[lang]
     title, body = page_body(source, lang, page, t, config)
-    description = t[{'product': 'product_pitch', 'support': 'support_intro'}.get(page, 'page_description')]
+    description = t[{'product': 'product_pitch', 'support': 'support_intro', 'profile': 'profile_intro'}.get(page, 'page_description')]
     origin = config['origin']
     discovery = discovery_metadata(origin, lang, page, title, description, translations)
     canonical = origin + route(lang, page)

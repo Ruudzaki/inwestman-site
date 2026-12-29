@@ -502,20 +502,38 @@ summary {
   max-width: 680px;
   color: var(--muted);
 }
-.offer-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
-  margin-block: 38px;
+.comparison {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 28px;
+  font-size: clamp(.9rem, 1.4vw, 1rem);
+  line-height: 1.45;
 }
-.offer-grid > div {
-  border-top: 1px solid var(--line);
-  padding-top: 20px;
+.comparison :is(th, td) {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 6px;
+  text-align: center;
 }
-.offer-grid p {
-  font-size: 15px;
+.comparison th:first-child {
+  text-align: left;
+  padding-left: 0;
+  width: 62%;
+  overflow-wrap: anywhere;
+}
+.comparison tbody th {
+  font-weight: 400;
+}
+.comparison th:last-child, .comparison td:last-child {
+  background: var(--surface);
+  color: var(--accent);
+}
+#releases ul {
+  padding-left: 1.2em;
   color: var(--muted);
-  margin-top: 16px;
+  max-width: 62ch;
+}
+#releases li + li {
+  margin-top: 10px;
 }
 .preview-note {
   padding: 24px 28px;
@@ -839,11 +857,6 @@ summary {
   }
   .offer {
     padding-block: 40px;
-  }
-  .offer-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    margin-block: 28px;
   }
   .preview-note {
     padding: 20px;
