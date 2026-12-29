@@ -20,7 +20,8 @@ under `content/`, shared page rendering under `scripts/`, and local assets under
 code or user data.
 
 CI also runs the browser verification below on every pull request and push. To run
-it locally, install Playwright and Chromium and serve `dist/` as above:
+it locally, install Playwright, Chromium and Noto Serif (`fonts-noto-core` on
+Debian and Ubuntu) and serve `dist/` as above:
 
 ```sh
 CHROMIUM_PATH=/usr/bin/chromium node scripts/browser_check.cjs
@@ -30,7 +31,8 @@ This visits every page in every language at desktop, mobile and compact/dark
 sizes, checks links/overflow/network requests, and saves screenshots plus JSON
 under ignored `.qa/`. It also checks that the header stays put when content
 starts to overflow and that a mobile guide restores its scroll position on the
-first frames after reload. It uses a separate headless browser, not a personal profile.
+first frames after reload. Headings are checked in Noto Serif, the font Android uses in
+place of Georgia. It uses a separate headless browser, not a personal profile.
 
 ## Ledglet guides
 
