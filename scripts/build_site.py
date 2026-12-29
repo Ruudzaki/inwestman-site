@@ -452,8 +452,8 @@ def render(source, lang, page, config, translations):
     def nav_item(target, label):
         current = ' aria-current="page"' if page == target or (target == 'product' and legal_page) else ''
         return f'<a href="{route(lang,target)}"{current}>{label}</a>'
-    guides = nav_item('guides', t['guides']) if page in DISCOVERY_PAGES else ''
-    navigation = nav_item('product', t['products']) + guides + nav_item('support', t['support'])
+    navigation = (nav_item('product', t['products']) + nav_item('guides', t['guides'])
+                  + nav_item('support', t['support']))
     banner = f'<div class="draft-banner" role="status">{t["draft"]}</div>' if is_draft else ''
     robots = 'noindex, nofollow' if is_draft or archive_version else 'index, follow'
     return f'''<!doctype html>
