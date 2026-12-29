@@ -36,7 +36,16 @@ PRODUCT_SCREENS = (
     ('06-multi-currency', 'screen_currency'),
     ('07-budgets', 'screen_budgets'),
 )
+GUIDE_DATE = '2026-12-29'
+GUIDES = {
+    'accounts': ('track-expenses-without-bank-connection', ('start', 'withdraw', 'day')),
+    'currencies': ('multiple-currencies', ('exchange', 'expense', 'foreign')),
+    'notifications': ('bank-notification-expense-tracking', ('sample', 'teach', 'match', 'check')),
+}
+DISCOVERY_PAGES = ('home', 'profile', 'product', 'guides', *GUIDES)
 ROUTES = {
+    'guides': 'guides',
+    **{key: 'guides/' + slug for key, (slug, _) in GUIDES.items()},
     'home': '', 'profile': 'about', 'product': 'products/ledglet', 'support': 'support',
     'website_privacy': 'privacy', 'privacy': 'products/ledglet/privacy',
     'terms': 'products/ledglet/terms', 'history': 'products/ledglet/legal-history',
@@ -63,6 +72,78 @@ def privacy_approval(config):
     )
 
 
+def guide_image(lang, key):
+    return f'/assets/guides/{lang}/{key}.png'
+
+
+def read_guides(source, lang):
+    articles = {}
+    for page, (_, images) in GUIDES.items():
+        path = source / f'content/{lang}/guides/{page}.json'
+        if not path.is_file():
+            raise ValueError(f'Missing guide: {lang}/{page}')
+        article = json.loads(path.read_text())
+        if (len(article['sections']) != len(images) or not article['steps'] or not article['faq']):
+            raise ValueError(f'Incomplete guide: {lang}/{page}')
+        for section, key in zip(article['sections'], images):
+            if not (section['paragraphs'] and section['alt'].strip() and section['caption'].strip()):
+                raise ValueError(f'Incomplete section: {lang}/{page}/{key}')
+            if not (source / guide_image(lang, key).lstrip('/')).is_file():
+                raise ValueError(f'Missing guide screenshot: {lang}/{key}')
+        articles[page] = article
+    return articles
+
+
+def guide_page(lang, page, t):
+    index = route(lang, 'guides')
+    product = route(lang, 'product')
+    author = link(route(lang, 'profile'), escape(t['author']))
+    credit = f'<p class="guide-credit">{author} · {t["guide_role"]} · <time datetime="{GUIDE_DATE}">{t["guide_date"]}</time></p>'
+    app_links = link(product, 'Ledglet') + link(product + '#plans', t['offer_title'])
+    if page == 'notifications':
+        app_links += link(route(lang, 'privacy'), t['privacy'])
+    links = f'<div class="link-row">{app_links}{link(BETA, t["access_cta"])}</div>'
+    if page == 'guides':
+        rows = []
+        for i, (key, article) in enumerate(t['articles'].items(), 1):
+            image = guide_image(lang, GUIDES[key][1][0])
+            rows.append(f'''<li><div><span class="feature-number">{i:02}</span>
+<h2>{link(route(lang, key), escape(article['title']))}</h2><p>{escape(article['summary'])}</p></div>
+<img src="{image}" width="900" height="2000" alt="" loading="lazy"></li>''')
+        return t['guides_title'], f'''<section class="page-intro guide-intro">
+<p class="eyebrow">{link(route(lang, 'home'), 'InWestMan')} / {t['guides']}</p>
+<h1>{t['guides_title']}</h1><p class="lead">{t['guides_intro']}</p>{credit}</section>
+<ol class="guide-list">{"".join(rows)}</ol>
+<section class="about"><h2>Ledglet</h2><div><p>{t['guide_access']}</p>{links}</div></section>'''
+
+    article = t['articles'][page]
+    contents, chapters = [], []
+    for i, (section, key) in enumerate(zip(article['sections'], GUIDES[page][1]), 1):
+        heading = escape(section['heading'])
+        contents.append(f'<li>{link("#" + key, heading)}</li>')
+        paragraphs = ''.join(f'<p>{escape(p)}</p>' for p in section['paragraphs'])
+        image = guide_image(lang, key)
+        chapters.append(f'''<section class="guide-step" id="{key}">
+<div><span class="feature-number" aria-hidden="true">{i:02}</span><h2>{heading}</h2>
+{paragraphs}<p class="guide-result">{escape(section['result'])}</p></div>
+<figure><a href="{image}"><img src="{image}" width="900" height="2000" loading="lazy" decoding="async" alt="{escape(section['alt'])}"></a>
+<figcaption>{escape(section['caption'])}</figcaption></figure></section>''')
+    checklist = ''.join(f'<li>{escape(text)}</li>' for text in article['steps'])
+    questions = ''.join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>'
+                        for q, a in article['faq'])
+    related = ''.join(f'<li>{link(route(lang, key), escape(other["title"]))}</li>'
+                      for key, other in t['articles'].items() if key != page)
+    return article['title'] + ' – Ledglet', f'''<article class="guide">
+<header class="page-intro guide-intro"><p class="eyebrow">{link(route(lang, 'home'), 'InWestMan')} / {link(index, t['guides'])}</p>
+<h1>{escape(article['title'])}</h1><p class="lead">{escape(article['lead'])}</p>{credit}</header>
+<div class="guide-overview"><nav aria-label="{t['contents']}"><ol>{"".join(contents)}</ol></nav>
+<p>Ledglet 0.1.27 · {t['build_label']} 29<br>{t['guide_note']}</p></div>
+{"".join(chapters)}
+<section class="about"><h2>{t['guide_check']}</h2><div><ul>{checklist}</ul>{links}</div></section>
+<section class="about faq"><h2>{t['guide_faq']}</h2><div>{questions}</div></section></article>
+<section class="about"><h2>{link(index, t['guide_more'])}</h2><ul class="guide-more">{related}</ul></section>'''
+
+
 def metadata(source, publish):
     config = json.loads((source / 'site.json').read_text())
     translations = json.loads((source / 'content/ui.json').read_text())
@@ -84,6 +165,8 @@ def metadata(source, publish):
             raise ValueError('A draft cannot claim an effective date')
         if effective:
             date.fromisoformat(effective)
+    for lang in languages:
+        translations[lang]['articles'] = read_guides(source, lang)
     return config, translations
 
 
@@ -106,14 +189,14 @@ def legal_article(content, label):
 
 
 def discovery_metadata(origin, lang, page, title, description, translations):
-    if page not in ('home', 'product', 'profile'):
+    if page not in DISCOVERY_PAGES:
         return ''
     t = translations[lang]
     home = origin + route(lang, 'home')
     url = origin + route(lang, page)
-    share = 'product' if page == 'product' else 'home'
+    share = 'home' if page in ('home', 'profile') else 'product'
     image = f'{origin}/assets/share-{share}.png'
-    label = 'Ledglet' if page == 'product' else 'InWestMan'
+    label = 'Ledglet' if share == 'product' else 'InWestMan'
     person = origin + '/#developer'
     brand = origin + '/#brand'
     graph = [
@@ -139,10 +222,32 @@ def discovery_metadata(origin, lang, page, title, description, translations):
                 {'@type': 'ListItem', 'position': 2, 'name': 'Ledglet', 'item': url},
             ]},
         ])
+    if page == 'guides' or page in GUIDES:
+        index = origin + route(lang, 'guides')
+        trail = [('InWestMan', home), (t['guides'], index)]
+        if page in GUIDES:
+            headline = t['articles'][page]['title']
+            trail.append((headline, url))
+            graph.append({
+                '@type': 'Article', 'headline': headline, 'description': description,
+                'url': url, 'mainEntityOfPage': url, 'inLanguage': lang,
+                'author': {'@id': person}, 'publisher': {'@id': person},
+                'datePublished': GUIDE_DATE, 'dateModified': GUIDE_DATE,
+                'isPartOf': {'@type': 'CollectionPage', 'url': index},
+                'image': [origin + guide_image(lang, key) for key in GUIDES[page][1]],
+            })
+        else:
+            graph.append({'@type': 'CollectionPage', 'name': title, 'url': index,
+                          'inLanguage': lang, 'hasPart': [
+                              {'@type': 'Article', 'url': origin + route(lang, key), 'headline': a['title']}
+                              for key, a in t['articles'].items()]})
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i, 'name': name, 'item': target}
+            for i, (name, target) in enumerate(trail, 1)]})
     # Data only. Never let a translated string terminate the JSON-LD script element.
     data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)
     social = {
-        'og:type': 'website', 'og:site_name': 'InWestMan', 'og:url': url, 'og:title': title,
+        'og:type': 'article' if page in GUIDES else 'website', 'og:site_name': 'InWestMan', 'og:url': url, 'og:title': title,
         'og:description': description, 'og:image': image, 'og:image:alt': label,
         'og:image:width': '1200', 'og:image:height': '630',
         'og:locale': {'en': 'en_US', 'uk': 'uk_UA', 'ru': 'ru_RU'}[lang],
@@ -178,6 +283,8 @@ def page_body(source, lang, page, t, config):
     badge = f'<span class="badge">{t["beta"]}</span>'
     mark = '<img src="/assets/ledglet.svg" width="108" height="108" alt="">'
     legal_links = f'<div class="link-row">{link(privacy, t["privacy"])}{link(terms, t["terms"])}{link(route(lang, "history"), t["history"])}</div>'
+    if page == 'guides' or page in GUIDES:
+        return guide_page(lang, page, t)
     if page == 'home':
         title = t['hero']
         body = f'''<section class="hero"><div><p class="eyebrow">{t['eyebrow']}</p><h1>{title}</h1><p class="lead">{t['intro']}</p><div class="actions">{link(product, t['explore'] + ' <span aria-hidden="true">→</span>', 'button')}{link(GITHUB, t['github'], 'text-link')}</div></div><div class="hero-art" aria-hidden="true"><div class="art-grid"></div><img class="art-mark" src="/assets/inwestman-mark.svg" alt="" width="64" height="64"><div class="art-caption">INWESTMAN<br><span>{t['author']}</span></div></div></section>
@@ -265,7 +372,12 @@ def page_body(source, lang, page, t, config):
 def render(source, lang, page, config, translations):
     t = translations[lang]
     title, body = page_body(source, lang, page, t, config)
-    description = t[{'product': 'product_pitch', 'support': 'support_intro', 'profile': 'profile_intro'}.get(page, 'page_description')]
+    if page in GUIDES:
+        description = t['articles'][page]['summary']
+    else:
+        key = {'product': 'product_pitch', 'support': 'support_intro', 'profile': 'profile_intro',
+               'guides': 'guides_intro'}.get(page, 'page_description')
+        description = t[key]
     origin = config['origin']
     discovery = discovery_metadata(origin, lang, page, title, description, translations)
     canonical = origin + route(lang, page)
@@ -291,7 +403,8 @@ def render(source, lang, page, config, translations):
     def nav_item(target, label):
         current = ' aria-current="page"' if page == target or (target == 'product' and legal_page) else ''
         return f'<a href="{route(lang,target)}"{current}>{label}</a>'
-    navigation = nav_item('product',t['products']) + nav_item('support',t['support'])
+    guides = nav_item('guides', t['guides']) if page in DISCOVERY_PAGES else ''
+    navigation = nav_item('product', t['products']) + guides + nav_item('support', t['support'])
     banner = f'<div class="draft-banner" role="status">{t["draft"]}</div>' if is_draft else ''
     robots = 'noindex, nofollow' if is_draft or archive_version else 'index, follow'
     return f'''<!doctype html>

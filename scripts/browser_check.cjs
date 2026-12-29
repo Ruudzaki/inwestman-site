@@ -16,6 +16,10 @@ const path = require("node:path");
   const routes = [
     "",
     "about/",
+    "guides/",
+    "guides/track-expenses-without-bank-connection/",
+    "guides/multiple-currencies/",
+    "guides/bank-notification-expense-tracking/",
     "products/ledglet/",
     "support/",
     "privacy/",

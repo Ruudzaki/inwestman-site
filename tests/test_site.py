@@ -56,7 +56,7 @@ class PublisherSiteTest(unittest.TestCase):
 
     def test_every_page_has_equivalent_languages_and_accessible_landmarks(self):
         pages = list(self.output.rglob('*.html'))
-        self.assertEqual(42, len(pages))
+        self.assertEqual(54, len(pages))
         for page in pages:
             text = page.read_text()
             document = Document(text)
@@ -144,7 +144,8 @@ class PublisherSiteTest(unittest.TestCase):
             doc = Document(html)
             prefix = '' if doc.lang == 'en' else doc.lang + '/'
             route = str(path.relative_to(self.output)).removesuffix('index.html')
-            if route not in (prefix, prefix + 'about/', prefix + 'products/ledglet/'):
+            guide = route.startswith(prefix + 'guides/')
+            if not guide and route not in (prefix, prefix + 'about/', prefix + 'products/ledglet/'):
                 self.assertNotIn('json-ld', doc.tags)
                 continue
             with self.subTest(route=route):
@@ -172,6 +173,20 @@ class PublisherSiteTest(unittest.TestCase):
                     self.assertIn(f'href="/{prefix}products/ledglet/#releases"', html)
                     continue
                 self.assertIn(f'href="/{prefix}about/"', html)
+                if guide:
+                    self.assertEqual(graph['BreadcrumbList']['itemListElement'][-1]['item'], url)
+                    if route == prefix + 'guides/':
+                        self.assertEqual(len(graph['CollectionPage']['hasPart']), 3)
+                    else:
+                        article = graph['Article']
+                        self.assertEqual(article['author']['@id'], person['@id'])
+                        self.assertEqual(article['url'], url)
+                        self.assertEqual(article['inLanguage'], doc.lang)
+                        self.assertIn(f'<h1>{article["headline"]}</h1>', html)
+                        self.assertIn(f'<time datetime="{article["datePublished"]}">', html)
+                        self.assertEqual(article['image'], [
+                            'https://inwestman.uk' + src for tag, attr, src in doc.links if tag == 'img'])
+                    continue
                 if route == prefix:
                     for profile in person['sameAs']:
                         self.assertIn(f'href="{profile}"', html)
@@ -190,6 +205,48 @@ class PublisherSiteTest(unittest.TestCase):
                 self.assertNotIn('temp-slug', html)
                 self.assertEqual(doc.tags.count('summary'), 8)
                 self.assertLess(html.index(app['installUrl'], html.index('<body')), html.index('<details>'))
+
+    def test_guides_link_to_localized_examples_and_original_screens(self):
+        slugs = {'track-expenses-without-bank-connection': 3, 'multiple-currencies': 3,
+                 'bank-notification-expense-tracking': 4}
+        sitemap = (self.output / 'sitemap.xml').read_text()
+        for prefix in ('', 'uk/', 'ru/'):
+            root = self.output / prefix
+            base = f'/{prefix}guides/'
+            for entry in ('index.html', 'products/ledglet/index.html'):
+                self.assertIn(f'href="{base}"', (root / entry).read_text())
+            index = (root / 'guides/index.html').read_text()
+            self.assertIn(f'<loc>https://inwestman.uk{base}</loc>', sitemap)
+            for slug, count in slugs.items():
+                with self.subTest(prefix=prefix, slug=slug):
+                    url = base + slug + '/'
+                    self.assertIn(f'href="{url}"', index)
+                    self.assertIn(f'<loc>https://inwestman.uk{url}</loc>', sitemap)
+                    html = (root / 'guides' / slug / 'index.html').read_text()
+                    self.assertIn(f'rel="canonical" href="https://inwestman.uk{url}"', html)
+                    for other in slugs.keys() - {slug}:
+                        self.assertIn(f'href="{base}{other}/"', html)
+                    self.assertIn(f'href="/{prefix}products/ledglet/#plans"', html)
+                    self.assertEqual(html.count('<details>'), 4)
+                    self.assertEqual(html.count('<figcaption>'), count)
+                    self.assertIn('0.1.27', html)
+                    self.assertEqual(html.count('href="https://play.google.com/apps/testing/'), 1)
+                    images = re.findall(r'<img src="(/assets/guides/[^"]+)"[^>]* alt="[^"]+"', html)
+                    self.assertEqual(len(set(images)), count)
+                    for image in images:
+                        self.assertTrue(image.startswith('/assets/guides/' + (prefix or 'en/')))
+                        self.assertIn(f'<a href="{image}"><img', html)
+                        data = (self.output / image.lstrip('/')).read_bytes()
+                        self.assertEqual(data[16:24], bytes.fromhex('00000384000007d0'))
+
+    def test_incomplete_guide_fails_before_replacing_output(self):
+        path = self.source / 'content/uk/guides/accounts.json'
+        guide = json.loads(path.read_text())
+        guide['sections'].pop()
+        path.write_text(json.dumps(guide))
+        with self.assertRaisesRegex(ValueError, 'Incomplete guide: uk/accounts'):
+            build_site(self.source, self.output)
+        self.assertTrue((self.output / 'guides/index.html').is_file())
 
     def test_release_and_plan_details_in_each_language(self):
         translations = json.loads((self.source / 'content/ui.json').read_text())

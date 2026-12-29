@@ -942,3 +942,139 @@ summary {
     margin-bottom: 18px;
   }
 }
+
+/* Guides */
+.guide-intro {
+  max-width: 1000px;
+}
+.guide-intro h1 {
+  font-size: clamp(2.15rem, 5vw, 4.25rem);
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.guide-intro .eyebrow {
+  text-transform: uppercase;
+}
+.guide-credit,
+.guide-overview p,
+.guide-step figcaption {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.guide-credit {
+  margin-top: 24px;
+}
+.guide-list,
+.guide-more,
+.guide ul,
+.guide-step figure,
+.guide-overview ol {
+  margin: 0;
+  padding: 0;
+}
+.guide-list {
+  list-style: none;
+}
+.guide-list li,
+.guide-step,
+.guide-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 66ch) minmax(210px, 280px);
+  align-items: start;
+  justify-content: space-between;
+  gap: 36px;
+  padding-block: 56px;
+  border-top: 1px solid var(--line);
+  font-size: 1.1rem;
+}
+.guide-list li {
+  align-items: center;
+  padding-block: 36px;
+}
+.guide-list img {
+  width: 140px;
+  justify-self: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.guide-step img,
+.guide-step a {
+  display: block;
+  border-radius: 18px;
+}
+.guide-step img {
+  border: 1px solid var(--line);
+}
+.guide-step figcaption {
+  margin-top: 14px;
+}
+.guide-list h2,
+.guide-step h2 {
+  margin-bottom: 24px;
+  font-size: clamp(1.6rem, 3vw, 2.45rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.guide-list h2 a {
+  text-decoration-color: var(--muted);
+}
+.guide-step .feature-number,
+.guide-list .feature-number,
+.guide li::marker,
+.guide-more li::marker {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.guide-step .feature-number,
+.guide-list .feature-number {
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+.guide-result {
+  margin-top: 28px;
+  padding: 16px 20px;
+  background: var(--surface);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.guide-overview {
+  padding-block: 28px 40px;
+  font-size: 1rem;
+  grid-template-columns: 1fr minmax(210px, 280px);
+}
+.guide-overview ol,
+.guide ul,
+.guide-more {
+  padding-left: 1.4em;
+}
+.guide li,
+.guide-more li {
+  padding-left: 0.4em;
+}
+.guide li + li,
+.guide-more li + li {
+  margin-top: 10px;
+}
+@media (max-width: 760px) {
+  .guide-step,
+  .guide-overview,
+  .guide-list li {
+    grid-template-columns: 1fr;
+    font-size: 1rem;
+    gap: 24px;
+    padding-block: 36px;
+  }
+  .guide-step figure {
+    width: min(100%, 280px);
+    justify-self: center;
+  }
+  .guide-list img {
+    display: none;
+  }
+  .guide-intro h1 {
+    text-wrap: wrap;
+  }
+}

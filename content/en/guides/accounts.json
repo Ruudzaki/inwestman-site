@@ -1,0 +1,65 @@
+{
+  "title": "How to track expenses across bank accounts without linking them",
+  "summary": "Start with the balances you have today. Follow a cash withdrawal and two purchases, then check where every hryvnia went.",
+  "lead": "In 2016, I had accounts at several banks. Each bank could tell me how much money I had with it. To find out how much I had in total, I had to open every app and add up the balances.",
+  "sections": [
+    {
+      "heading": "Start with today’s balances",
+      "paragraphs": [
+        "I wanted to see where the money was and how I spent it. I’ve kept my own records ever since. In 2026 I built Ledglet for Android. The same method works in a spreadsheet, with a column for each account.",
+        "Pick a starting time. Count the cash in your wallet and check your card balance. In this example I have ₴2,000 in cash and ₴18,500 on my everyday card. That’s enough to start. Add ₴75,000 in savings and the three accounts hold ₴95,500.",
+        "In Ledglet, choose UAH on the welcome screen and tap Start. In Quick Entry, tap Add under Accounts. Give each account a name, check its currency and enter its opening balance. Leave it included in the total. I used Cash, Card and Savings.",
+        "An opening balance tells you what you already had. Enter it as salary and your income for the month will be wrong before you buy a thing."
+      ],
+      "result": "₴2,000 + ₴18,500 + ₴75,000 = ₴95,500",
+      "alt": "Quick Entry shows Cash, Card and Savings with a combined balance of ₴95,500.",
+      "caption": "Three opening balances. Income and expenses are still zero."
+    },
+    {
+      "heading": "A withdrawal is a transfer",
+      "paragraphs": [
+        "I take ₴1,000 out of an ATM. If I record it as an expense and later record what I buy with the cash, I count the same money twice.",
+        "Tap + in Quick Entry and choose Transfer. Set From to Card and To to Cash. Enter 1,000 and save. Cash rises to ₴3,000 and Card falls to ₴17,500. If the bank also charged a fee, record just the fee as a separate expense. This example has none.",
+        "Now spend ₴80 in cash on coffee and ₴520 by card on groceries. For each purchase, tap +, choose Expense, pick the account you paid from and the category, enter the amount and save. I used Eating out and Groceries."
+      ],
+      "result": "₴80 + ₴520 = ₴600 spent",
+      "alt": "The Transfer editor moves ₴1,000 from Card to Cash.",
+      "caption": "Both accounts belong to you. The withdrawal leaves the total unchanged."
+    },
+    {
+      "heading": "Check the accounts that moved",
+      "paragraphs": [
+        "The wallet should hold ₴2,920. The card should have ₴16,980. Savings stayed at ₴75,000. If your total is right but the wallet is ₴80 short, look for a purchase charged to the wrong account.",
+        "I record small purchases, too. In the evening I handle notifications that need a decision. Every few days I compare my main accounts with the bank balances. For the others, I check once a month or less often.",
+        "For a large gap, work back to the last matching balance. Look for an omitted purchase, a duplicate or the wrong amount. Correct a known mistake in the original entry. Small differences in my records often come from rounding.",
+        "For a small unexplained remainder, open the account and tap Adjust. Enter the actual balance as the target and add a note. The adjustment appears in history without inflating spending. Never enter the size of the gap as the target."
+      ],
+      "result": "₴95,500 − ₴600 = ₴94,900 left",
+      "alt": "Quick Entry after coffee and groceries shows ₴600 in expenses and ₴94,900 left.",
+      "caption": "Check Cash and Card separately. A correct total can hide a mistake between accounts."
+    }
+  ],
+  "steps": [
+    "Start with a wallet and one card. Record what you already have once.",
+    "Use a transfer when money moves between your accounts. Record each purchase once.",
+    "Compare each balance with its source. Investigate large or recurring differences before adjusting."
+  ],
+  "faq": [
+    [
+      "How many categories do I need?",
+      "I have 34 active accounts, 26 active expense categories with subcategories and eight active income categories. That grew over ten years. Start with categories you can act on. Split coffee from eating out only if knowing the difference would change a decision."
+    ],
+    [
+      "Do I need old statements?",
+      "You can start today. If you enter transactions from an earlier date later, use the balance from before those transactions or you’ll count their effect twice."
+    ],
+    [
+      "Can I do this offline for free?",
+      "Yes. Once installed, manual entry and balance checks work offline in Free. No bank connection or notification access is required. Keep an encrypted backup somewhere you can reach if you lose the phone."
+    ],
+    [
+      "When would bank sync be a better fit?",
+      "If you want transactions imported without recording purchases or checking notifications, look for a service that supports your banks and the history you need. Check which accounts it can read and how to disconnect it."
+    ]
+  ]
+}
