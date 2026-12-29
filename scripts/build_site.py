@@ -438,7 +438,9 @@ def render(source, lang, page, config, translations):
         description = t['articles'][page]['summary']
     else:
         key = {'product': 'product_pitch', 'support': 'support_intro', 'profile': 'profile_intro',
-               'guides': 'guides_intro', 'not_found': 'missing_text'}.get(page, 'page_description')
+               'guides': 'guides_intro', 'not_found': 'missing_text', 'home': 'page_description',
+               'privacy': 'privacy_description', 'terms': 'terms_description',
+               'history': 'history_description', 'website_privacy': 'web_description'}.get(page, 'archive_text')
         description = t[key]
     origin = config['origin']
     discovery = discovery_metadata(origin, lang, page, title, description, translations)

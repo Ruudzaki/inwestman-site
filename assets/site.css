@@ -930,7 +930,8 @@ summary {
 /* Phones: languages share the logo row, page links take the next one. */
 @media (max-width: 500px) {
   .site-header {
-    row-gap: 0;
+    /* Tight enough for the logo row to fit 320 px with a wide fallback font. */
+    gap: 0 8px;
   }
   .site-header > nav {
     order: 1;
@@ -940,7 +941,7 @@ summary {
     order: 0;
     width: auto;
     margin-left: auto;
-    gap: 8px;
+    gap: 4px;
   }
   .site-header > .languages > a {
     min-width: 32px;
