@@ -66,7 +66,7 @@ class PublisherSiteTest(unittest.TestCase):
         build_site(self.source, self.output)
 
     def test_every_page_has_equivalent_languages_and_accessible_landmarks(self):
-        pages = list(self.output.rglob('*.html'))
+        pages = list(self.output.rglob('index.html'))
         self.assertEqual(54, len(pages))
         for page in pages:
             text = page.read_text()
@@ -92,6 +92,36 @@ class PublisherSiteTest(unittest.TestCase):
                 for path in ('products/ledglet/', 'guides/', 'support/'):
                     if prefix + path != route:
                         self.assertIn(prefix + path, links)
+
+    def test_home_shows_the_app_and_links_to_the_public_listing(self):
+        store = 'https://play.google.com/store/apps/details?id=uk.inwestman.pocketledger'
+        translations = json.loads((self.source / 'content/ui.json').read_text())
+        for lang, t in translations.items():
+            with self.subTest(lang=lang):
+                root = self.output / ('' if lang == 'en' else lang)
+                hero = (root / 'index.html').read_text().split('class="hero"')[1].split('</section>')[0]
+                self.assertIn(f'href="{store}" class="text-link">{t["install_cta"]}</a>', hero)
+                self.assertIn('src="/assets/screens/01-quick-entry.webp"', hero)
+                self.assertIn(f'alt="{t["screen_quick_alt"]}"', hero)
+                product = (root / 'products/ledglet/index.html').read_text()
+                self.assertIn(f'href="{store}" class="button">{t["install_cta"]}', product)
+                self.assertIn(f'class="text-link">{t["access_cta"]}</a>', product)
+
+    def test_missing_page_helps_in_every_language_and_stays_out_of_search(self):
+        html = (self.output / '404.html').read_text()
+        document = Document(html)
+        translations = json.loads((self.source / 'content/ui.json').read_text())
+        self.assertEqual(1, document.tags.count('h1'))
+        self.assertIn('content="noindex, nofollow"', html)
+        self.assertNotIn('rel="canonical"', html)
+        self.assertNotIn('rel="alternate"', html)
+        self.assertNotIn('404', (self.output / 'sitemap.xml').read_text())
+        for lang, t in translations.items():
+            self.assertIn(t['missing_title'], html)
+            self.assertIn(t['missing_text'], html)
+            prefix = '/' if lang == 'en' else f'/{lang}/'
+            for path in ('', 'products/ledglet/', 'support/'):
+                self.assertIn(('a', 'href', prefix + path), document.links)
 
     def test_open_beta_link_and_preview_rate_limit_disclosure(self):
         for lang, phrase in (('en', 'rolling ten-second window'), ('uk', 'останні десять секунд'), ('ru', 'последние десять секунд')):

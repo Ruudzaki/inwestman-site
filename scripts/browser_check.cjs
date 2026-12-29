@@ -139,6 +139,9 @@ async function checkReloads(browser, origin) {
           });
           if (overflow)
             throw new Error(`Horizontal overflow at ${width}px: ${url}`);
+          const header = await page.locator(".site-header").boundingBox();
+          if (width <= 500 && header.height > 130)
+            throw new Error(`Phone header is ${header.height}px tall: ${url}`);
           const links = page.locator(".languages a");
           for (let i = 0; i < 3; i++) {
             const expectedPrefix = i === 0 ? "/" : `/${["en", "uk", "ru"][i]}/`;

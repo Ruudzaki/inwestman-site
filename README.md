@@ -58,7 +58,10 @@ records on an isolated profile for replacement captures.
   determine which columns include each feature.
 - Add an entry under `/products/ledglet/#releases` only for a public build. Check the
   store notes and version code, retain older build anchors and translate all three
-  versions together. Keep the enrollment link separate from the Play listing.
+  versions together. Keep the enrollment link separate from the Play listing:
+  the listing is the main install button, enrollment is the secondary link.
+- `404.html` is one page in all three languages, because GitHub Pages serves the
+  same file for every missing address.
 - `content/{en,uk,ru}/{terms,privacy}.html` owns current app legal content.
 - `content/archive/2026-11-08/` preserves the previously published privacy text;
   the manifest records source hashes. Historical documents retain their identity.
