@@ -19,8 +19,9 @@
       "heading": "A withdrawal is a transfer",
       "paragraphs": [
         "I take ₴1,000 out of an ATM. If I record it as an expense and later record what I buy with the cash, I count the same money twice.",
-        "Tap + in Quick Entry and choose Transfer. Set From to Card and To to Cash. Enter 1,000 and save. Cash rises to ₴3,000 and Card falls to ₴17,500. If the bank also charged a fee, record just the fee as a separate expense. This example has none.",
-        "Now spend ₴80 in cash on coffee and ₴520 by card on groceries. For each purchase, tap +, choose Expense, pick the account you paid from and the category, enter the amount and save. I used Eating out and Groceries."
+        "In Quick Entry, drag the Card tile onto Cash. The transfer opens with Card under From and Cash under To. Enter 1,000 and save. Cash rises to ₴3,000 and Card falls to ₴17,500. If the bank charged a fee, record the fee separately as an expense. This example has none.",
+        "For coffee, drag Cash onto Eating out, enter 80 and save. For groceries, drag Card onto Groceries, enter 520 and save. Each time, Ledglet fills in the account and category for you.",
+        "If you prefer tapping, use + and choose Transfer or Expense. Then select the accounts or category yourself."
       ],
       "result": "₴80 + ₴520 = ₴600 spent",
       "alt": "The Transfer editor moves ₴1,000 from Card to Cash.",

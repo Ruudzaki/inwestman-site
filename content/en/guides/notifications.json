@@ -31,7 +31,8 @@
       "paragraphs": [
         "The Demo preview should show an expense of $23.45 from Cash Wallet under Entertainment. Check the sign, currency and merchant. If anything is wrong, change the rule and preview it again. A successful preview is required to save a Review or Auto-create rule.",
         "Leave Demo before setting up your own rule. Live capture needs Pro or an eligible active Pro Preview. Open Notification Rules and read the access notice. Android notification access can expose notifications from other apps, too. If you’re uncomfortable with that, keep entering purchases manually.",
-        "If you grant access, select one bank in Apps. Ledglet processes notification text on the device. It keeps track of which apps it detects and when it last saw their alerts. It saves notification text only for sources you enable. Existing active alerts can appear in Inbox. Check whether you’ve already recorded them.",
+        "After granting access, open Apps. If your bank isn’t listed, wait for a notification from it, then check again. Tap the bank’s name and turn on Monitor app.",
+        "Ledglet processes notification text on the device. It keeps track of which apps it detects and when it last saw their alerts. It saves notification text only for sources you enable. Existing active alerts can appear in Inbox. Check whether you’ve already recorded them.",
         "Teach a new rule from your own example. Keep it on review through several different amounts. For predictable purchases only, switch to Auto-create, preview again, save and check that the rule is enabled. Keep unfamiliar merchants and ambiguous transfers for review."
       ],
       "result": "A successful test covers the example you supplied. Check again if the bank changes its wording.",
