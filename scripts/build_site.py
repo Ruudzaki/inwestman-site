@@ -325,6 +325,11 @@ def feature_table(t):
             f'<th scope="col">{t["pro_title"]}</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
 
 
+def product_answer(question, answer):
+    paragraphs = ''.join(f'<p>{escape(p)}</p>' for p in answer.split('\n\n'))
+    return f'<details><summary>{escape(question)}</summary>{paragraphs}</details>'
+
+
 def page_body(source, lang, page, translations, config):
     t = translations[lang]
     product = route(lang, 'product')
@@ -369,7 +374,7 @@ def page_body(source, lang, page, translations, config):
             for file, key in PRODUCT_SCREENS
         )
         answers = ''.join(
-            f'<details><summary>{escape(question)}</summary><p>{escape(answer)}</p></details>'
+            product_answer(question, answer)
             for question, answer in [*t['questions'], (t['comparison_title'], t['comparison_text'])]
         )
         gallery = f'<section class="screens" aria-labelledby="screens-title"><p class="eyebrow">{t["screens_label"]}</p><h2 id="screens-title">{t["screens_title"]}</h2><p class="section-lead">{t["screens_note"]}</p><ul class="screen-strip" tabindex="0" aria-labelledby="screens-title">{screens}</ul></section>'
