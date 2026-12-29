@@ -63,6 +63,8 @@ ROUTES = {
 
 
 def route(lang, page):
+    if page == 'not_found':  # GitHub Pages serves one 404 file for every address.
+        page = 'home'
     parts = ([lang] if lang != 'en' else []) + ([ROUTES[page]] if ROUTES[page] else [])
     return '/' + '/'.join(parts) + ('/' if parts else '')
 
@@ -263,7 +265,7 @@ def discovery_metadata(origin, lang, page, title, description, translations):
         graph.extend([
             {'@type': 'MobileApplication', '@id': origin + '/products/ledglet/#app',
              'name': 'Ledglet', 'operatingSystem': 'Android', 'applicationCategory': 'FinanceApplication',
-             'description': description, 'url': url, 'image': image, 'installUrl': BETA,
+             'description': description, 'url': url, 'image': image, 'installUrl': STORE,
              'sameAs': [STORE, ALTERNATIVETO],
              'author': {'@id': person}, 'publisher': {'@id': person}, 'subjectOf': {'@type': 'Article', 'url': STORY}},
             {'@type': 'BreadcrumbList', 'itemListElement': [
@@ -323,7 +325,8 @@ def feature_table(t):
             f'<th scope="col">{t["pro_title"]}</th></tr></thead><tbody>{"".join(rows)}</tbody></table>')
 
 
-def page_body(source, lang, page, t, config):
+def page_body(source, lang, page, translations, config):
+    t = translations[lang]
     product = route(lang, 'product')
     support = route(lang, 'support')
     profile = route(lang, 'profile')
@@ -336,10 +339,20 @@ def page_body(source, lang, page, t, config):
         return guide_page(lang, page, t)
     if page == 'home':
         title = t['hero']
-        body = f'''<section class="hero"><div><p class="eyebrow">{t['eyebrow']}</p><h1>{title}</h1><p class="lead">{t['intro']}</p><div class="actions">{link(product, t['explore'] + ' <span aria-hidden="true">→</span>', 'button')}{link(GITHUB, t['github'], 'text-link')}</div></div><div class="hero-art" aria-hidden="true"><div class="art-grid"></div><img class="art-mark" src="/assets/inwestman-mark.svg" alt="" width="64" height="64"><div class="art-caption">INWESTMAN<br><span>{t['author']}</span></div></div></section>
+        body = f'''<section class="hero"><div><p class="eyebrow">{t['eyebrow']}</p><h1>{title}</h1><p class="lead">{t['intro']}</p><div class="actions">{link(product, t['explore'] + ' <span aria-hidden="true">→</span>', 'button')}{link(STORE, t['install_cta'], 'text-link')}</div></div><div class="hero-art"><div class="art-grid" aria-hidden="true"></div><img class="hero-screen" src="/assets/screens/01-quick-entry.webp" width="540" height="1200" fetchpriority="high" alt="{escape(t['screen_quick_alt'], quote=True)}"></div></section>
 <section class="product-section" id="products"><div class="product-card"><div class="product-copy"><p class="eyebrow">{t['product_tag']}</p><h2>Ledglet {badge}</h2><h3>{t['product_title']}</h3><p>{t['product_intro']}</p>{link(product, t['product_cta'] + ' <span aria-hidden="true">→</span>', 'text-link')}</div><div class="product-art" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></div></section>
-<section class="about" id="developer"><p class="eyebrow">{t['about_label']}</p><div><h2>{t['author']}</h2><p>{t['about_text']}</p><div class="link-row">{link(profile, t['profile_link'])}{link(MEDIUM, 'Medium')}{link(DEV, 'DEV')}{link(support, t['contact'] + ' <span aria-hidden="true">→</span>')}</div></div></section>'''
+<section class="about" id="developer"><p class="eyebrow">{t['about_label']}</p><div><h2>{t['author']}</h2><p>{t['about_text']}</p><div class="link-row">{link(profile, t['profile_link'])}{link(MEDIUM, 'Medium')}{link(DEV, 'DEV')}{link(GITHUB, 'GitHub')}{link(support, t['contact'] + ' <span aria-hidden="true">→</span>')}</div></div></section>'''
         return t['home_title'], body
+    if page == 'not_found':
+        def message(copy, code, tag, css=''):
+            links = (link(route(code, 'home'), copy['home']) + link(route(code, 'product'), 'Ledglet')
+                     + link(route(code, 'support'), copy['support']))
+            return (f'<{tag}>{copy["missing_title"]}</{tag}><p class="{css}">{copy["missing_text"]}</p>'
+                    f'<div class="link-row">{links}</div>')
+        others = ''.join(f'<section lang="{code}">{message(copy, code, "h2")}</section>'
+                         for code, copy in translations.items() if code != lang)
+        return t['missing_title'], (f'<section class="page-intro"><p class="eyebrow">404</p>{message(t, lang, "h1", "lead")}</section>'
+                                    f'<div class="reading-copy">{others}</div>')
     if page == 'profile':
         return t['profile_title'], f'''<section class="page-intro"><p class="eyebrow">INWESTMAN / {t['about_label']}</p><h1>{t['author']}</h1><p class="lead">{t['profile_intro']}</p></section>
 <section class="reading-copy">
@@ -360,11 +373,11 @@ def page_body(source, lang, page, t, config):
             for question, answer in [*t['questions'], (t['comparison_title'], t['comparison_text'])]
         )
         gallery = f'<section class="screens" aria-labelledby="screens-title"><p class="eyebrow">{t["screens_label"]}</p><h2 id="screens-title">{t["screens_title"]}</h2><p class="section-lead">{t["screens_note"]}</p><ul class="screen-strip" tabindex="0" aria-labelledby="screens-title">{screens}</ul></section>'
-        body = f'''<section class="product-hero" id="app"><div><p class="eyebrow">{t['product_tag']}</p><h1>Ledglet</h1>{badge}<p class="lead">{t['product_pitch']}</p><p>{t['product_detail']}</p><div class="actions">{link(BETA, t['access_cta'] + ' <span aria-hidden="true">→</span>', 'button')}{link(STORE, t['store_link'], 'text-link')}</div></div><div class="product-art large" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></section>
+        body = f'''<section class="product-hero" id="app"><div><p class="eyebrow">{t['product_tag']}</p><h1>Ledglet</h1>{badge}<p class="lead">{t['product_pitch']}</p><p>{t['product_detail']}</p><div class="actions">{link(STORE, t['install_cta'] + ' <span aria-hidden="true">→</span>', 'button')}{link(BETA, t['access_cta'], 'text-link')}</div></div><div class="product-art large" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></section>
 {gallery}
 <section class="feature-list"><h2>{t['features_title']}</h2>{features}</section>
 <section class="offer"><p class="eyebrow">FREE / PRO</p><h2 id="plans">{t['offer_title']}</h2><p class="section-lead">{t['offer_intro']}</p>{feature_table(t)}<div class="preview-note"><h3>{t['preview_title']}</h3><p>{t['preview_text']}</p></div><p class="small muted">{t['price_note']}</p></section>
-<section class="about"><div><h2>{t['access_title']}</h2><p>{t['access_text']}</p><div class="link-row">{link(BETA, t['access_cta'])}{link('#releases', t['releases'])}</div><p>{t['setup_text']}</p><p>{t['backup_note']}</p><p>{link(support, t['contact_support'])}. {t['feedback_note']}</p></div><div><p class="eyebrow">{t['reading']}</p><p>{t['legal_intro']}</p>{legal_links}</div></section>
+<section class="about"><div><h2>{t['access_title']}</h2><p>{t['access_text']}</p><div class="link-row">{link(STORE, t['install_cta'])}{link(BETA, t['access_cta'])}{link('#releases', t['releases'])}</div><p>{t['setup_text']}</p><p>{t['backup_note']}</p><p>{link(support, t['contact_support'])}. {t['feedback_note']}</p></div><div><p class="eyebrow">{t['reading']}</p><p>{t['legal_intro']}</p>{legal_links}</div></section>
 <section class="about faq"><h2>{t['faq_title']}</h2><div>{answers}</div></section>
 <section class="about" id="releases"><h2>{t['releases']}</h2>
 <article id="build-29"><p class="eyebrow"><time datetime="2026-12">{t['release_date']}</time> · {t['beta']}</p>
@@ -420,16 +433,15 @@ def page_body(source, lang, page, t, config):
 
 def render(source, lang, page, config, translations):
     t = translations[lang]
-    title, body = page_body(source, lang, page, t, config)
+    title, body = page_body(source, lang, page, translations, config)
     if page in GUIDES:
         description = t['articles'][page]['summary']
     else:
         key = {'product': 'product_pitch', 'support': 'support_intro', 'profile': 'profile_intro',
-               'guides': 'guides_intro'}.get(page, 'page_description')
+               'guides': 'guides_intro', 'not_found': 'missing_text'}.get(page, 'page_description')
         description = t[key]
     origin = config['origin']
     discovery = discovery_metadata(origin, lang, page, title, description, translations)
-    canonical = origin + route(lang, page)
     status, effective = (
         privacy_approval(config) if page in CURRENT_PRIVACY_PAGES
         else (config['legal_status'], config['effective_date'])
@@ -446,8 +458,8 @@ def render(source, lang, page, config, translations):
     effective = effective or t['not_effective']
     meta = f'<dl class="legal-meta" data-legal-status="{status}"><div><dt>{t["version"]}</dt><dd>{version}</dd></div><div><dt>{t["effective"]}</dt><dd>{effective}</dd></div></dl>'
     body = body.replace('<!--LEGAL_METADATA-->', meta)
-    alternates = ''.join(f'<link rel="alternate" hreflang="{other}" href="{origin + route(other,page)}">' for other in config['languages'])
-    languages = ''.join(f'<a href="{route(other,page)}" lang="{other}" hreflang="{other}"'+(' aria-current="page"' if other == lang else '')+f'>{translations[other]["lang_name"]}</a>' for other in config['languages'])
+    addresses = '' if page == 'not_found' else f'<link rel="canonical" href="{origin + route(lang,page)}">' + ''.join(f'<link rel="alternate" hreflang="{other}" href="{origin + route(other,page)}">' for other in config['languages'])
+    languages = ''.join(f'<a href="{route(other,page)}" lang="{other}" hreflang="{other}" aria-label="{translations[other]["lang_name"]}"'+(' aria-current="page"' if other == lang and page != 'not_found' else '')+f'><span class="lang-full">{translations[other]["lang_name"]}</span><span class="lang-short">{translations[other]["lang_name"][:3].upper()}</span></a>' for other in config['languages'])
     legal_page = page in ('privacy', 'terms', 'history') or archive_version is not None
     def nav_item(target, label):
         if page == target:
@@ -457,9 +469,9 @@ def render(source, lang, page, config, translations):
     navigation = (nav_item('product', t['products']) + nav_item('guides', t['guides'])
                   + nav_item('support', t['support']))
     banner = f'<div class="draft-banner" role="status">{t["draft"]}</div>' if is_draft else ''
-    robots = 'noindex, nofollow' if is_draft or archive_version else 'index, follow'
+    robots = 'noindex, nofollow' if is_draft or archive_version or page == 'not_found' else 'index, follow'
     return f'''<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}"><meta name="robots" content="{robots}"><meta name="color-scheme" content="light dark"><link rel="canonical" href="{canonical}">{alternates}{discovery}<link rel="stylesheet" href="/assets/site.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"></head>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}"><meta name="robots" content="{robots}"><meta name="color-scheme" content="light dark">{addresses}{discovery}<link rel="stylesheet" href="/assets/site.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"></head>
 <body><a class="skip" href="#main">{t['skip']}</a>{banner}<header class="site-header"><a class="wordmark" href="{route(lang,'home')}" aria-label="InWestMan · {t['home']}">InWestMan<span class="brand-dot">.</span></a><nav aria-label="{t['menu']}">{navigation}</nav><nav class="languages" aria-label="{t['language']}">{languages}</nav></header>
 <main id="main" class="site-main">{body}</main><footer class="site-footer"><div><a class="wordmark" href="{route(lang,'home')}">InWestMan<span class="brand-dot">.</span></a><p>{t['footer_text']}</p><p class="small">© 2026 {t['operator']}</p></div><div class="footer-links">{link(route(lang,'support'),t['support'])}{link(route(lang,'privacy'),t['privacy'])}{link(route(lang,'terms'),t['terms'])}{link(route(lang,'history'),t['history'])}{link(route(lang,'website_privacy'),t['website_privacy'])}{link(GITHUB,'GitHub →')}</div></footer></body></html>\n'''
 
@@ -491,6 +503,7 @@ def build_site(source, output, publish=False):
             destination = output / route(lang,page).lstrip('/') / 'index.html'
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_text(render(source,lang,page,config,translations))
+    (output / '404.html').write_text(render(source, 'en', 'not_found', config, translations))
     (output / '.nojekyll').touch()
     (output / 'CNAME').write_text('inwestman.uk\n')
     (output / 'robots.txt').write_text('User-agent: *\n' + ('Disallow: /\n' if config['legal_status'] == 'draft' else 'Allow: /\nSitemap: https://inwestman.uk/sitemap.xml\n'))
