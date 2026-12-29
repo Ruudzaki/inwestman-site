@@ -8,8 +8,8 @@
       "paragraphs": [
         "The previous guide left ₴2,920 in Cash, ₴16,980 on Card and ₴75,000 in Savings. Now add the other two opening balances, $1,200 in Dollars and €800 in Euro. In Ledglet Free, choose the currency when creating each account. Keep UAH as the reporting currency.",
         "I sell $100 for ₴4,150. In Quick Entry, drag Dollars onto Card. Enter 100 in USD. If Ledglet has a rate, it calculates the other amount. At the example rate of ₴44.969 per dollar, you’ll see ₴4,496.90.",
-        "The receipt says ₴4,150. Tap the UAH amount and replace it with 4,150. Ledglet keeps $100 and calculates the rate from the two amounts. You can enter both amounts even when you’re offline.",
-        "If you know the rate instead, tap the amount you want to keep. The pin moves to that amount. Tap the rate row, check that it starts with 1 USD and enter 41.50. With $100 pinned, Ledglet calculates ₴4,150. Tapping the two arrows reverses how the rate is shown. Both amounts stay the same.",
+        "The receipt says ₴4,150. Tap the UAH amount, clear it with C and enter 4150. Ledglet keeps $100 and calculates the rate from the two amounts. You can enter both amounts even when you’re offline.",
+        "If you know the rate instead, tap the amount you want to keep. The pin moves to that amount. Tap the rate row and check that it starts with 1 USD. Press C to clear the old rate, then enter 41.50. With $100 pinned, Ledglet calculates ₴4,150. Tapping the two arrows reverses how the rate is shown. Both amounts stay the same.",
         "The pin matters when you change the rate. At ₴40 per dollar, pinning $100 gives you ₴4,000. Pinning ₴4,150 instead means you’d need $103.75.",
         "For this exchange, check that the amounts match the receipt before saving. Dollars drops to $1,100 and Card rises to ₴21,130. This transfer leaves ordinary income and spending unchanged."
       ],
@@ -32,7 +32,7 @@
       "heading": "Pay a dollar price with a hryvnia card",
       "paragraphs": [
         "My subscription costs $20. The bank charges my hryvnia card ₴830. This time both Card and the Bills category use UAH. The dollars appear only on the merchant’s receipt.",
-        "Drag Card onto Bills. Tap Add currency beside the amount and select USD. In Foreign purchase enter 20 under Paid and 830 under Charged. Check the currency beside each figure. Save once.",
+        "Drag Card onto Bills. Tap Add currency beside the amount and select USD. In Foreign purchase, enter 20 under Paid. Tap Charged. If the suggested amount differs from the bank charge, clear it with C and enter 830. If the field is empty, just enter 830. Check the currency beside each figure. Save once.",
         "Card falls from ₴21,130 to ₴20,300. The $20 remains in the purchase details. Dollars still holds $1,090 and Euro still holds €800. A second entry for $20 would overstate spending.",
         "For a quick check, compare each account with its statement in the original currency. A combined balance can move even on a day when none of the accounts did."
       ],
