@@ -81,7 +81,7 @@ def privacy_approval(config):
 
 
 def guide_image(lang, key):
-    return f'/assets/guides/{lang}/{key}.png'
+    return f'/assets/guides/{lang}/{key}.webp'
 
 
 def require_guide_text(name, value, field):
@@ -473,7 +473,7 @@ def render(source, lang, page, config, translations):
     return f'''<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}"><meta name="robots" content="{robots}"><meta name="color-scheme" content="light dark">{addresses}{discovery}<link rel="stylesheet" href="/assets/site.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"></head>
 <body><a class="skip" href="#main">{t['skip']}</a>{banner}<header class="site-header"><a class="wordmark" href="{route(lang,'home')}" aria-label="InWestMan · {t['home']}">InWestMan<span class="brand-dot">.</span></a><nav aria-label="{t['menu']}">{navigation}</nav><nav class="languages" aria-label="{t['language']}">{languages}</nav></header>
-<main id="main" class="site-main">{body}</main><footer class="site-footer"><div><a class="wordmark" href="{route(lang,'home')}">InWestMan<span class="brand-dot">.</span></a><p>{t['footer_text']}</p><p class="small">© 2026 {t['operator']}</p></div><div class="footer-links">{link(route(lang,'support'),t['support'])}{link(route(lang,'privacy'),t['privacy'])}{link(route(lang,'terms'),t['terms'])}{link(route(lang,'history'),t['history'])}{link(route(lang,'website_privacy'),t['website_privacy'])}{link(GITHUB,'GitHub →')}</div></footer></body></html>\n'''
+<main id="main" class="site-main">{body}</main><footer class="site-footer"><div><a class="wordmark" href="{route(lang,'home')}">InWestMan<span class="brand-dot">.</span></a><p>{t['footer_text']}</p><p class="small">© {t['operator']}</p></div><div class="footer-links">{link(route(lang,'support'),t['support'])}{link(route(lang,'privacy'),t['privacy'])}{link(route(lang,'terms'),t['terms'])}{link(route(lang,'history'),t['history'])}{link(route(lang,'website_privacy'),t['website_privacy'])}{link(GITHUB,'GitHub →')}</div></footer></body></html>\n'''
 
 
 def prepare_output(source, output, *, ignore_assets=None):

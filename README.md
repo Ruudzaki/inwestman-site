@@ -42,7 +42,7 @@ The site build checks guide labels, text, section counts, four FAQ pairs per
 guide and screenshot paths in all three languages before replacing output.
 The legacy privacy build skips guide data and omits the guide screenshots.
 
-The 900 × 2000 PNGs in `assets/guides/` show build 29 with fictional data.
+The 900 × 2000 lossless WebP files in `assets/guides/` show build 29 with fictional data.
 The first two guides use manual entries. The notification guide uses one built-in
 Demo sample to show Review, Use amount and the saved expense, then another
 for rule preview. The final Card history is a manually entered balance check,

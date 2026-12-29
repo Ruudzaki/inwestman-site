@@ -107,6 +107,16 @@ class PublisherSiteTest(unittest.TestCase):
                 self.assertIn(f'href="{store}" class="button">{t["install_cta"]}', product)
                 self.assertIn(f'class="text-link">{t["access_cta"]}</a>', product)
 
+    def test_text_is_never_set_below_13_pixels(self):
+        css = (self.output / 'assets/site.css').read_text()
+        sizes = [float(size) for size in re.findall(r'font-size: *([0-9.]+)px', css)]
+        self.assertGreater(len(sizes), 20)
+        self.assertGreaterEqual(min(sizes), 13)
+
+    def test_footer_copyright_does_not_go_out_of_date(self):
+        for page in self.output.rglob('*.html'):
+            self.assertNotRegex(page.read_text(), r'© *20\d\d', page)
+
     def test_missing_page_helps_in_every_language_and_stays_out_of_search(self):
         html = (self.output / '404.html').read_text()
         document = Document(html)
@@ -292,7 +302,10 @@ class PublisherSiteTest(unittest.TestCase):
                         self.assertTrue(image.startswith('/assets/guides/' + (prefix or 'en/')))
                         self.assertIn(f'<a href="{image}"><img', html)
                         data = (self.output / image.lstrip('/')).read_bytes()
-                        self.assertEqual(data[16:24], bytes.fromhex('00000384000007d0'))
+                        # Lossless WebP keeps small text in the screenshots sharp.
+                        self.assertEqual(data[12:16], b'VP8L')
+                        size = int.from_bytes(data[21:25], 'little')
+                        self.assertEqual((900, 2000), ((size & 0x3fff) + 1, (size >> 14 & 0x3fff) + 1))
 
     def test_malformed_guide_preserves_previous_build(self):
         path = self.source / 'content/ru/guides/notifications.json'
@@ -337,7 +350,7 @@ class PublisherSiteTest(unittest.TestCase):
             build_site(self.source, self.output)
         self.assertEqual('keep', sentinel.read_text())
         path.write_text(original)
-        (self.source / 'assets/guides/uk/start.png').unlink()
+        (self.source / 'assets/guides/uk/start.webp').unlink()
         with self.assertRaisesRegex(ValueError, 'Missing guide screenshot: uk/start'):
             build_site(self.source, self.output)
         self.assertEqual('keep', sentinel.read_text())
