@@ -105,7 +105,7 @@ summary {
   color: var(--bg);
   padding: 9px 24px;
   text-align: center;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.025em;
 }
 .site-header,
@@ -137,7 +137,7 @@ summary {
   align-items: center;
 }
 .site-header > nav > * {
-  font-size: 14px;
+  font-size: 15px;
   text-decoration: none;
   min-height: 44px;
   display: flex;
@@ -158,7 +158,7 @@ summary {
 }
 .languages a {
   color: var(--muted);
-  font-size: 12px !important;
+  font-size: 13px;
 }
 .languages a[aria-current] {
   color: var(--ink);
@@ -168,9 +168,9 @@ summary {
   display: none;
 }
 .eyebrow {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.1em;
   font-weight: 650;
   color: var(--muted);
   margin-bottom: 28px;
@@ -210,7 +210,7 @@ summary {
   border: 1px solid var(--accent);
   border-radius: 4px;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 550;
   min-height: 50px;
 }
@@ -223,7 +223,7 @@ summary {
   display: inline-block;
   min-height: 44px;
   padding-block: 8px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
 }
 .hero-art {
@@ -280,7 +280,7 @@ summary {
   flex-wrap: wrap;
 }
 .badge {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
   letter-spacing: 0.02em;
   border: 1px solid var(--line);
@@ -374,7 +374,7 @@ summary {
   grid-template-columns: 1.6fr 1fr;
   gap: 40px;
   padding-block: 40px 55px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .site-footer p {
   color: var(--muted);
@@ -382,17 +382,18 @@ summary {
 }
 .footer-links {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* One column when the longest Russian or Ukrainian word would not fit. */
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
   column-gap: 24px;
   align-content: start;
 }
 .footer-links a {
   overflow-wrap: anywhere;
   padding-block: 9px;
-  font-size: 12px;
+  font-size: 14px;
 }
 .small {
-  font-size: 12px;
+  font-size: 13px;
 }
 .muted {
   color: var(--muted);
@@ -455,7 +456,7 @@ summary {
 }
 .screen-strip figcaption {
   margin-top: 12px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--muted);
 }
 .feature-list {
@@ -473,7 +474,7 @@ summary {
 .feature-number {
   display: block;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   margin-bottom: 27px;
 }
 .feature-list h3 {
@@ -482,7 +483,7 @@ summary {
   font-size: 18px;
 }
 .feature-list p {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
 }
 .offer {
@@ -538,7 +539,7 @@ summary {
   margin-bottom: 20px;
 }
 .preview-note p {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--muted);
   margin-top: 12px;
 }
@@ -549,12 +550,9 @@ summary {
   margin-top: 20px;
 }
 .link-row a {
-  font-size: 14px;
+  font-size: 15px;
   min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  /* Flex items drop the text space before an arrow. */
-  gap: 0.3em;
+  padding-block: 9px;
 }
 .link-row + p {
   margin-top: 1em;
@@ -602,7 +600,7 @@ summary {
   gap: 40px;
   flex-wrap: wrap;
   padding-top: 15px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
   margin-bottom: 0;
 }
@@ -626,7 +624,7 @@ summary {
 .contents {
   position: sticky;
   top: 24px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.8;
 }
 .contents summary {
@@ -669,7 +667,7 @@ summary {
   margin-bottom: 17px;
 }
 .legal-copy code {
-  font-size: 13px;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 .archive-note {
@@ -726,6 +724,9 @@ summary {
   .product-copy {
     padding: 30px;
   }
+  .site-footer {
+    grid-template-columns: 1fr 1fr;
+  }
   .about {
     gap: 40px;
   }
@@ -776,7 +777,7 @@ summary {
     gap: 20px;
   }
   .site-header > nav > * {
-    font-size: 13px;
+    font-size: 14px;
   }
   .email-link {
     font-size: clamp(1.25rem, 6.25vw, 1.5rem);
@@ -800,15 +801,11 @@ summary {
     aspect-ratio: 1/1.1;
   }
   .eyebrow {
-    font-size: 10px;
     margin-bottom: 22px;
   }
   .actions {
     gap: 16px;
     margin-top: 25px;
-  }
-  .actions .text-link {
-    font-size: 13px;
   }
   .product-section {
     padding-bottom: 42px;
@@ -844,7 +841,6 @@ summary {
     padding-block: 30px 35px;
   }
   .footer-links {
-    grid-template-columns: 1fr 1fr;
     gap: 2px 18px;
   }
   .product-hero {
@@ -920,7 +916,6 @@ summary {
     padding-bottom: 45px;
   }
   .draft-banner {
-    font-size: 11px;
     padding-inline: 18px;
   }
 }
