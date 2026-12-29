@@ -105,7 +105,12 @@ class PublisherSiteTest(unittest.TestCase):
                 self.assertIn(f'alt="{t["screen_quick_alt"]}"', hero)
                 product = (root / 'products/ledglet/index.html').read_text()
                 self.assertIn(f'href="{store}" class="button">{t["install_cta"]}', product)
-                self.assertIn(f'class="text-link">{t["access_cta"]}</a>', product)
+                beta = 'href="https://play.google.com/apps/testing/uk.inwestman.pocketledger"'
+                self.assertEqual(product.count(beta), 1)
+                faq = product.split('<section class="about faq">', 1)[1].split('</section>', 1)[0]
+                answer = faq.split(f'<summary>{t["beta_question"]}</summary>', 1)[1].split('</details>', 1)[0]
+                self.assertIn(beta, answer)
+                self.assertIn(t["access_cta"], answer)
 
     def test_every_indexed_page_has_its_own_search_description(self):
         config = json.loads((SOURCE / 'site.json').read_text())
@@ -283,7 +288,7 @@ class PublisherSiteTest(unittest.TestCase):
                     self.assertIn(f'href="{target}"', html)
                 self.assertNotIn('aggregateRating', app)
                 self.assertNotIn('temp-slug', html)
-                self.assertEqual(doc.tags.count('summary'), 9)
+                self.assertEqual(doc.tags.count('summary'), 10)
                 for service in ('RevenueCat', 'Cloudflare'):
                     self.assertIn(service, html)
                 self.assertLess(html.index(app['installUrl'], html.index('<body')), html.index('<details>'))
