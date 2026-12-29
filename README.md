@@ -27,7 +27,9 @@ CHROMIUM_PATH=/usr/bin/chromium node scripts/browser_check.cjs
 
 This visits every page in every language at desktop, mobile and compact/dark
 sizes, checks links/overflow/network requests, and saves screenshots plus JSON
-under ignored `.qa/`. It uses a separate headless browser, not a personal profile.
+under ignored `.qa/`. It also checks that the header stays put when content
+starts to overflow and that a mobile guide restores its scroll position on the
+first frames after reload. It uses a separate headless browser, not a personal profile.
 
 ## Ledglet guides
 

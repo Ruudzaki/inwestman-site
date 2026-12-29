@@ -14,7 +14,7 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   scroll-padding-top: 24px;
 }
 body {
@@ -392,6 +392,7 @@ summary {
   align-content: start;
 }
 .footer-links a {
+  overflow-wrap: anywhere;
   padding-block: 9px;
   font-size: 12px;
 }
@@ -903,11 +904,6 @@ summary {
   .draft-banner {
     font-size: 11px;
     padding-inline: 18px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
   }
 }
 
