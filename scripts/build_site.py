@@ -40,7 +40,9 @@ GUIDE_DATE = '2026-12-29'
 GUIDES = {
     'accounts': ('track-expenses-without-bank-connection', ('start', 'withdraw', 'day')),
     'currencies': ('multiple-currencies', ('exchange', 'expense', 'foreign')),
-    'notifications': ('bank-notification-expense-tracking', ('sample', 'teach', 'match', 'check')),
+    'notifications': ('bank-notification-expense-tracking', (
+        'sample', 'review', 'amount', 'recorded', 'teach', 'match', 'check',
+    )),
 }
 DISCOVERY_PAGES = ('home', 'profile', 'product', 'guides', *GUIDES)
 ROUTES = {

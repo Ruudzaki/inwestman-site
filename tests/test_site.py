@@ -208,7 +208,7 @@ class PublisherSiteTest(unittest.TestCase):
 
     def test_guides_link_to_localized_examples_and_original_screens(self):
         slugs = {'track-expenses-without-bank-connection': 3, 'multiple-currencies': 3,
-                 'bank-notification-expense-tracking': 4}
+                 'bank-notification-expense-tracking': 7}
         sitemap = (self.output / 'sitemap.xml').read_text()
         for prefix in ('', 'uk/', 'ru/'):
             root = self.output / prefix

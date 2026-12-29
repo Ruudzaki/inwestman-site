@@ -1,6 +1,6 @@
 {
   "title": "How to track expenses automatically from bank notifications on Android",
-  "summary": "Try a fictional payment, teach Ledglet a rule and check the amount before you let it record purchases automatically.",
+  "summary": "Capture a sample notification, use its amount to record a purchase, then teach Ledglet a rule for the next one.",
   "lead": "A notification can contain two perfectly valid amounts. One is what you spent. The other is what you have left. Confusing them can turn a ₴245 grocery run into a ₴20,055 expense.",
   "sections": [
     {
@@ -16,9 +16,41 @@
       "caption": "Choose Review first. You can try auto-save later in Demo."
     },
     {
+      "heading": "Open the captured notification",
+      "paragraphs": [
+        "Review first opens a notification from Fictional Bank. Check the original message under Notification. “Paid 23.45 USD at Fictional Workshop” tells you how much changed hands and where.",
+        "Tap Create operation. The expense editor opens with $23.45 already filled in. Check which account and category Ledglet picked. For this example, keep Cash Wallet and change Groceries to Entertainment.",
+        "When a real alert needs a decision, open Notification Rules → Inbox and tap Review on the item. If the rule already filled in everything, you may see Save operation. Choose Edit first to check or change the amount."
+      ],
+      "result": "Opening the editor leaves the purchase pending until you save.",
+      "alt": "Review shows a $23.45 payment from Fictional Bank with Create operation and Teach rule below it.",
+      "caption": "Create operation opens the editor for this purchase. Teach rule sets up future matches."
+    },
+    {
+      "heading": "Use the amount in the notification",
+      "paragraphs": [
+        "Find Fictional Bank above the keypad. Compare the amount in that panel with the Amount field. If they agree, you can leave the field alone.",
+        "To try the shortcut in Demo, clear Amount with C and type 2. Tap the down arrow beside 23.45 USD in the notification. This is Use amount. Ledglet replaces $2 with $23.45. Undo briefly lets you restore $2.",
+        "If several amounts appear, use the arrow next to the purchase. Ledglet filters out balances it recognizes. If the right amount is missing, type it yourself. A globe beside a foreign amount opens the foreign purchase fields."
+      ],
+      "result": "Check that Amount is $23.45 before you tap Save. The arrow alone never saves a purchase.",
+      "alt": "The expense editor shows 23.45 USD beside a down arrow in the Fictional Bank panel and the same value in Amount.",
+      "caption": "Long-press the arrow to see which amount it will use. A tap changes this draft only."
+    },
+    {
+      "heading": "Check that the expense was saved once",
+      "paragraphs": [
+        "Open Activity in Notification Rules. Find Sample purchase marked Saved after review. Tap View operation to check the account, category and amount. The purchase is now linked to the notification.",
+        "If you spot a mistake, correct the linked operation. Adding another expense from Quick Entry would count the same purchase twice."
+      ],
+      "result": "One notification, one $23.45 expense.",
+      "alt": "Activity lists Sample purchase from Fictional Bank as Saved after review with a View operation link.",
+      "caption": "The item has left Inbox. Activity keeps the link to the saved expense."
+    },
+    {
       "heading": "Build a rule from the sample",
       "paragraphs": [
-        "In Notification Rules, open Inbox. Find Sample purchase from Fictional Bank. Tap Teach rule and leave Review required selected. Ignore skips matching notifications. Auto-create can post a matching purchase without asking you.",
+        "To try a rule, go back to Settings → Demo mode → Try sample → Review first. This opens a new example. Tap Teach rule and leave Review required selected. Ignore skips matches. Auto-create can record them without asking.",
         "Look at the original text. The amount in “Paid 23.45 USD at Fictional Workshop” changes from one visit to the next. The app name and merchant text help identify the purchase. A rule that matches the exact number 23.45 may miss tomorrow’s purchase.",
         "Scroll to Classify. Pick Expense, Cash Wallet and Entertainment for this example. Tap Preview. The rule preview tests the match and the proposed entry. It’s separate from the 30-day Pro Preview."
       ],
@@ -43,7 +75,7 @@
       "heading": "Check the purchase against the balance",
       "paragraphs": [
         "Back in the running example, Card has ₴20,300. Imagine this alert from the bank. “Market. Purchase ₴245.00. Available ₴20,055.00.” The subtraction tells you which amount belongs in the expense.",
-        "If the draft picks up ₴20,055, replace it with ₴245 before saving. If the wrong amount was posted, open that entry in history and correct it. Put the rule back on review while you check the match. Editing a rule won’t repair old entries.",
+        "If the draft picks up ₴20,055, tap the arrow beside ₴245 or enter 245 by hand. Check the amount before saving. If the wrong amount was posted, open that entry in history and correct it. Put the rule back on review while you check the match. Editing a rule won’t repair old entries.",
         "If two entries look alike, compare them with the bank history. One updated alert can describe one purchase. Two coffees for the same price can be two purchases. Check the times and merchant before removing a duplicate.",
         "The screenshot shows a manual entry for comparison. When you test your rule, look for the same amount and balance."
       ],

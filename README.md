@@ -37,8 +37,9 @@ keys in `GUIDES` in `scripts/build_site.py`. Keep the visible date and article
 metadata aligned when releasing or updating the series.
 
 The 900 × 2000 PNGs in `assets/guides/` show build 29 with fictional data.
-The first two guides use manual entries. The rules example uses the built-in
-Demo sample. The final Card history is a manually entered balance check,
+The first two guides use manual entries. The notification guide uses one built-in
+Demo sample to show Review, Use amount and the saved expense, then another
+for rule preview. The final Card history is a manually entered balance check,
 not evidence of a bank notification being delivered. Use only synthetic
 records on an isolated profile for replacement captures.
 

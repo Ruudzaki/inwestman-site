@@ -1,19 +1,21 @@
 {
   "title": "How to track expenses and balances in multiple currencies",
-  "summary": "Exchange $100, pay $10 from a dollar account and buy a $20 subscription with a hryvnia card. Each transaction needs a different entry.",
+  "summary": "Exchange $100 and see how the pin controls which amount changes. Then pay in dollars with a dollar account and a hryvnia card.",
   "lead": "My accounts are in hryvnias, dollars and euros. I keep my income and expense categories in hryvnias and use UAH for reporting. When I check my dollar account, I still want to see exactly how many dollars I have.",
   "sections": [
     {
-      "heading": "Enter both sides of the exchange",
+      "heading": "How the exchange rate and the pin work",
       "paragraphs": [
         "The previous guide left ₴2,920 in Cash, ₴16,980 on Card and ₴75,000 in Savings. Now add the other two opening balances, $1,200 in Dollars and €800 in Euro. In Ledglet Free, choose the currency when creating each account. Keep UAH as the reporting currency.",
-        "I sell $100 and receive ₴4,150 on Card. Both accounts are mine. In Quick Entry, drag Dollars onto Card. Enter the $100 debit. Tap the calculated hryvnia amount and replace it with 4,150 if needed. Clear that field first if the keypad appends digits. Check both amounts before saving.",
-        "The reference rate in this example is ₴44.969 per dollar. The exchange desk offers ₴41.50. The effective rate comes from the two amounts that actually changed hands. Here it matches the offer. Use your receipt, even when the app suggests a different number.",
-        "Dollars now holds $1,100. Card holds ₴21,130. The transfer adds nothing to ordinary income or spending."
+        "I sell $100 for ₴4,150. In Quick Entry, drag Dollars onto Card. Enter 100 in USD. If Ledglet has a rate, it calculates the other amount. At the example rate of ₴44.969 per dollar, you’ll see ₴4,496.90.",
+        "The receipt says ₴4,150. Tap the UAH amount and replace it with 4,150. Ledglet keeps $100 and calculates the rate from the two amounts. You can enter both amounts even when you’re offline.",
+        "If you know the rate instead, tap the amount you want to keep. The pin moves to that amount. Tap the rate row, check that it starts with 1 USD and enter 41.50. With $100 pinned, Ledglet calculates ₴4,150. Tapping the two arrows reverses how the rate is shown. Both amounts stay the same.",
+        "The pin matters when you change the rate. At ₴40 per dollar, pinning $100 gives you ₴4,000. Pinning ₴4,150 instead means you’d need $103.75.",
+        "For this exchange, check that the amounts match the receipt before saving. Dollars drops to $1,100 and Card rises to ₴21,130. This transfer leaves ordinary income and spending unchanged."
       ],
       "result": "₴4,150 ÷ $100 = ₴41.50 per dollar",
       "alt": "Transfer from Dollars to Card with $100 on the left and ₴4,150 on the right.",
-      "caption": "You can enter both amounts offline. Ledglet calculates the rate from the pair."
+      "caption": "The pin under UAH means ₴4,150 will stay fixed if you edit the rate now."
     },
     {
       "heading": "Pay from the dollar account",
@@ -24,7 +26,7 @@
       ],
       "result": "₴520 + ₴449.69 = ₴969.69 in Groceries",
       "alt": "The Expense editor pairs a $10 debit from Dollars with ₴449.69 for Groceries.",
-      "caption": "The two figures describe the same purchase. Save one expense."
+      "caption": "The pin sits under $10. The calculator icon marks the ₴449.69 that Ledglet worked out. Save one expense."
     },
     {
       "heading": "Pay a dollar price with a hryvnia card",
