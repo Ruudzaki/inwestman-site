@@ -239,14 +239,63 @@ class PublisherSiteTest(unittest.TestCase):
                         data = (self.output / image.lstrip('/')).read_bytes()
                         self.assertEqual(data[16:24], bytes.fromhex('00000384000007d0'))
 
-    def test_incomplete_guide_fails_before_replacing_output(self):
+    def test_malformed_guide_preserves_previous_build(self):
+        path = self.source / 'content/ru/guides/notifications.json'
+        original = path.read_text()
+        # The generator cannot recreate this file after clearing the output.
+        sentinel = self.output / 'previous-build.txt'
+        sentinel.write_text('keep')
+        for field, corrupt in (
+            ('sections', lambda g: g['sections'].pop()),
+            ('title', lambda g: g.pop('title')),
+            ('summary', lambda g: g.update(summary='  ')),
+            ('lead', lambda g: g.update(lead=False)),
+            ('lead', lambda g: g.update(lead='\ud800')),
+            ('sections', lambda g: g.update(sections=[None] * len(g['sections']))),
+            ('heading', lambda g: g['sections'][-1].pop('heading')),
+            ('result', lambda g: g['sections'][-1].pop('result')),
+            ('paragraphs', lambda g: g['sections'][-1].update(paragraphs=['valid', None])),
+            ('alt', lambda g: g['sections'][-1].update(alt=' ')),
+            ('caption', lambda g: g['sections'][-1].update(caption=42)),
+            ('steps', lambda g: g.update(steps='not a list')),
+            ('faq', lambda g: g['faq'].append(['missing answer'])),
+            ('faq', lambda g: g.update(faq=['ab'])),
+            ('faq', lambda g: g.update(faq=[['question', ' ']])),
+        ):
+            with self.subTest(field=field):
+                guide = json.loads(original)
+                corrupt(guide)
+                path.write_text(json.dumps(guide))
+                with self.assertRaisesRegex(ValueError, f'ru/notifications.*{field}'):
+                    build_site(self.source, self.output)
+                self.assertEqual('keep', sentinel.read_text())
+                self.assertTrue((self.output / 'sitemap.xml').is_file())
+
+    def test_broken_json_and_missing_screenshot_preserve_previous_build(self):
         path = self.source / 'content/uk/guides/accounts.json'
-        guide = json.loads(path.read_text())
-        guide['sections'].pop()
-        path.write_text(json.dumps(guide))
-        with self.assertRaisesRegex(ValueError, 'Incomplete guide: uk/accounts'):
+        original = path.read_text()
+        sentinel = self.output / 'previous-build.txt'
+        sentinel.write_text('keep')
+        path.write_text('{')
+        with self.assertRaisesRegex(ValueError, 'Invalid guide uk/accounts'):
             build_site(self.source, self.output)
-        self.assertTrue((self.output / 'guides/index.html').is_file())
+        self.assertEqual('keep', sentinel.read_text())
+        path.write_text(original)
+        (self.source / 'assets/guides/uk/start.png').unlink()
+        with self.assertRaisesRegex(ValueError, 'Missing guide screenshot: uk/start'):
+            build_site(self.source, self.output)
+        self.assertEqual('keep', sentinel.read_text())
+
+    def test_legacy_preview_does_not_require_guides(self):
+        output = Path(self.temp.name) / 'legacy'
+        for lang in ('en', 'uk', 'ru'):
+            shutil.rmtree(self.source / 'content' / lang / 'guides')
+        shutil.rmtree(self.source / 'assets/guides')
+        build_legacy(self.source, output, preview=True)
+        for prefix in ('', 'uk', 'ru'):
+            self.assertTrue((output / prefix / 'index.html').is_file())
+        with self.assertRaisesRegex(ValueError, 'Missing guide'):
+            build_site(self.source, self.output)
 
     def test_release_and_plan_details_in_each_language(self):
         translations = json.loads((self.source / 'content/ui.json').read_text())
@@ -356,6 +405,7 @@ class PublisherSiteTest(unittest.TestCase):
     def test_legacy_preview_preserves_language_entry_paths_and_cname(self):
         output = Path(self.temp.name) / 'legacy'
         build_legacy(self.source, output, preview=True)
+        self.assertFalse((output / 'assets/guides').exists())
         self.assertEqual('privacy.inwestman.uk', (output / 'CNAME').read_text().strip())
         for lang in ('en', 'uk', 'ru'):
             target = output / ('' if lang == 'en' else lang) / 'index.html'

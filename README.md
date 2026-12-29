@@ -36,6 +36,10 @@ Edit each language in `content/{en,uk,ru}/guides/` and the shared labels in
 keys in `GUIDES` in `scripts/build_site.py`. Keep the visible date and article
 metadata aligned when releasing or updating the series.
 
+The site build checks guide text, section counts, question and answer pairs,
+and screenshot paths in all three languages before replacing existing output.
+The legacy privacy build skips guide data and omits the guide screenshots.
+
 The 900 × 2000 PNGs in `assets/guides/` show build 29 with fictional data.
 The first two guides use manual entries. The notification guide uses one built-in
 Demo sample to show Review, Use amount and the saved expense, then another

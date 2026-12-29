@@ -78,18 +78,58 @@ def guide_image(lang, key):
     return f'/assets/guides/{lang}/{key}.png'
 
 
+def validate_guide(article, name, section_count):
+    def require_text(value, field):
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f'Invalid guide {name}: {field} must be nonempty text')
+        # JSON escapes can decode to an unpaired surrogate that fails at write time.
+        try:
+            value.encode('utf-8')
+        except UnicodeEncodeError as error:
+            raise ValueError(f'Invalid guide {name}: {field} contains invalid Unicode') from error
+
+    def require_list(value, field):
+        if not isinstance(value, list) or not value:
+            raise ValueError(f'Invalid guide {name}: {field} must be a nonempty list')
+        return value
+
+    if not isinstance(article, dict):
+        raise ValueError(f'Invalid guide {name}: expected an object')
+    for field in ('title', 'summary', 'lead'):
+        require_text(article.get(field), field)
+    sections = require_list(article.get('sections'), 'sections')
+    if len(sections) != section_count:
+        raise ValueError(f'Incomplete guide: {name} needs {section_count} sections')
+    for i, section in enumerate(sections):
+        prefix = f'sections[{i}]'
+        if not isinstance(section, dict):
+            raise ValueError(f'Invalid guide {name}: {prefix} must be an object')
+        for field in ('heading', 'result', 'alt', 'caption'):
+            require_text(section.get(field), f'{prefix}.{field}')
+        for j, paragraph in enumerate(require_list(section.get('paragraphs'), f'{prefix}.paragraphs')):
+            require_text(paragraph, f'{prefix}.paragraphs[{j}]')
+    for i, step in enumerate(require_list(article.get('steps'), 'steps')):
+        require_text(step, f'steps[{i}]')
+    for i, pair in enumerate(require_list(article.get('faq'), 'faq')):
+        if not isinstance(pair, list) or len(pair) != 2:
+            raise ValueError(f'Invalid guide {name}: faq[{i}] needs a question and answer')
+        require_text(pair[0], f'faq[{i}].question')
+        require_text(pair[1], f'faq[{i}].answer')
+
+
 def read_guides(source, lang):
     articles = {}
     for page, (_, images) in GUIDES.items():
+        name = f'{lang}/{page}'
         path = source / f'content/{lang}/guides/{page}.json'
         if not path.is_file():
-            raise ValueError(f'Missing guide: {lang}/{page}')
-        article = json.loads(path.read_text())
-        if (len(article['sections']) != len(images) or not article['steps'] or not article['faq']):
-            raise ValueError(f'Incomplete guide: {lang}/{page}')
-        for section, key in zip(article['sections'], images):
-            if not (section['paragraphs'] and section['alt'].strip() and section['caption'].strip()):
-                raise ValueError(f'Incomplete section: {lang}/{page}/{key}')
+            raise ValueError(f'Missing guide: {name}')
+        try:
+            article = json.loads(path.read_text())
+        except json.JSONDecodeError as error:
+            raise ValueError(f'Invalid guide {name}: {error}') from error
+        validate_guide(article, name, len(images))
+        for key in images:
             if not (source / guide_image(lang, key).lstrip('/')).is_file():
                 raise ValueError(f'Missing guide screenshot: {lang}/{key}')
         articles[page] = article
@@ -167,8 +207,6 @@ def metadata(source, publish):
             raise ValueError('A draft cannot claim an effective date')
         if effective:
             date.fromisoformat(effective)
-    for lang in languages:
-        translations[lang]['articles'] = read_guides(source, lang)
     return config, translations
 
 
@@ -415,7 +453,7 @@ def render(source, lang, page, config, translations):
 <main id="main" class="site-main">{body}</main><footer class="site-footer"><div><a class="wordmark" href="{route(lang,'home')}">InWestMan<span class="brand-dot">.</span></a><p>{t['footer_text']}</p><p class="small">© 2026 {t['operator']}</p></div><div class="footer-links">{link(route(lang,'support'),t['support'])}{link(route(lang,'privacy'),t['privacy'])}{link(route(lang,'terms'),t['terms'])}{link(route(lang,'history'),t['history'])}{link(route(lang,'website_privacy'),t['website_privacy'])}{link(GITHUB,'GitHub →')}</div></footer></body></html>\n'''
 
 
-def prepare_output(source, output):
+def prepare_output(source, output, *, ignore_assets=None):
     source, output = Path(source).resolve(), Path(output).resolve()
     if output == source or source.is_relative_to(output):
         raise ValueError('Output must not contain the source tree')
@@ -425,13 +463,15 @@ def prepare_output(source, output):
         shutil.rmtree(output)
     output.mkdir(parents=True)
     (output / '.inwestman-generated').write_text('Generated output; edit content sources.\n')
-    shutil.copytree(source / 'assets', output / 'assets')
+    shutil.copytree(source / 'assets', output / 'assets', ignore=ignore_assets)
     return output
 
 
 def build_site(source, output, publish=False):
     source = Path(source).resolve()
     config, translations = metadata(source, publish)
+    for lang in config['languages']:
+        translations[lang]['articles'] = read_guides(source, lang)
     output = prepare_output(source, output)
     for lang in config['languages']:
         for page in ROUTES:
