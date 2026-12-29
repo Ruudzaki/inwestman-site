@@ -258,9 +258,10 @@ class PublisherSiteTest(unittest.TestCase):
             ('alt', lambda g: g['sections'][-1].update(alt=' ')),
             ('caption', lambda g: g['sections'][-1].update(caption=42)),
             ('steps', lambda g: g.update(steps='not a list')),
-            ('faq', lambda g: g['faq'].append(['missing answer'])),
-            ('faq', lambda g: g.update(faq=['ab'])),
-            ('faq', lambda g: g.update(faq=[['question', ' ']])),
+            ('faq', lambda g: g['faq'].pop()),
+            ('faq', lambda g: g['faq'][0].pop()),
+            ('faq', lambda g: g.update(faq=['ab'] * 4)),
+            ('faq', lambda g: g.update(faq=[['question', ' ']] * 4)),
         ):
             with self.subTest(field=field):
                 guide = json.loads(original)
@@ -285,6 +286,19 @@ class PublisherSiteTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Missing guide screenshot: uk/start'):
             build_site(self.source, self.output)
         self.assertEqual('keep', sentinel.read_text())
+
+    def test_invalid_guide_labels_only_block_the_main_site(self):
+        path = self.source / 'content/ui.json'
+        labels = json.loads(path.read_text())
+        sentinel = self.output / 'previous-build.txt'
+        sentinel.write_text('keep')
+        for lang in ('uk', 'en', 'ru'):
+            del labels[lang]['guide_more']
+            path.write_text(json.dumps(labels))
+            with self.assertRaisesRegex(ValueError, 'guide_more'):
+                build_site(self.source, self.output)
+            self.assertEqual('keep', sentinel.read_text())
+            build_legacy(self.source, Path(self.temp.name) / 'legacy', preview=True)
 
     def test_legacy_preview_does_not_require_guides(self):
         output = Path(self.temp.name) / 'legacy'

@@ -37,6 +37,10 @@ PRODUCT_SCREENS = (
     ('07-budgets', 'screen_budgets'),
 )
 GUIDE_DATE = '2026-12-29'
+GUIDE_LABELS = {
+    'guides', 'guides_title', 'guides_intro', 'guide_role', 'guide_date',
+    'guide_note', 'guide_check', 'guide_more', 'guide_faq', 'guide_access',
+}
 GUIDES = {
     'accounts': ('track-expenses-without-bank-connection', ('start', 'withdraw', 'day')),
     'currencies': ('multiple-currencies', ('exchange', 'expense', 'foreign')),
@@ -78,16 +82,17 @@ def guide_image(lang, key):
     return f'/assets/guides/{lang}/{key}.png'
 
 
-def validate_guide(article, name, section_count):
-    def require_text(value, field):
-        if not isinstance(value, str) or not value.strip():
-            raise ValueError(f'Invalid guide {name}: {field} must be nonempty text')
-        # JSON escapes can decode to an unpaired surrogate that fails at write time.
-        try:
-            value.encode('utf-8')
-        except UnicodeEncodeError as error:
-            raise ValueError(f'Invalid guide {name}: {field} contains invalid Unicode') from error
+def require_guide_text(name, value, field):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f'Invalid guide {name}: {field} must be nonempty text')
+    # JSON escapes can decode to an unpaired surrogate that fails at write time.
+    try:
+        value.encode('utf-8')
+    except UnicodeEncodeError as error:
+        raise ValueError(f'Invalid guide {name}: {field} contains invalid Unicode') from error
 
+
+def validate_guide(article, name, section_count):
     def require_list(value, field):
         if not isinstance(value, list) or not value:
             raise ValueError(f'Invalid guide {name}: {field} must be a nonempty list')
@@ -96,7 +101,7 @@ def validate_guide(article, name, section_count):
     if not isinstance(article, dict):
         raise ValueError(f'Invalid guide {name}: expected an object')
     for field in ('title', 'summary', 'lead'):
-        require_text(article.get(field), field)
+        require_guide_text(name, article.get(field), field)
     sections = require_list(article.get('sections'), 'sections')
     if len(sections) != section_count:
         raise ValueError(f'Incomplete guide: {name} needs {section_count} sections')
@@ -105,16 +110,19 @@ def validate_guide(article, name, section_count):
         if not isinstance(section, dict):
             raise ValueError(f'Invalid guide {name}: {prefix} must be an object')
         for field in ('heading', 'result', 'alt', 'caption'):
-            require_text(section.get(field), f'{prefix}.{field}')
+            require_guide_text(name, section.get(field), f'{prefix}.{field}')
         for j, paragraph in enumerate(require_list(section.get('paragraphs'), f'{prefix}.paragraphs')):
-            require_text(paragraph, f'{prefix}.paragraphs[{j}]')
+            require_guide_text(name, paragraph, f'{prefix}.paragraphs[{j}]')
     for i, step in enumerate(require_list(article.get('steps'), 'steps')):
-        require_text(step, f'steps[{i}]')
-    for i, pair in enumerate(require_list(article.get('faq'), 'faq')):
+        require_guide_text(name, step, f'steps[{i}]')
+    faq = require_list(article.get('faq'), 'faq')
+    if len(faq) != 4:
+        raise ValueError(f'Invalid guide {name}: faq needs four question and answer pairs')
+    for i, pair in enumerate(faq):
         if not isinstance(pair, list) or len(pair) != 2:
             raise ValueError(f'Invalid guide {name}: faq[{i}] needs a question and answer')
-        require_text(pair[0], f'faq[{i}].question')
-        require_text(pair[1], f'faq[{i}].answer')
+        require_guide_text(name, pair[0], f'faq[{i}].question')
+        require_guide_text(name, pair[1], f'faq[{i}].answer')
 
 
 def read_guides(source, lang):
@@ -192,8 +200,9 @@ def metadata(source, publish):
     languages = config['languages']
     if languages != ['en', 'uk', 'ru'] or set(translations) != set(languages):
         raise ValueError('Complete supported language translations are required')
+    shared_keys = translations['en'].keys() - GUIDE_LABELS
     for lang in languages:
-        if set(translations[lang]) != set(translations['en']):
+        if translations[lang].keys() - GUIDE_LABELS != shared_keys:
             raise ValueError(f'Incomplete translation: {lang}')
         for doc in ('privacy', 'terms'):
             if not (source / f'content/{lang}/{doc}.html').is_file():
@@ -471,6 +480,8 @@ def build_site(source, output, publish=False):
     source = Path(source).resolve()
     config, translations = metadata(source, publish)
     for lang in config['languages']:
+        for label in sorted(GUIDE_LABELS):
+            require_guide_text(lang, translations[lang].get(label), label)
         translations[lang]['articles'] = read_guides(source, lang)
     output = prepare_output(source, output)
     for lang in config['languages']:
