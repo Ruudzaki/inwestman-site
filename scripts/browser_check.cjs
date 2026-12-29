@@ -3,12 +3,82 @@ const { chromium } = require("playwright");
 const fs = require("node:fs");
 const path = require("node:path");
 
+async function checkReloads(browser, origin) {
+  const failures = [];
+  const desktop = await browser.newPage();
+  await desktop.goto(origin + "/");
+  for (const width of [1440, 1096]) {
+    await desktop.setViewportSize({ width, height: 1100 });
+    await desktop.reload();
+    const { early, full } = await desktop.evaluate(() => {
+      // Model the first section arriving before the rest of the document.
+      const geometry = () => {
+        const { x, width } = document
+          .querySelector(".site-header")
+          .getBoundingClientRect();
+        return {
+          x,
+          width,
+          overflows: document.documentElement.scrollHeight > innerHeight,
+        };
+      };
+      const style = document.createElement("style");
+      style.textContent =
+        ".site-main > :not(:first-child), .site-footer { display: none }";
+      document.head.append(style);
+      const early = geometry();
+      style.remove();
+      return { early, full: geometry() };
+    });
+    if (early.overflows || !full.overflows)
+      throw new Error(`Expected scrollbar transition at ${width}px`);
+    if (early.x !== full.x || early.width !== full.width)
+      failures.push(
+        `Header shifted at ${width}px: ${early.x}/${early.width} -> ${full.x}/${full.width}`,
+      );
+  }
+  await desktop.close();
+
+  const mobile = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+  });
+  await mobile.goto(origin + "/guides/multiple-currencies/");
+  const target = 740;
+  await mobile.evaluate(
+    (top) => scrollTo({ top, behavior: "instant" }),
+    target,
+  );
+  await mobile.waitForFunction((y) => scrollY === y, target);
+  // Sample from pageshow so a smooth scroll cannot finish before we check.
+  await mobile.addInitScript(() => {
+    window.reloadOffsets = [];
+    addEventListener("pageshow", () => {
+      function sample() {
+        window.reloadOffsets.push(scrollY);
+        if (window.reloadOffsets.length < 4) requestAnimationFrame(sample);
+      }
+      requestAnimationFrame(sample);
+    });
+  });
+  await mobile.reload();
+  await mobile.waitForFunction(() => window.reloadOffsets.length === 4);
+  const offsets = await mobile.evaluate(() => window.reloadOffsets);
+  if (offsets.some((y) => y !== target))
+    failures.push(
+      `Guide reload expected ${target}px, saw ${offsets.join(", ")}`,
+    );
+  await mobile.close();
+  if (failures.length) throw new Error(failures.join("\n"));
+}
+
 (async () => {
   const origin = process.env.PREVIEW_ORIGIN || "http://127.0.0.1:8080";
   const output = process.env.QA_OUTPUT || ".qa";
   fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({
     headless: true,
+    ignoreDefaultArgs: ["--hide-scrollbars"],
     ...(process.env.CHROMIUM_PATH
       ? { executablePath: process.env.CHROMIUM_PATH }
       : {}),
@@ -35,6 +105,7 @@ const path = require("node:path");
   ];
   const results = [];
   try {
+    await checkReloads(browser, origin);
     for (const [label, width, height, scheme] of [
       ["desktop", 1440, 1100, "light"],
       ["mobile", 390, 844, "light"],
@@ -62,9 +133,10 @@ const path = require("node:path");
             throw new Error(`Missing unique h1: ${url}`);
           if ((await page.locator("html").getAttribute("lang")) !== lang)
             throw new Error(`Wrong language: ${url}`);
-          const overflow = await page.evaluate(
-            () => document.documentElement.scrollWidth > innerWidth + 1,
-          );
+          const overflow = await page.evaluate(() => {
+            const root = document.documentElement;
+            return root.scrollWidth > root.clientWidth + 1;
+          });
           if (overflow)
             throw new Error(`Horizontal overflow at ${width}px: ${url}`);
           const links = page.locator(".languages a");
@@ -102,7 +174,7 @@ const path = require("node:path");
       JSON.stringify({ pages: results.length, results }, null, 2) + "\n",
     );
     console.log(
-      `PASS: ${results.length} page/viewport/theme checks; language destinations, keyboard skip link, no overflow, no third-party requests.`,
+      `PASS: ${results.length} page/viewport/theme checks; stable reloads, language destinations, keyboard skip link, no overflow, no third-party requests.`,
     );
   } finally {
     await browser.close();
