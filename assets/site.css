@@ -749,6 +749,9 @@ summary {
   .site-header > nav a {
     font-size: 13px;
   }
+  .email-link {
+    font-size: clamp(1.25rem, 6.25vw, 1.5rem);
+  }
   .hero {
     grid-template-columns: 1fr;
     padding-block: 48px 50px;

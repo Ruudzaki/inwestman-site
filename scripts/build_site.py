@@ -160,8 +160,8 @@ def page_body(source, lang, page, t, config):
     if page == 'home':
         title = t['hero']
         body = f'''<section class="hero"><div><p class="eyebrow">{t['eyebrow']}</p><h1>{title}</h1><p class="lead">{t['intro']}</p><div class="actions">{link(product, t['explore'] + ' <span aria-hidden="true">→</span>', 'button')}{link(GITHUB, t['github'], 'text-link')}</div></div><div class="hero-art" aria-hidden="true"><div class="art-grid"></div><img class="art-mark" src="/assets/inwestman-mark.svg" alt="" width="64" height="64"><div class="art-caption">INWESTMAN<br><span>{t['author']}</span></div></div></section>
-<section class="product-section" id="products"><p class="eyebrow">{t['selected']}</p><div class="product-card"><div class="product-copy"><p class="eyebrow">{t['product_tag']}</p><h2>Ledglet {badge}</h2><h3>{t['product_title']}</h3><p>{t['product_intro']}</p>{link(product, t['product_cta'] + ' <span aria-hidden="true">→</span>', 'text-link')}</div><div class="product-art" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></div></section>
-<section class="about"><p class="eyebrow">{t['about_label']}</p><div><h2>{t['about_title']}</h2><p>{t['about_text']}</p><div class="link-row">{link(MEDIUM, 'Medium')}{link(DEV, 'DEV')}{link(support, t['contact'] + ' <span aria-hidden="true">→</span>')}</div></div></section>'''
+<section class="product-section" id="products"><div class="product-card"><div class="product-copy"><p class="eyebrow">{t['product_tag']}</p><h2>Ledglet {badge}</h2><h3>{t['product_title']}</h3><p>{t['product_intro']}</p>{link(product, t['product_cta'] + ' <span aria-hidden="true">→</span>', 'text-link')}</div><div class="product-art" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></div></section>
+<section class="about"><p class="eyebrow">{t['about_label']}</p><div><h2>{t['author']}</h2><p>{t['about_text']}</p><div class="link-row">{link(MEDIUM, 'Medium')}{link(DEV, 'DEV')}{link(support, t['contact'] + ' <span aria-hidden="true">→</span>')}</div></div></section>'''
         return t['home_title'], body
     if page == 'product':
         features = ''.join(f'<div><span class="feature-number">0{i+1}</span><h3>{t[k+"_label"]}</h3><p>{t[k+"_text"]}</p></div>' for i, k in enumerate(PRODUCT_FEATURES))
@@ -178,12 +178,20 @@ def page_body(source, lang, page, t, config):
 {gallery}
 <section class="feature-list"><h2>{t['features_title']}</h2>{features}</section>
 <section class="offer"><p class="eyebrow">FREE / PRO</p><h2>{t['offer_title']}</h2><p class="section-lead">{t['offer_intro']}</p><div class="offer-grid"><div><h3>{t['free_title']}</h3><p>{t['free_text']}</p></div><div><h3>{t['pro_title']}</h3><p>{t['pro_text']}</p></div></div><div class="preview-note"><h3>{t['preview_title']}</h3><p>{t['preview_text']}</p></div><p class="small muted">{t['price_note']}</p></section>
-<section class="about"><div><h2>{t['access_title']}</h2><p>{t['access_text']}</p><p>{t['setup_text']}</p><p>{t['backup_note']}</p><p>{link(support, t['contact_support'])}. {t['feedback_note']}</p></div><div><p class="eyebrow">{t['reading']}</p><p>{t['legal_intro']}</p>{legal_links}</div></section>
+<section class="about"><div><h2>{t['access_title']}</h2><p>{t['access_text']}</p><p>{link(BETA, t['access_cta'])}</p><p>{t['setup_text']}</p><p>{t['backup_note']}</p><p>{link(support, t['contact_support'])}. {t['feedback_note']}</p></div><div><p class="eyebrow">{t['reading']}</p><p>{t['legal_intro']}</p>{legal_links}</div></section>
 <section class="about faq"><h2>{t['faq_title']}</h2><div>{answers}</div></section>
 <section class="about story"><img src="/assets/software-factory.webp" width="1935" height="813" loading="lazy" decoding="async" alt=""><div><h2>{t['story_title']}</h2><p>{t['story_text']}</p>{link(STORY, t['story_link'] + ' <span aria-hidden="true">→</span>', 'text-link')}</div></section>'''
         return t['product_page_title'], body
     if page == 'support':
-        return t['support'], f'<section class="page-intro"><p class="eyebrow">INWESTMAN / LEDGLET</p><h1>{t["support_title"]}</h1><p class="lead">{t["support_intro"]}</p>{link("mailto:support@inwestman.uk", "support@inwestman.uk", "email-link")}</section><section class="reading-copy"><p>{t["support_guidance"]}</p><p>{t["support_promise"]}</p>{link(route(lang,"website_privacy"),t["website_privacy"],"text-link")}</section>'
+        return t['support_title'], f'''<section class="page-intro"><p class="eyebrow">INWESTMAN / LEDGLET</p>
+<h1>{t['support_title']}</h1><p class="lead">{t['support_intro']}</p>
+{link('mailto:support@inwestman.uk', 'support@inwestman.uk', 'email-link')}</section>
+<section class="reading-copy">
+<p>{t['support_promise']}</p>
+<h2>{t['support_report']}</h2><p>{t['support_guidance']}</p>
+<h2>{t['support_private']}</h2><p>{t['support_safety']}</p>
+{link(route(lang,'website_privacy'), t['website_privacy'], 'text-link')}
+</section>'''
     if page == 'website_privacy':
         return t['web_title'], f'<section class="page-intro"><p class="eyebrow">INWESTMAN</p><h1>{t["web_title"]}</h1></section><article class="reading-copy"><p>{t["web_text"]}</p><p>{link("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", t["hosting_privacy"])}</p><p>{t["web_email"]}</p><p>{t["web_product"]}</p>{link(privacy,t["privacy"],"text-link")}</article>'
     if page == 'history':
@@ -222,7 +230,7 @@ def page_body(source, lang, page, t, config):
 def render(source, lang, page, config, translations):
     t = translations[lang]
     title, body = page_body(source, lang, page, t, config)
-    description = t['product_pitch'] if page == 'product' else t['page_description']
+    description = t[{'product': 'product_pitch', 'support': 'support_intro'}.get(page, 'page_description')]
     origin = config['origin']
     discovery = discovery_metadata(origin, lang, page, title, description, translations)
     canonical = origin + route(lang, page)

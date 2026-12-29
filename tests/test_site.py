@@ -189,6 +189,18 @@ class PublisherSiteTest(unittest.TestCase):
         self.assertEqual(home.count('</script>'), 1)
         self.assertIn(r'\u003c/script>', home)
 
+    def test_support_explains_safe_bug_reports_in_each_language(self):
+        translations = json.loads((self.source / 'content/ui.json').read_text())
+        for lang, t in translations.items():
+            prefix = '' if lang == 'en' else lang + '/'
+            page = (self.output / prefix / 'support/index.html').read_text()
+            with self.subTest(lang=lang):
+                self.assertIn(f'<title>{t["support_title"]}</title>', page)
+                self.assertIn('href="mailto:support@inwestman.uk"', page)
+                for heading, paragraph in (('support_report', 'support_guidance'),
+                                           ('support_private', 'support_safety')):
+                    self.assertIn(f'<h2>{t[heading]}</h2><p>{t[paragraph]}</p>', page)
+
     def test_product_page_shows_demo_screenshots_with_translated_alt_text(self):
         alts = {}
         for lang in ('en', 'uk', 'ru'):
