@@ -373,16 +373,20 @@ def page_body(source, lang, page, translations, config):
             f'<li><figure><img src="/assets/screens/{file}.webp" width="540" height="1200" loading="lazy" decoding="async" alt="{escape(t[key + "_alt"], quote=True)}"><figcaption>{t[key]}</figcaption></figure></li>'
             for file, key in PRODUCT_SCREENS
         )
-        answers = ''.join(
+        answers = (
+            f'<details><summary>{escape(t["beta_question"])}</summary>'
+            f'<p>{escape(t["beta_help"])}</p><p>{link(BETA, t["access_cta"])}</p></details>'
+        )
+        answers += ''.join(
             product_answer(question, answer)
             for question, answer in [*t['questions'], (t['comparison_title'], t['comparison_text'])]
         )
         gallery = f'<section class="screens" aria-labelledby="screens-title"><p class="eyebrow">{t["screens_label"]}</p><h2 id="screens-title">{t["screens_title"]}</h2><p class="section-lead">{t["screens_note"]}</p><ul class="screen-strip" tabindex="0" aria-labelledby="screens-title">{screens}</ul></section>'
-        body = f'''<section class="product-hero" id="app"><div><p class="eyebrow">{t['product_tag']}</p><h1>Ledglet</h1>{badge}<p class="lead">{t['product_pitch']}</p><p>{t['product_detail']}</p><div class="actions">{link(STORE, t['install_cta'] + ' <span aria-hidden="true">→</span>', 'button')}{link(BETA, t['access_cta'], 'text-link')}</div></div><div class="product-art large" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></section>
+        body = f'''<section class="product-hero" id="app"><div><p class="eyebrow">{t['product_tag']}</p><h1>Ledglet</h1>{badge}<p class="lead">{t['product_pitch']}</p><p>{t['product_detail']}</p><div class="actions">{link(STORE, t['install_cta'] + ' <span aria-hidden="true">→</span>', 'button')}</div></div><div class="product-art large" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></section>
 {gallery}
 <section class="feature-list"><h2>{t['features_title']}</h2>{features}</section>
 <section class="offer"><p class="eyebrow">FREE / PRO</p><h2 id="plans">{t['offer_title']}</h2><p class="section-lead">{t['offer_intro']}</p>{feature_table(t)}<div class="preview-note"><h3>{t['preview_title']}</h3><p>{t['preview_text']}</p></div><p class="small muted">{t['price_note']}</p></section>
-<section class="about"><div><h2>{t['access_title']}</h2><p>{t['access_text']}</p><div class="link-row">{link(STORE, t['install_cta'])}{link(BETA, t['access_cta'])}{link('#releases', t['releases'])}</div><p>{t['setup_text']}</p><p>{t['backup_note']}</p><p>{link(support, t['contact_support'])}. {t['feedback_note']}</p></div><div><p class="eyebrow">{t['reading']}</p><p>{t['legal_intro']}</p>{legal_links}</div></section>
+<section class="about"><div><h2>{t['access_title']}</h2><p>{t['access_text']}</p><div class="link-row">{link(STORE, t['install_cta'])}{link('#releases', t['releases'])}</div><p>{t['setup_text']}</p><p>{t['backup_note']}</p><p>{link(support, t['contact_support'])}. {t['feedback_note']}</p></div><div><p class="eyebrow">{t['reading']}</p><p>{t['legal_intro']}</p>{legal_links}</div></section>
 <section class="about faq"><h2>{t['faq_title']}</h2><div>{answers}</div></section>
 <section class="about" id="releases"><h2>{t['releases']}</h2>
 <article id="build-29"><p class="eyebrow"><time datetime="2026-12">{t['release_date']}</time> · {t['beta']}</p>
