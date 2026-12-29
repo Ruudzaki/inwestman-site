@@ -68,6 +68,19 @@ class PublisherSiteTest(unittest.TestCase):
             for tag in ('script', 'form', 'iframe', 'video'):
                 self.assertNotIn(tag, document.tags, page)
 
+    def test_every_page_links_to_local_guides_in_main_navigation(self):
+        labels = json.loads((self.source / 'content/ui.json').read_text())
+        for page in self.output.rglob('*.html'):
+            with self.subTest(page=page.relative_to(self.output)):
+                text = page.read_text()
+                lang = Document(text).lang
+                prefix = '/' if lang == 'en' else f'/{lang}/'
+                menu_label = re.escape(labels[lang]['menu'])
+                menu = re.search(f'<nav aria-label="{menu_label}">(.*?)</nav>', text, re.S)
+                self.assertIsNotNone(menu)
+                links = Document(menu[1]).links
+                self.assertEqual(1, links.count(('a', 'href', prefix + 'guides/')))
+
     def test_open_beta_link_and_preview_rate_limit_disclosure(self):
         for lang, phrase in (('en', 'rolling ten-second window'), ('uk', 'останні десять секунд'), ('ru', 'последние десять секунд')):
             with self.subTest(lang=lang):
