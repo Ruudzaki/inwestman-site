@@ -28,6 +28,8 @@ class Document(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags.append(tag)
+        if tag == 'script' and attrs == {'type': 'application/ld+json'}:
+            self.tags[-1] = 'json-ld'
         if tag == 'html':
             self.lang = attrs.get('lang')
         if 'id' in attrs:
@@ -114,7 +116,7 @@ class PublisherSiteTest(unittest.TestCase):
 
     def test_product_discovery_and_signup_are_localized(self):
         translations = json.loads((self.source / 'content/ui.json').read_text())
-        for lang, term in (('en', 'Expense Tracker'), ('uk', 'облік витрат'), ('ru', 'учёт расходов')):
+        for lang, term in (('en', 'Offline Expense Tracker'), ('uk', 'облік витрат'), ('ru', 'учёт расходов')):
             with self.subTest(lang=lang):
                 prefix = '' if lang == 'en' else lang + '/'
                 t = translations[lang]
@@ -134,6 +136,70 @@ class PublisherSiteTest(unittest.TestCase):
                 self.assertIn(f'href="/{prefix}support/" class="">{t["contact_support"]}</a>', page)
                 for key in ('access_cta', 'setup_text', 'backup_note', 'feedback_note', 'preview_text'):
                     self.assertIn(t[key], page)
+
+    def test_discovery_matches_localized_content_and_assets(self):
+        names = {'en': 'Kostiantyn Bilous', 'uk': 'Костянтин Білоус', 'ru': 'Константин Белоус'}
+        for path in self.output.rglob('*.html'):
+            html = path.read_text()
+            doc = Document(html)
+            prefix = '' if doc.lang == 'en' else doc.lang + '/'
+            route = str(path.relative_to(self.output)).removesuffix('index.html')
+            if route not in (prefix, prefix + 'products/ledglet/'):
+                self.assertNotIn('json-ld', doc.tags)
+                continue
+            with self.subTest(route=route):
+                self.assertEqual(doc.tags.count('json-ld'), 1)
+                data = re.search(r'<script type="application/ld\+json">(.+?)</script>', html)
+                graph = {node['@type']: node for node in json.loads(data.group(1))['@graph']}
+                person = graph['Person']
+                self.assertEqual(names[doc.lang], person['name'])
+                self.assertEqual(set(names.values()), {person['name'], *person['alternateName']})
+                self.assertIn(names[doc.lang], html.split('<body')[1])
+                self.assertEqual(person['brand']['@id'], graph['Brand']['@id'])
+                self.assertEqual(person['@id'], graph['WebSite']['publisher']['@id'])
+                url = 'https://inwestman.uk/' + route
+                self.assertIn(f'property="og:url" content="{url}"', html)
+                self.assertIn('name="twitter:card" content="summary_large_image"', html)
+                image = re.search(r'property="og:image" content="([^"]+)"', html).group(1)
+                self.assertIn(f'name="twitter:image" content="{image}"', html)
+                asset = self.output / urlsplit(image).path.lstrip('/')
+                self.assertEqual(asset.read_bytes()[16:24], bytes.fromhex('000004b000000276'))
+                if route == prefix:
+                    for profile in person['sameAs']:
+                        self.assertIn(f'href="{profile}"', html)
+                    continue
+                app = graph['MobileApplication']
+                self.assertEqual(app['url'], url)
+                self.assertEqual(app['author']['@id'], person['@id'])
+                self.assertEqual(graph['BreadcrumbList']['itemListElement'][-1]['item'], url)
+                for target in (app['installUrl'], app['subjectOf']['url']):
+                    self.assertIn(f'href="{target}"', html)
+                self.assertNotIn('aggregateRating', app)
+                self.assertNotIn('temp-slug', html)
+                self.assertEqual(doc.tags.count('summary'), 8)
+                self.assertLess(html.index(app['installUrl'], html.index('<body')), html.index('<details>'))
+
+    def test_translated_metadata_cannot_close_a_data_block(self):
+        path = self.source / 'content/ui.json'
+        data = json.loads(path.read_text())
+        data['uk']['author'] = '</script><script>alert(1)</script>'
+        path.write_text(json.dumps(data))
+        build_site(self.source, self.output)
+        home = (self.output / 'index.html').read_text()
+        self.assertEqual(home.count('</script>'), 1)
+        self.assertIn(r'\u003c/script>', home)
+
+    def test_support_explains_safe_bug_reports_in_each_language(self):
+        translations = json.loads((self.source / 'content/ui.json').read_text())
+        for lang, t in translations.items():
+            prefix = '' if lang == 'en' else lang + '/'
+            page = (self.output / prefix / 'support/index.html').read_text()
+            with self.subTest(lang=lang):
+                self.assertIn(f'<title>{t["support_title"]}</title>', page)
+                self.assertIn('href="mailto:support@inwestman.uk"', page)
+                for heading, paragraph in (('support_report', 'support_guidance'),
+                                           ('support_private', 'support_safety')):
+                    self.assertIn(f'<h2>{t[heading]}</h2><p>{t[paragraph]}</p>', page)
 
     def test_product_page_shows_demo_screenshots_with_translated_alt_text(self):
         alts = {}
