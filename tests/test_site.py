@@ -56,7 +56,7 @@ class PublisherSiteTest(unittest.TestCase):
 
     def test_every_page_has_equivalent_languages_and_accessible_landmarks(self):
         pages = list(self.output.rglob('*.html'))
-        self.assertEqual(39, len(pages))
+        self.assertEqual(42, len(pages))
         for page in pages:
             text = page.read_text()
             document = Document(text)
@@ -144,7 +144,7 @@ class PublisherSiteTest(unittest.TestCase):
             doc = Document(html)
             prefix = '' if doc.lang == 'en' else doc.lang + '/'
             route = str(path.relative_to(self.output)).removesuffix('index.html')
-            if route not in (prefix, prefix + 'products/ledglet/'):
+            if route not in (prefix, prefix + 'about/', prefix + 'products/ledglet/'):
                 self.assertNotIn('json-ld', doc.tags)
                 continue
             with self.subTest(route=route):
@@ -164,6 +164,14 @@ class PublisherSiteTest(unittest.TestCase):
                 self.assertIn(f'name="twitter:image" content="{image}"', html)
                 asset = self.output / urlsplit(image).path.lstrip('/')
                 self.assertEqual(asset.read_bytes()[16:24], bytes.fromhex('000004b000000276'))
+                self.assertEqual(person['url'], 'https://inwestman.uk/' + prefix + 'about/')
+                if route == prefix + 'about/':
+                    self.assertEqual(graph['ProfilePage']['mainEntity']['@id'], person['@id'])
+                    self.assertEqual(graph['ProfilePage']['url'], url)
+                    self.assertIn('2016', html)
+                    self.assertIn(f'href="/{prefix}products/ledglet/#releases"', html)
+                    continue
+                self.assertIn(f'href="/{prefix}about/"', html)
                 if route == prefix:
                     for profile in person['sameAs']:
                         self.assertIn(f'href="{profile}"', html)
@@ -172,12 +180,38 @@ class PublisherSiteTest(unittest.TestCase):
                 self.assertEqual(app['url'], url)
                 self.assertEqual(app['author']['@id'], person['@id'])
                 self.assertEqual(graph['BreadcrumbList']['itemListElement'][-1]['item'], url)
-                for target in (app['installUrl'], app['subjectOf']['url']):
+                self.assertEqual(app['sameAs'], [
+                    'https://play.google.com/store/apps/details?id=uk.inwestman.pocketledger',
+                    'https://alternativeto.net/software/ledglet/about/',
+                ])
+                for target in (app['installUrl'], app['subjectOf']['url'], *app['sameAs']):
                     self.assertIn(f'href="{target}"', html)
                 self.assertNotIn('aggregateRating', app)
                 self.assertNotIn('temp-slug', html)
                 self.assertEqual(doc.tags.count('summary'), 8)
                 self.assertLess(html.index(app['installUrl'], html.index('<body')), html.index('<details>'))
+
+    def test_release_and_plan_details_in_each_language(self):
+        translations = json.loads((self.source / 'content/ui.json').read_text())
+        sitemap = (self.output / 'sitemap.xml').read_text()
+        for lang, yes, no in [('en', 'Yes', 'No'), ('uk', 'Так', 'Ні'), ('ru', 'Да', 'Нет')]:
+            with self.subTest(lang=lang):
+                prefix = '' if lang == 'en' else lang + '/'
+                self.assertIn(f'<loc>https://inwestman.uk/{prefix}about/</loc>', sitemap)
+                page = (self.output / prefix / 'products/ledglet/index.html').read_text()
+                self.assertIn('id="build-29"', page)
+                self.assertIn('Ledglet 0.1.27', page)
+                self.assertIn(translations[lang]['backup_change'], page)
+                self.assertIn(translations[lang]['category_change'], page)
+                self.assertIn('aria-labelledby="plans"', page)
+                self.assertEqual(3, page.count('scope="col"'))
+                rows = re.findall(r'<th scope="row">(.+?)</th><td>(.+?)</td><td>(.+?)</td>', page)
+                expected = {translations[lang][k + '_row']: (yes, yes)
+                            for k in ('manual', 'accounts', 'balance', 'transfers', 'backups')}
+                expected.update({translations[lang][k + '_row']: (no, yes)
+                                 for k in ('rules', 'reports', 'budgets')})
+                self.assertEqual(len(expected), len(rows))
+                self.assertEqual(expected, {k: (free, pro) for k, free, pro in rows})
 
     def test_translated_metadata_cannot_close_a_data_block(self):
         path = self.source / 'content/ui.json'

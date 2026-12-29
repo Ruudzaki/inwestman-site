@@ -32,7 +32,13 @@ under ignored `.qa/`. It uses a separate headless browser, not a personal profil
 ## Content and legal versions
 
 - `site.json` owns the origin, language list, legal version/status and effective date.
-- `content/ui.json` owns translated interface/product/support/website-privacy copy.
+- `content/ui.json` owns translated interface, product, developer, support and website privacy copy.
+- Keep the localized `/about/` profiles and the product’s Free/Pro table in sync with
+  the public listing. The shared and Pro-only feature lists in `scripts/build_site.py`
+  determine which columns include each feature.
+- Add an entry under `/products/ledglet/#releases` only for a public build. Check the
+  store notes and version code, retain older build anchors and translate all three
+  versions together. Keep the enrollment link separate from the Play listing.
 - `content/{en,uk,ru}/{terms,privacy}.html` owns current app legal content.
 - `content/archive/2026-11-08/` preserves the previously published privacy text;
   the manifest records source hashes. Historical documents retain their identity.
