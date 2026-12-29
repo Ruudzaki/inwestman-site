@@ -411,7 +411,7 @@ summary {
   grid-template-columns: 1.4fr 1fr;
   gap: 85px;
   align-items: center;
-  padding-block: 70px;
+  padding-block-end: 70px;
 }
 .product-hero h1 {
   margin-bottom: 16px;
@@ -563,10 +563,15 @@ summary {
   display: inline-flex;
   align-items: center;
 }
+.product-hero,
 .page-intro {
-  padding-block: 65px 38px;
+  padding-block-start: 65px;
+}
+.page-intro {
+  padding-block-end: 38px;
   max-width: 880px;
 }
+.product-hero h1,
 .page-intro h1 {
   font-size: clamp(2.8rem, 5.4vw, 4.6rem);
   overflow-wrap: anywhere;
@@ -746,6 +751,18 @@ summary {
     gap: 35px;
   }
 }
+/* Reserve the same rows for the longest navigation labels in every language. */
+@media (max-width: 780px) {
+  .site-header > .languages {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+@media (max-width: 500px) {
+  .site-header > nav {
+    width: 100%;
+  }
+}
 @media (max-width: 650px) {
   .site-header,
   .site-main,
@@ -762,11 +779,9 @@ summary {
     font-size: 23px;
   }
   .site-header > nav {
-    gap: 18px;
+    gap: min(18px, 4.5vw);
   }
   .site-header > .languages {
-    width: 100%;
-    margin-left: 0;
     gap: 20px;
   }
   .site-header > nav > * {
@@ -840,7 +855,7 @@ summary {
   }
   .product-hero {
     grid-template-columns: 1fr;
-    padding-block: 45px;
+    padding-block-end: 45px;
     gap: 32px;
   }
   .product-art.large {
@@ -866,9 +881,14 @@ summary {
   .preview-note {
     padding: 20px;
   }
+  .product-hero,
   .page-intro {
-    padding-block: 40px 26px;
+    padding-block-start: 40px;
   }
+  .page-intro {
+    padding-block-end: 26px;
+  }
+  .product-hero h1,
   .page-intro h1 {
     font-size: 2.65rem;
   }
@@ -948,9 +968,11 @@ summary {
   max-width: 1000px;
 }
 .guide-intro h1 {
+  text-wrap: balance;
+}
+.guide .guide-intro h1 {
   font-size: clamp(2.15rem, 5vw, 4.25rem);
   letter-spacing: -0.04em;
-  text-wrap: balance;
 }
 .guide-intro .eyebrow {
   text-transform: uppercase;
