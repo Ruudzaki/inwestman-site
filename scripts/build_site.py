@@ -450,7 +450,9 @@ def render(source, lang, page, config, translations):
     languages = ''.join(f'<a href="{route(other,page)}" lang="{other}" hreflang="{other}"'+(' aria-current="page"' if other == lang else '')+f'>{translations[other]["lang_name"]}</a>' for other in config['languages'])
     legal_page = page in ('privacy', 'terms', 'history') or archive_version is not None
     def nav_item(target, label):
-        current = ' aria-current="page"' if page == target or (target == 'product' and legal_page) else ''
+        if page == target:
+            return f'<span aria-current="page">{label}</span>'
+        current = ' aria-current="true"' if target == 'product' and legal_page else ''
         return f'<a href="{route(lang,target)}"{current}>{label}</a>'
     navigation = (nav_item('product', t['products']) + nav_item('guides', t['guides'])
                   + nav_item('support', t['support']))

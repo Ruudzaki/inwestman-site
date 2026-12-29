@@ -136,14 +136,18 @@ summary {
   gap: 24px;
   align-items: center;
 }
-.site-header > nav a {
+.site-header > nav > * {
   font-size: 14px;
   text-decoration: none;
   min-height: 44px;
   display: flex;
   align-items: center;
 }
-.site-header > nav a[aria-current] {
+.site-header > nav > span[aria-current] {
+  color: var(--accent);
+  user-select: none;
+}
+.site-header > nav > [aria-current] {
   text-decoration: underline;
   text-underline-offset: 8px;
 }
@@ -765,7 +769,7 @@ summary {
     margin-left: 0;
     gap: 20px;
   }
-  .site-header > nav a {
+  .site-header > nav > * {
     font-size: 13px;
   }
   .email-link {

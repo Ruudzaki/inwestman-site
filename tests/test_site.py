@@ -23,6 +23,8 @@ class Document(HTMLParser):
         self.links = []
         self.ids = []
         self.lang = None
+        self.nav_links = {}
+        self.nav = None
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
@@ -32,11 +34,20 @@ class Document(HTMLParser):
             self.tags[-1] = 'json-ld'
         if tag == 'html':
             self.lang = attrs.get('lang')
+        if tag == 'nav':
+            self.nav = attrs.get('aria-label')
+            self.nav_links[self.nav] = []
+        if self.nav and tag == 'a' and 'href' in attrs:
+            self.nav_links[self.nav].append(attrs['href'])
         if 'id' in attrs:
             self.ids.append(attrs['id'])
         for attr in ('href', 'src'):
             if attr in attrs:
                 self.links.append((tag, attr, attrs[attr]))
+
+    def handle_endtag(self, tag):
+        if tag == 'nav':
+            self.nav = None
 
 
 class PublisherSiteTest(unittest.TestCase):
@@ -68,18 +79,19 @@ class PublisherSiteTest(unittest.TestCase):
             for tag in ('script', 'form', 'iframe', 'video'):
                 self.assertNotIn(tag, document.tags, page)
 
-    def test_every_page_links_to_local_guides_in_main_navigation(self):
+    def test_main_navigation_links_to_other_pages_in_the_same_language(self):
         labels = json.loads((self.source / 'content/ui.json').read_text())
         for page in self.output.rglob('*.html'):
-            with self.subTest(page=page.relative_to(self.output)):
-                text = page.read_text()
-                lang = Document(text).lang
+            route = '/' + page.relative_to(self.output).as_posix().removesuffix('index.html')
+            with self.subTest(page=route):
+                document = Document(page.read_text())
+                lang = document.lang
                 prefix = '/' if lang == 'en' else f'/{lang}/'
-                menu_label = re.escape(labels[lang]['menu'])
-                menu = re.search(f'<nav aria-label="{menu_label}">(.*?)</nav>', text, re.S)
-                self.assertIsNotNone(menu)
-                links = Document(menu[1]).links
-                self.assertEqual(1, links.count(('a', 'href', prefix + 'guides/')))
+                links = document.nav_links[labels[lang]['menu']]
+                self.assertNotIn(route, links)
+                for path in ('products/ledglet/', 'guides/', 'support/'):
+                    if prefix + path != route:
+                        self.assertIn(prefix + path, links)
 
     def test_open_beta_link_and_preview_rate_limit_disclosure(self):
         for lang, phrase in (('en', 'rolling ten-second window'), ('uk', 'останні десять секунд'), ('ru', 'последние десять секунд')):
