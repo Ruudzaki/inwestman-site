@@ -19,7 +19,8 @@ under `content/`, shared page rendering under `scripts/`, and local assets under
 `assets/`. This repository contains public website source only, not private app
 code or user data.
 
-Optional browser verification, with Playwright and Chromium installed:
+CI also runs the browser verification below on every pull request and push. To run
+it locally, install Playwright and Chromium and serve `dist/` as above:
 
 ```sh
 CHROMIUM_PATH=/usr/bin/chromium node scripts/browser_check.cjs
@@ -84,7 +85,7 @@ actual text/translations and applicable public disclosures, record approval in t
 owning PR, set an actual effective date/status and use `--publish`. A configuration
 flag is not itself proof of creator approval.
 
-`billing_available` is true since 2026-12-10: Pro Preview and the one-time Pro
+Since 2026-12-10, Pro Preview and the one-time Pro
 purchase work in the app (owner-confirmed 2026-12-08), and the approved privacy
 policy discloses the Google Play, RevenueCat and Cloudflare purchase and Preview
 processing. Checkout stays in Google Play; this site has no checkout.

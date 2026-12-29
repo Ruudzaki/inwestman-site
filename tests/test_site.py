@@ -107,6 +107,21 @@ class PublisherSiteTest(unittest.TestCase):
                 self.assertIn(f'href="{store}" class="button">{t["install_cta"]}', product)
                 self.assertIn(f'class="text-link">{t["access_cta"]}</a>', product)
 
+    def test_every_indexed_page_has_its_own_search_description(self):
+        config = json.loads((SOURCE / 'site.json').read_text())
+        (self.source / 'site.json').write_text(json.dumps(config))
+        output = Path(self.temp.name) / 'published'
+        build_site(self.source, output, publish=True)
+        seen = {}
+        for page in output.rglob('index.html'):
+            html = page.read_text()
+            if 'content="noindex' in html:
+                continue
+            text = re.search(r'<meta name="description" content="([^"]+)"', html).group(1)
+            self.assertNotIn(text, seen, page)
+            seen[text] = page
+        self.assertEqual(36, len(seen))
+
     def test_text_is_never_set_below_13_pixels(self):
         css = (self.output / 'assets/site.css').read_text()
         sizes = [float(size) for size in re.findall(r'font-size: *([0-9.]+)px', css)]
