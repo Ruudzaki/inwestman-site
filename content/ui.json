@@ -139,6 +139,10 @@
         "Ledglet stores your ledger in an encrypted database on your phone. You choose where to save any backups you create."
       ],
       [
+        "Why does Google Play list location and financial info?",
+        "Financial info means your Pro purchase history. RevenueCat verifies purchases and estimates your country from your IP address, then discards the address. This can happen even if you don’t buy Pro. If you start the Pro trial or Google Play revokes a purchase, Ledglet’s service on Cloudflare keeps a protected code and the dates. Neither service receives your accounts, transactions or balances."
+      ],
+      [
         "How do I move my ledger to a new phone?",
         "Create an encrypted backup on your old phone. Transfer the file to the new phone, restore it in Ledglet and check your balances before erasing the old phone."
       ],
@@ -330,6 +334,10 @@
         "Ledglet зберігає записи в зашифрованій базі даних на телефоні. Де зберігати резервні копії, вирішуєте ви."
       ],
       [
+        "Чому в Google Play вказано місцезнаходження й фінансову інформацію?",
+        "Фінансова інформація — це історія покупок Pro. RevenueCat перевіряє покупки й визначає країну за IP-адресою, після чого видаляє адресу. Це може відбуватися, навіть якщо ви не купуєте Pro. Якщо ви починаєте пробний період Pro або Google Play відкликає покупку, сервіс Ledglet на Cloudflare зберігає захищений код і дати. Жоден із цих сервісів не отримує ваших рахунків, операцій чи залишків."
+      ],
+      [
         "Як перенести записи на новий телефон?",
         "Створіть зашифровану резервну копію на старому телефоні. Перенесіть файл на новий телефон і відновіть дані в Ledglet. Перевірте залишки, перш ніж стирати дані зі старого телефона."
       ],
@@ -519,6 +527,10 @@
       [
         "Где хранятся мои записи?",
         "Ledglet хранит записи в зашифрованной базе данных на телефоне. Вы сами выбираете, где хранить резервные копии."
+      ],
+      [
+        "Почему в Google Play указаны местоположение и финансовая информация?",
+        "Финансовая информация — это история покупок Pro. RevenueCat проверяет покупки и определяет страну по IP-адресу, после чего удаляет адрес. Это может происходить, даже если вы не покупаете Pro. Если вы начинаете пробный период Pro или Google Play отзывает покупку, сервис Ledglet на Cloudflare хранит защищённый код и даты. Ни один из этих сервисов не получает ваши счета, операции и остатки."
       ],
       [
         "Как перенести записи на новый телефон?",

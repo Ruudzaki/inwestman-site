@@ -62,7 +62,8 @@ h1,
 h2,
 h3 {
   line-height: 1.14;
-  letter-spacing: -0.035em;
+  /* Android swaps Georgia for Noto Serif; tighter letters run together there. */
+  letter-spacing: -0.02em;
 }
 p + p {
   margin-top: 1em;
@@ -71,7 +72,6 @@ h1 {
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(3rem, 6.8vw, 5.7rem);
   font-weight: 400;
-  letter-spacing: -0.055em;
 }
 h2 {
   font-size: clamp(1.7rem, 3.7vw, 2.7rem);
@@ -296,7 +296,6 @@ summary {
   font-size: clamp(1.8rem, 3vw, 2.5rem);
   font-weight: 400;
   margin-block: 27px 20px;
-  letter-spacing: -0.04em;
 }
 .product-copy p:not(.eyebrow) {
   font-size: 15px;
@@ -357,7 +356,6 @@ summary {
 }
 .about h2 {
   font-family: Georgia, serif;
-  letter-spacing: -0.04em;
   font-weight: 400;
   margin-bottom: 24px;
 }
@@ -788,10 +786,7 @@ summary {
     gap: 30px;
   }
   .hero h1 {
-    font-size: clamp(3.1rem, 10.8vw, 4.5rem);
-  }
-  html:lang(ru) .hero h1 {
-    font-size: clamp(2.25rem, 11.5vw, 3.1rem);
+    font-size: clamp(2.25rem, 11.5vw, 4.5rem);
   }
   .hero .lead {
     margin-top: 24px;
@@ -881,6 +876,10 @@ summary {
   .product-hero h1,
   .page-intro h1 {
     font-size: 2.65rem;
+  }
+  /* Keep "конфиденциальности" on one line. */
+  html:is(:lang(uk), :lang(ru)) .page-intro:not(.guide-intro) h1 {
+    font-size: clamp(1.6rem, 8.2vw, 2.65rem);
   }
   .page-intro .lead {
     font-size: 16px;
@@ -989,7 +988,6 @@ summary {
 }
 .guide .guide-intro h1 {
   font-size: clamp(2.15rem, 5vw, 4.25rem);
-  letter-spacing: -0.04em;
 }
 .guide-intro .eyebrow {
   text-transform: uppercase;

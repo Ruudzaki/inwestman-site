@@ -283,7 +283,9 @@ class PublisherSiteTest(unittest.TestCase):
                     self.assertIn(f'href="{target}"', html)
                 self.assertNotIn('aggregateRating', app)
                 self.assertNotIn('temp-slug', html)
-                self.assertEqual(doc.tags.count('summary'), 8)
+                self.assertEqual(doc.tags.count('summary'), 9)
+                for service in ('RevenueCat', 'Cloudflare'):
+                    self.assertIn(service, html)
                 self.assertLess(html.index(app['installUrl'], html.index('<body')), html.index('<details>'))
 
     def test_guides_link_to_localized_examples_and_original_screens(self):
