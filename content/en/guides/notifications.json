@@ -1,5 +1,6 @@
 {
   "title": "How to track expenses automatically from bank notifications on Android",
+  "html_title": "Track expenses from bank notifications on Android – Ledglet",
   "summary": "Capture a sample notification, use its amount to record a purchase, then teach Ledglet a rule for the next one.",
   "lead": "A notification can contain two perfectly valid amounts. One is what you spent. The other is what you have left. Confusing them can turn a ₴245 grocery run into a ₴20,055 expense.",
   "sections": [

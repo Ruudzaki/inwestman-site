@@ -104,6 +104,8 @@ def validate_guide(article, name, section_count):
         raise ValueError(f'Invalid guide {name}: expected an object')
     for field in ('title', 'summary', 'lead'):
         require_guide_text(name, article.get(field), field)
+    if 'html_title' in article:
+        require_guide_text(name, article['html_title'], 'html_title')
     sections = require_list(article.get('sections'), 'sections')
     if len(sections) != section_count:
         raise ValueError(f'Incomplete guide: {name} needs {section_count} sections')
@@ -444,8 +446,11 @@ def render(source, lang, page, config, translations):
     t = translations[lang]
     title, body = page_body(source, lang, page, translations, config)
     if page in GUIDES:
-        description = t['articles'][page]['summary']
+        article = t['articles'][page]
+        description = article['summary']
+        html_title = article.get('html_title', title)
     else:
+        html_title = title
         key = {'product': 'product_pitch', 'support': 'support_intro', 'profile': 'profile_intro',
                'guides': 'guides_intro', 'not_found': 'missing_text', 'home': 'page_description',
                'privacy': 'privacy_description', 'terms': 'terms_description',
@@ -482,7 +487,7 @@ def render(source, lang, page, config, translations):
     banner = f'<div class="draft-banner" role="status">{t["draft"]}</div>' if is_draft else ''
     robots = 'noindex, nofollow' if is_draft or archive_version or page == 'not_found' else 'index, follow'
     return f'''<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}"><meta name="robots" content="{robots}"><meta name="color-scheme" content="light dark">{addresses}{discovery}<link rel="stylesheet" href="/assets/site.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"></head>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(html_title)}</title><meta name="description" content="{escape(description, quote=True)}"><meta name="robots" content="{robots}"><meta name="color-scheme" content="light dark">{addresses}{discovery}<link rel="stylesheet" href="/assets/site.css"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"></head>
 <body><a class="skip" href="#main">{t['skip']}</a>{banner}<header class="site-header"><a class="wordmark" href="{route(lang,'home')}" aria-label="InWestMan · {t['home']}">InWestMan<span class="brand-dot">.</span></a><nav aria-label="{t['menu']}">{navigation}</nav><nav class="languages" aria-label="{t['language']}">{languages}</nav></header>
 <main id="main" class="site-main">{body}</main><footer class="site-footer"><div><a class="wordmark" href="{route(lang,'home')}">InWestMan<span class="brand-dot">.</span></a><p>{t['footer_text']}</p><p class="small">© {t['operator']}</p></div><div class="footer-links">{link(route(lang,'support'),t['support'])}{link(route(lang,'privacy'),t['privacy'])}{link(route(lang,'terms'),t['terms'])}{link(route(lang,'history'),t['history'])}{link(route(lang,'website_privacy'),t['website_privacy'])}{link(GITHUB,'GitHub →')}</div></footer></body></html>\n'''
 

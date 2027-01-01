@@ -1,5 +1,6 @@
 import hashlib
 import json
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -316,6 +317,8 @@ class PublisherSiteTest(unittest.TestCase):
                     self.assertIn(f'href="{url}"', index)
                     self.assertIn(f'<loc>https://inwestman.uk{url}</loc>', sitemap)
                     html = (root / 'guides' / slug / 'index.html').read_text()
+                    title = unescape(re.search(r'<title>(.*?)</title>', html).group(1))
+                    self.assertLessEqual(len(title), 70)
                     self.assertIn(f'rel="canonical" href="https://inwestman.uk{url}"', html)
                     for other in slugs.keys() - {slug}:
                         self.assertIn(f'href="{base}{other}/"', html)
