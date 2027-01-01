@@ -224,6 +224,9 @@ class PublisherSiteTest(unittest.TestCase):
                 features = page.split(f'<h2>{t["features_title"]}</h2>')[1].split('</section>')[0]
                 self.assertEqual(features.count('<h3>'), 6)
                 self.assertIn(f'<h3>{t["reports_label"]}</h3>', features)
+                for slug in ('track-expenses-without-bank-connection', 'multiple-currencies',
+                             'bank-notification-expense-tracking'):
+                    self.assertIn(f'href="/{prefix}guides/{slug}/"', features)
                 self.assertLess(page.index(t['features_title']), page.index(t['comparison_text']))
                 self.assertIn(f'href="/{prefix}support/" class="">{t["contact_support"]}</a>', page)
                 for key in ('access_cta', 'setup_text', 'backup_note', 'feedback_note', 'preview_text'):
@@ -285,6 +288,8 @@ class PublisherSiteTest(unittest.TestCase):
                     continue
                 app = graph['MobileApplication']
                 self.assertEqual(app['url'], url)
+                self.assertEqual(app['offers']['price'], 0)
+                self.assertEqual(app['offers']['url'], app['installUrl'])
                 self.assertEqual(app['author']['@id'], person['@id'])
                 self.assertEqual(graph['BreadcrumbList']['itemListElement'][-1]['item'], url)
                 self.assertEqual(app['sameAs'], [

@@ -62,6 +62,9 @@ records on an isolated profile for replacement captures.
 - Keep the localized `/about/` profiles and the product’s Free/Pro table in sync with
   the public listing. The shared and Pro-only feature lists in `scripts/build_site.py`
   determine which columns include each feature.
+- Product feature links use the same localized routes as the guide directory.
+  The Google Play offer in `MobileApplication` describes the free app download.
+  Pro pricing stays in Google Play.
 - Add an entry under `/products/ledglet/#releases` only for a public build. Check the
   store notes and version code, retain older build anchors and translate all three
   versions together. Keep the enrollment link separate from the Play listing:
