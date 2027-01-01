@@ -41,6 +41,9 @@ Edit each language in `content/{en,uk,ru}/guides/` and the shared labels in
 keys in `GUIDES` in `scripts/build_site.py`. Keep the visible date and article
 metadata aligned when releasing or updating the series.
 
+Use the optional `html_title` for a shorter browser title, including the
+` – Ledglet` suffix. Keep the full `title` for headings, links and social previews.
+
 The site build checks guide labels, text, section counts, four FAQ pairs per
 guide and screenshot paths in all three languages before replacing output.
 The legacy privacy build skips guide data and omits the guide screenshots.
