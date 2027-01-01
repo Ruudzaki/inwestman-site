@@ -57,6 +57,7 @@ class PublisherSiteTest(unittest.TestCase):
         self.source = Path(self.temp.name) / 'source'
         shutil.copytree(SOURCE / 'content', self.source / 'content')
         shutil.copytree(SOURCE / 'assets', self.source / 'assets')
+        shutil.copyfile(SOURCE / 'favicon.ico', self.source / 'favicon.ico')
         config = json.loads((SOURCE / 'site.json').read_text())
         # Draft rejection is a fixture, not an assumption about the real release.
         config.update(legal_status='draft', effective_date=None,
@@ -182,6 +183,11 @@ class PublisherSiteTest(unittest.TestCase):
                 self.assertIn('Cloudflare D1', previous)
                 self.assertNotIn(retention, previous)
                 self.assertNotIn(refund, previous)
+
+    def test_root_favicon_fallback(self):
+        icon = (self.output / 'favicon.ico').read_bytes()
+        self.assertTrue(icon.startswith(b'\x00\x00\x01\x00'))
+        self.assertEqual(icon, (self.source / 'favicon.ico').read_bytes())
 
     def test_all_local_links_assets_and_fragment_targets_resolve(self):
         for page in self.output.rglob('*.html'):
