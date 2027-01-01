@@ -13,7 +13,6 @@ MEDIUM = 'https://sharpassembly.medium.com/'
 DEV = 'https://dev.to/ruudzaki'
 STORY = MEDIUM + 'how-i-built-an-ai-software-factory-with-codex-and-claude-code-d64a1ccab639'
 STORE = 'https://play.google.com/store/apps/details?id=uk.inwestman.pocketledger'
-ALTERNATIVETO = 'https://alternativeto.net/software/ledglet/about/'
 BETA = 'https://play.google.com/apps/testing/uk.inwestman.pocketledger'
 
 
@@ -269,7 +268,7 @@ def discovery_metadata(origin, lang, page, title, description, translations):
              'name': 'Ledglet', 'operatingSystem': 'Android', 'applicationCategory': 'FinanceApplication',
              'description': description, 'url': url, 'image': image, 'installUrl': STORE,
              'offers': {'@type': 'Offer', 'price': 0, 'url': STORE},
-             'sameAs': [STORE, ALTERNATIVETO],
+             'sameAs': [STORE],
              'author': {'@id': person}, 'publisher': {'@id': person}, 'subjectOf': {'@type': 'Article', 'url': STORY}},
             {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'InWestMan', 'item': home},
@@ -405,7 +404,7 @@ def page_body(source, lang, page, translations, config):
 <article id="build-29"><p class="eyebrow"><time datetime="2026-12">{t['release_date']}</time> · {t['beta']}</p>
 <h3>Ledglet 0.1.27 · {t['build_label']} 29</h3>
 <ul><li>{t['backup_change']}</li><li>{t['category_change']}</li></ul>
-<div class="link-row">{link(STORE, t['store_link'])}{link(ALTERNATIVETO, t['directory_link'])}</div></article></section>
+<div class="link-row">{link(STORE, t['store_link'])}</div></article></section>
 <section class="about story"><img src="/assets/software-factory.webp" width="1935" height="813" loading="lazy" decoding="async" alt=""><div><h2>{t['story_title']}</h2><p>{t['story_text']}</p><div class="link-row">{link(STORY, t['story_link'])}{link(profile, t['profile_link'])}</div></div></section>'''
         return t['product_page_title'], body
     if page == 'support':

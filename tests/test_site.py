@@ -292,10 +292,9 @@ class PublisherSiteTest(unittest.TestCase):
                 self.assertEqual(app['offers']['url'], app['installUrl'])
                 self.assertEqual(app['author']['@id'], person['@id'])
                 self.assertEqual(graph['BreadcrumbList']['itemListElement'][-1]['item'], url)
-                self.assertEqual(app['sameAs'], [
-                    'https://play.google.com/store/apps/details?id=uk.inwestman.pocketledger',
-                    'https://alternativeto.net/software/ledglet/about/',
-                ])
+                self.assertIn('https://play.google.com/store/apps/details?id=uk.inwestman.pocketledger',
+                              app['sameAs'])
+                self.assertNotIn('alternativeto.net', html)
                 for target in (app['installUrl'], app['subjectOf']['url'], *app['sameAs']):
                     self.assertIn(f'href="{target}"', html)
                 self.assertNotIn('aggregateRating', app)
