@@ -38,7 +38,7 @@ PRODUCT_SCREENS = (
 )
 GUIDE_DATE = '2026-12-29'
 GUIDE_LABELS = {
-    'guides', 'guides_title', 'guides_intro', 'guide_role', 'guide_date',
+    'guides', 'guides_title', 'guides_intro', 'guides_description', 'guide_role', 'guide_date',
     'guide_note', 'guide_check', 'guide_more', 'guide_faq', 'guide_access',
 }
 GUIDES = {
@@ -268,6 +268,7 @@ def discovery_metadata(origin, lang, page, title, description, translations):
             {'@type': 'MobileApplication', '@id': origin + '/products/ledglet/#app',
              'name': 'Ledglet', 'operatingSystem': 'Android', 'applicationCategory': 'FinanceApplication',
              'description': description, 'url': url, 'image': image, 'installUrl': STORE,
+             'offers': {'@type': 'Offer', 'price': 0, 'url': STORE},
              'sameAs': [STORE, ALTERNATIVETO],
              'author': {'@id': person}, 'publisher': {'@id': person}, 'subjectOf': {'@type': 'Article', 'url': STORY}},
             {'@type': 'BreadcrumbList', 'itemListElement': [
@@ -314,6 +315,17 @@ def discovery_metadata(origin, lang, page, title, description, translations):
     safe_data = data.replace('<', r'\u003c')
     tags.append(f'<script type="application/ld+json">{safe_data}</script>')
     return '\n'.join(tags)
+
+
+def product_features(lang, t):
+    guides = {'quick': 'accounts', 'accounts': 'currencies', 'demo': 'notifications'}
+    cards = []
+    for number, key in enumerate(PRODUCT_FEATURES, 1):
+        guide = guides.get(key)
+        example = link(route(lang, guide), escape(t[guide + '_guide']), 'text-link') if guide else ''
+        cards.append(f'<div><span class="feature-number">{number:02}</span>'
+                     f'<h3>{t[key + "_label"]}</h3><p>{t[key + "_text"]}</p>{example}</div>')
+    return ''.join(cards)
 
 
 def feature_table(t):
@@ -370,7 +382,6 @@ def page_body(source, lang, page, translations, config):
 <h2>{t['contact']}</h2><p>{t['profile_contact']}</p><div class="link-row">{link(support, t['contact_support'])}</div>
 </section>'''
     if page == 'product':
-        features = ''.join(f'<div><span class="feature-number">0{i+1}</span><h3>{t[k+"_label"]}</h3><p>{t[k+"_text"]}</p></div>' for i, k in enumerate(PRODUCT_FEATURES))
         screens = ''.join(
             f'<li><figure><img src="/assets/screens/{file}.webp" width="540" height="1200" loading="lazy" decoding="async" alt="{escape(t[key + "_alt"], quote=True)}"><figcaption>{t[key]}</figcaption></figure></li>'
             for file, key in PRODUCT_SCREENS
@@ -386,7 +397,7 @@ def page_body(source, lang, page, translations, config):
         gallery = f'<section class="screens" aria-labelledby="screens-title"><p class="eyebrow">{t["screens_label"]}</p><h2 id="screens-title">{t["screens_title"]}</h2><p class="section-lead">{t["screens_note"]}</p><ul class="screen-strip" tabindex="0" aria-labelledby="screens-title">{screens}</ul></section>'
         body = f'''<section class="product-hero" id="app"><div><p class="eyebrow">{t['product_tag']}</p><h1>Ledglet</h1>{badge}<p class="lead">{t['product_pitch']}</p><p>{t['product_detail']}</p><div class="actions">{link(STORE, t['install_cta'] + ' <span aria-hidden="true">→</span>', 'button')}</div></div><div class="product-art large" aria-hidden="true">{mark}<span>Ledglet</span><div class="art-rules"><i></i><i></i><i></i></div></div></section>
 {gallery}
-<section class="feature-list"><h2>{t['features_title']}</h2>{features}</section>
+<section class="feature-list"><h2>{t['features_title']}</h2>{product_features(lang, t)}</section>
 <section class="offer"><p class="eyebrow">FREE / PRO</p><h2 id="plans">{t['offer_title']}</h2><p class="section-lead">{t['offer_intro']}</p>{feature_table(t)}<div class="preview-note"><h3>{t['preview_title']}</h3><p>{t['preview_text']}</p></div><p class="small muted">{t['price_note']}</p></section>
 <section class="about"><div><h2>{t['access_title']}</h2><p>{t['access_text']}</p><div class="link-row">{link(STORE, t['install_cta'])}{link('#releases', t['releases'])}</div><p>{t['setup_text']}</p><p>{t['backup_note']}</p><p>{link(support, t['contact_support'])}. {t['feedback_note']}</p></div><div><p class="eyebrow">{t['reading']}</p><p>{t['legal_intro']}</p>{legal_links}</div></section>
 <section class="about faq"><h2>{t['faq_title']}</h2><div>{answers}</div></section>
@@ -408,7 +419,7 @@ def page_body(source, lang, page, translations, config):
 {link(route(lang,'website_privacy'), t['website_privacy'], 'text-link')}
 </section>'''
     if page == 'website_privacy':
-        return t['web_title'], f'<section class="page-intro"><p class="eyebrow">INWESTMAN</p><h1>{t["web_title"]}</h1></section><article class="reading-copy"><p>{t["web_text"]}</p><p>{link("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", t["hosting_privacy"])}</p><p>{t["web_email"]}</p><p>{t["web_product"]}</p>{link(privacy,t["privacy"],"text-link")}</article>'
+        return t['web_page_title'], f'<section class="page-intro"><p class="eyebrow">INWESTMAN</p><h1>{t["web_title"]}</h1></section><article class="reading-copy"><p>{t["web_text"]}</p><p>{link("https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement", t["hosting_privacy"])}</p><p>{t["web_email"]}</p><p>{t["web_product"]}</p>{link(privacy,t["privacy"],"text-link")}</article>'
     if page == 'history':
         title = t['history']
         privacy_is_draft = privacy_approval(config)[0] == 'draft'
@@ -426,7 +437,7 @@ def page_body(source, lang, page, translations, config):
             )
         )
         body = f'<section class="page-intro"><p class="eyebrow">LEDGLET</p><h1>{title}</h1><p class="lead">{t["history_intro"]}</p></section><section class="reading-copy"><h2>{current}</h2><p>{changes}</p>{legal_links}<h2>{t["archive_title"]}</h2><p>{t["archive_text"]}</p><ul>{archive_links}</ul></section>'
-        return title, body
+        return t['history_title'], body
     if page in ARCHIVED_PRIVACY:
         content = (source / f'content/archive/{ARCHIVED_PRIVACY[page]}/{lang}/privacy.html').read_text()
         heading = re.search(r'<h1>(.*?)</h1>', content, re.S)
@@ -452,7 +463,7 @@ def render(source, lang, page, config, translations):
     else:
         html_title = title
         key = {'product': 'product_pitch', 'support': 'support_intro', 'profile': 'profile_intro',
-               'guides': 'guides_intro', 'not_found': 'missing_text', 'home': 'page_description',
+               'guides': 'guides_description', 'not_found': 'missing_text', 'home': 'page_description',
                'privacy': 'privacy_description', 'terms': 'terms_description',
                'history': 'history_description', 'website_privacy': 'web_description'}.get(page, 'archive_text')
         description = t[key]
