@@ -508,7 +508,9 @@ def build_site(source, output, publish=False):
         for label in sorted(GUIDE_LABELS):
             require_guide_text(lang, translations[lang].get(label), label)
         translations[lang]['articles'] = read_guides(source, lang)
+    favicon = (source / 'favicon.ico').read_bytes()
     output = prepare_output(source, output)
+    (output / 'favicon.ico').write_bytes(favicon)
     for lang in config['languages']:
         for page in ROUTES:
             destination = output / route(lang,page).lstrip('/') / 'index.html'
